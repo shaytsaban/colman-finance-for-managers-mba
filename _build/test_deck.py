@@ -106,7 +106,8 @@ document.documentElement.setAttribute('data-test',JSON.stringify(R));
 })();
 '''
 html = open(SRC, encoding='utf8').read().replace('window.__deck={', 'window.__deckT={G,')
-html = html.replace('</body>', '<script>' + TEST + '</script></body>')
+# lesson 5 on: the autofit runs once every font face has loaded, so the test waits for the faces and the fit before it measures
+html = html.replace('</body>', '<script>Promise.all(document.fonts?[...document.fonts].map(f=>f.load().catch(()=>{})):[]).then(()=>{if(window.__autofit)window.__autofit();' + TEST + '});</script></body>')
 d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))
 import atexit, shutil; atexit.register(shutil.rmtree, d, True)
 p = os.path.join(d, 't.html'); open(p, 'w', encoding='utf8').write(html)

@@ -1,0 +1,24 @@
+/* Lesson 5 on (2026-11-29): larger type, a wider question column, and slides that fill their height. Loaded only for LESSON >= 5. */
+.afm .mc .w{display:block!important}
+.afit .toon{position:static;justify-content:flex-end;margin-top:10px}
+.afit .toon .bub{margin-bottom:0}
+.stage.l5 .qx{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:10px}
+.stage.l5 .qx .qr .card.qstem{font-size:20.5px;line-height:1.42;padding:10px 14px}
+.stage.l5 .xlq .tasktxt{font-size:18px}
+.stage.l5 .qx .qr .band{font-size:18.5px}
+.stage.l5 .qx .qr .xl-fb{font-size:18.5px;line-height:1.4}
+.stage.l5 .xl-g td{font-size:20px;height:38px}
+.stage.l5 .xl-g th{font-size:17px}
+.stage.l5 .qx .mc .q{font-size:20px}
+.stage.l5 .qx .mc .o{font-size:18.5px}
+/* interim stops: taller cards, so three or four short lines fill the slide once the autofit scales them */
+.stage.l5 .afit>.steps{gap:12px}
+.stage.l5 .afit>.steps li{min-height:104px;padding:16px 24px;font-size:25px}
+.stage.l5 .afit>.steps li:before{width:46px;height:46px;font-size:22px}
+/* a sheet with three stage columns gets most of the width; its question column keeps readable type */
+.stage.l5 .qx.wide{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+.stage.l5 .qx.wide3{grid-template-columns:minmax(0,.56fr) minmax(0,1.44fr)}
+.stage.l5 .qx.wide .qr .card.qstem{font-size:19.5px;line-height:1.38}
+.stage.l5 .xl-tools{gap:4px}
+.stage.l5 .xl-tools button{padding:4px 7px}
+.stage.l5 .qx:not(.wide) .qr .card.qstem{font-size:21.5px}

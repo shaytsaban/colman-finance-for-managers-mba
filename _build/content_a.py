@@ -517,8 +517,22 @@ def XLS(sid, title, h, task, data, sol, widths, head, **kw):
     S(sid, title, h, f'<div class="act xlq" id="{sid}-x" data-cfg="{_cfg(cfgd)}">{inner}</div>', kick=f'חלק {CUR[0]} · אקסל בתוך השקף')
 
 
+QN = [0]
+
+
+def _qnum(tag, kicktag):
+    """Lesson 5 on (Shay, 2026-11-29): questions are numbered in deck order, never by their place in the coursebook.
+    The kick keeps the mode (explain together, try alone, home, self practice) and drops any source label."""
+    QN[0] += 1
+    t = f'שאלה {QN[0]}' + (' · לבית' if (tag or '').startswith('שאלת בית') else ' · תרגול עצמי' if (tag or '').startswith('תרגול עצמי') else '')
+    keep = [x for x in (kicktag or '').split(' · ') if x and 'מחברת' not in x and not x.startswith('שאלה') and x != 'חדשה']
+    return t, ' · '.join(keep) or None
+
+
 def QX(sid, tag, title, stem, task, data, sol, widths, head, note=None, qmc='', kicktag=None, **kw):
     """A question beside the live sheet in which it is solved. No algebra: the steps are formulas in the sheet."""
+    if LESSON >= 5:
+        tag, kicktag = _qnum(tag, kicktag or tag)
     head_t = f'{tag}: {title}' if tag else title
     stem_html = ''.join(f'<p>{TX(x)}</p>' for x in stem)
     # a timeline under the question builds click by click; the notes come after its last click
@@ -531,12 +545,16 @@ def QX(sid, tag, title, stem, task, data, sol, widths, head, note=None, qmc='', 
     ch = cfgd.get('chart')
     sv = f'<svg class="xlc" viewBox="0 0 {ch.get("W", 470)} {ch.get("H", 330)}" role="img" aria-label="תרשים"></svg>' if ch else ''
     wide = ' wide' if sum(widths) > 470 else ''   # a sheet with many columns takes more of the slide, the question less
+    if LESSON >= 5 and sum(widths) > 640: wide += ' wide3'   # lesson 5 on: three stage columns get still more of the width
     S(sid, head_t, head_t, f'<div class="act xlq qx{wide}" id="{sid}-x" data-cfg="{_cfg(cfgd)}"><div class="qr"><div class="card qstem">{stem_html}</div>{qmc}{sv}{notes}</div><div class="xw">{inner}<div class="xfb"></div></div></div>',
       kick=f'חלק {CUR[0]} · {kicktag or tag or "שאלה ואקסל"}', cls='qslide')
 
 
 def MCX(sid, title, h, item, task, data, sol, widths, head, **kw):
     """A multiple choice question with a live sheet beside it, where the answer is computed with the right formula."""
+    if LESSON >= 5:
+        QN[0] += 1
+        h = f'שאלה {QN[0]}: ' + re.sub(r'^בדיקה:\s*', '', h)
     qt = re.sub('<[^>]+>', ' ', item.split('<div class="w">')[0]); qt = re.sub(r'\s+', ' ', qt).strip()
     r = _xsheet(sid, task, data, sol, widths, head, side=True, title=h, qtext=qt + ' ' + re.sub('<[^>]+>', '', task), **kw)
     if MODE == 'pdf':
