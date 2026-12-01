@@ -10,6 +10,14 @@ exec(R('content_a.py'))
 HEAD = f'{COURSE} · מפגש {LESSON}' + (f' · {LMETA["date"]}' if LMETA['date'] else '')
 
 
+# Lesson 5 (Shay, 1.12.2026): a photo from the class on the cover, in a tilted frame where the yellow orb was.
+import base64
+COVER = ''
+if LMETA.get('cover_img'):
+    _b64 = base64.b64encode(open(os.path.join(H, 'assets', LMETA['cover_img']), 'rb').read()).decode()
+    COVER = (f'<figure class="cimg"><img src="data:image/jpeg;base64,{_b64}" alt="תמונה מהמפגש"><figcaption>{TX(LMETA.get("cover_cap", ""))}</figcaption></figure>')
+
+
 def render(s, total):
     k = s['kind']
     if k == 'title':
@@ -22,7 +30,7 @@ def render(s, total):
                 f'<h1><span>{LMETA["h1"][0]}</span> <span style="color:#7fe3d6">{LMETA["h1"][1]}</span></h1>'
                 '<p class="sub" style="margin-top:20px;font-size:27px;color:#c8d4f2">' + TX(LMETA['sub']) + '</p>'
                 '<div class="chipbar" style="margin-top:24px">' + ''.join(f'<span class="chip">{TX(c)}</span>' for c in chips) + '</div></div>'
-                f'<div style="position:absolute;right:70px;bottom:58px;font-size:22px;color:#c8d4f2"><b style="color:#fff">ד״ר שי צבאן</b> · {INST} · {SEM}</div></section>')
+                f'<div style="position:absolute;right:70px;bottom:58px;font-size:22px;color:#c8d4f2"><b style="color:#fff">ד״ר שי צבאן</b> · {INST} · {SEM}</div>' + COVER + '</section>')
     if k == 'end':
         return ('<section class="slide dark s1" id="s-end" data-title="סיום"><div style="position:relative;max-width:980px;margin-top:110px">'
                 f'<div class="kick" style="color:#ffb199">סוף מפגש {LESSON}</div>'

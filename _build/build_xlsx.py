@@ -153,9 +153,11 @@ KEY = {1: {'q-1': ('C7', 57881.25), 'q-dand': ('D6', 76153.6325971544), 'q-valdi
            'q-r1': ('C2', 0.081484), 'q-r3': ('C7', 0.218341), 'q-r4': ('C7', 0.121423), 'h-1': ('C6', 25431.96), 'u-6': ('C4', -1551.28),
            # part 7 and home: three questions of the coursebook (sheet "Lecture 3 New": ״מגה לבית״, question 15, question 16, home question 6)
            'f-2': ('C2', 0.0193350544), 'f-6': ('C2', 0.00948005244), 'f-8': ('C2', 0.28376303), 'h-4': ('C2', 0.012604970)},
-       # lesson 5: sheet "Lecture 4 New", the coursebook's own formula results
-       5: {'q-yarom': ('D5', -81629.79), 'q-land': ('C5', -783526.17), 'q-shmuel': ('D5', -285715.39), 'q-zarov': ('D5', -398357.06), 'q-ts7': ('C5', -232769.99),
-           'q-ts7b': ('D5', -216000.83), 'q-hadil': ('E5', -167526.33), 'q-valdi': ('E5', -878595.25), 'q-ilana': ('E5', -151444.97), 'q-adiel': ('E5', -803709.04), 'h-1': ('E5', -190536.10)}}[LESSON]
+       # lesson 5 (cut after slide 27): sheet "Lecture 4 New", the coursebook's own formula results
+       5: {'q-yarom': ('D5', -81629.79), 'q-land': ('C5', -783526.17), 'q-ts7': ('C5', -232769.99)},
+       # lesson 6 (pushed from lesson 5): the same sheet
+       6: {'q-shmuel': ('D5', -285715.39), 'q-zarov': ('D5', -398357.06), 'q-ts7b': ('D5', -216000.83), 'q-hadil': ('E5', -167526.33), 'q-valdi': ('E5', -878595.25),
+           'q-ilana': ('E5', -151444.97), 'q-adiel': ('E5', -803709.04), 'h-1': ('E5', -190536.10)}}[LESSON]
 for s in XSPECS:
     if s['sid'] in KEY:
         a, e = KEY[s['sid']]; v = V[sname(s)][a].value

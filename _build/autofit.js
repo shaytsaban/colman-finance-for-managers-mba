@@ -27,5 +27,7 @@
    Columns widen at most 1.15 times their set width; the bigger type and the wider question column use the room instead. */
 (function(){const f0=window.__fitSheets;if(!f0)return;
  window.__fitSheets=function(slide){f0(slide);slide.querySelectorAll('.xl-wrap').forEach(w=>{const tb=w.querySelector('table');if(!tb||!tb.tHead)return;
-  [...tb.tHead.rows[0].cells].slice(1).forEach(th=>{const w0=+th.dataset.w0;if(w0&&parseFloat(th.style.width)>w0*1.15)th.style.width=Math.floor(w0*1.15)+'px';});});};
+  [...tb.tHead.rows[0].cells].slice(1).forEach(th=>{const w0=+th.dataset.w0;if(w0&&parseFloat(th.style.width)>w0*1.15)th.style.width=Math.floor(w0*1.15)+'px';});
+  /* the frozen first row sits right under the column letters: its offset is measured again, after the larger type has loaded (a gap let scrolled rows show through, class of 1.12.2026) */
+  const hh=tb.tHead.offsetHeight+'px';tb.querySelectorAll('td.frz,th.frz').forEach(c=>{c.style.top=hh;});});};
  const s=document.querySelector('.slide.on');if(s&&s.querySelector('.xl-wrap'))window.__fitSheets(s);})();

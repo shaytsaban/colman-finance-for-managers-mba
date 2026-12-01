@@ -22,3 +22,7 @@
 .stage.l5 .xl-tools{gap:4px}
 .stage.l5 .xl-tools button{padding:4px 7px}
 .stage.l5 .qx:not(.wide) .qr .card.qstem{font-size:21.5px}
+/* lesson 5 cover: a photo from the class, framed, where the yellow orb was */
+.cimg{position:absolute;left:96px;bottom:96px;margin:0;background:#fff;padding:10px 10px 8px;border-radius:6px;transform:rotate(-4deg);box-shadow:0 14px 30px rgba(0,0,0,.45);z-index:3}
+.cimg img{display:block;width:250px;height:268px;object-fit:cover;border-radius:3px}
+.cimg figcaption{font-size:17px;color:#1b2d55;text-align:center;margin-top:6px;font-weight:700}

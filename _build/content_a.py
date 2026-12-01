@@ -6,7 +6,7 @@ COURSE = 'מימון למנהלות ומנהלים'
 INST = 'המסלול האקדמי המכללה למנהל · MBA'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 6, 2: 7, 3: 7, 4: 7, 5: 7}[LESSON]
+TOTAL_PARTS = {1: 6, 2: 7, 3: 7, 4: 7, 5: 5, 6: 5}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The first meeting date is not in the source files.
 LMETA = {
  1: dict(date='', h1=('מבוא למימון:', 'מטרת הפירמה וערך עתידי'), title='מבוא למימון וערך עתידי',
@@ -26,8 +26,12 @@ LMETA = {
          cover='רענון של חילוץ ההפקדה ושל התאמת ריבית, חילוץ מספר התקופות בפונקציה NPER, חילוץ הריבית בפונקציה RATE והמרתה לריבית שנתית, ״תשלומים ללא ריבית״ והלוואה, בחירת הפונקציה לפי הנעלם, תרגול עצמי עם פתרון מלא, ותרגול מודרך בהסדרי מימון: מחיר במזומן, סימנים, fv של 0, מקדמה ותשלום בסוף.',
          next_h='ערך נוכחי', next_t='מהעתיד אל היום: כמה שווה היום סכום שיתקבל בעתיד, וסדרה של תשלומים עתידיים. הפונקציה PV.'),
  5: dict(date='', h1=('הסדרי מימון', 'וערך נוכחי'), title='הסדרי מימון וערך נוכחי של סכום יחיד',
-         sub='פותחים בהסדרי מימון: מתי fv הוא 0, מה עושים עם מקדמה, תשלום בסוף והנחות סמויות. אחר כך הופכים את הכיוון: סכום שיתקבל בעתיד, כמה הוא שווה היום?', chip='טיוטה, כפופה לעדכונים',
-         cover='הסדרי השקעה מול הסדרי מימון, fv של 0 או ערך מוצב, הלוואות רכב בבלון מהעולם האמיתי, הנחות סמויות שמשנות את ה-pv, הפונקציה PV, ריבית אלטרנטיבית ומשמעות השווי, ריבית שמשתנה וחישוב מהסוף להתחלה, כמה סכומים בעתיד, תרגול עצמי עם פתרון מלא.',
+         sub='פותחים בהסדרי מימון: מתי fv הוא 0, מה עושים עם מקדמה, תשלום בסוף והנחות סמויות. אחר כך הופכים את הכיוון: סכום שיתקבל בעתיד, כמה הוא שווה היום?', chip='כל שאלה נפתרת ב-Excel',
+         cover='הסדרי השקעה מול הסדרי מימון, fv של 0 או ערך מוצב, הלוואות רכב בבלון מהעולם האמיתי, הנחות סמויות שמשנות את ה-pv, הפונקציה PV, ריבית אלטרנטיבית ומשמעות השווי, שש שאלות בית ותרגול עצמי עם פתרון מלא.',
+         cover_img='l5_cover.jpg', cover_cap='מפגש 5, 1.12.2026', next_h='ריבית שמשתנה וכמה סכומים', next_t='ממשיכים מהמקום שעצרנו: ערך נוכחי כשהריבית משתנה לאורך הדרך, וכשהנכס מניב כמה סכומים. מהסוף להתחלה, שלב אחר שלב. אחר כך: ערך נוכחי של סדרה.'),
+ 6: dict(date='', h1=('ערך נוכחי', 'בשלבים'), title='ערך נוכחי בשלבים: ריבית שמשתנה וכמה סכומים',
+         sub='ממשיכים מהמקום שעצרנו: ריבית שמשתנה לאורך הדרך, וכמה סכומים בעתיד. תמיד מהסוף להתחלה, שלב אחר שלב.', chip='טיוטה, כפופה לעדכונים',
+         cover='תזכורת למפגש 5, ערך נוכחי כשהריבית משתנה, כמה סכומים בעתיד, סיכום ושאלות בית, ותרגול עצמי עם פתרון מלא.',
          next_h='ערך נוכחי של סדרה', next_t='כמה שווה היום סדרה של תקבולים קבועים: שכירות, קצבה, ותשלומים של הלוואה.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -609,5 +613,5 @@ def RL(items, start=1):
 
 
 exec(R('content_g.py'))
-for _f in ['content_fv.py'] + {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_kit3.py', 'content_l3a.py', 'content_l3b.py', 'content_l3c.py'], 4: ['content_kit3.py', 'content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_kit3.py', 'content_l5o.py', 'content_l5f.py', 'content_l5a.py', 'content_l5b.py']}[LESSON]:
+for _f in ['content_fv.py'] + {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_kit3.py', 'content_l3a.py', 'content_l3b.py', 'content_l3c.py'], 4: ['content_kit3.py', 'content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_kit3.py', 'content_l5o.py', 'content_l5f.py', 'content_l5a.py', 'content_l5h.py'], 6: ['content_kit3.py', 'content_l6a.py', 'content_l6b.py']}[LESSON]:
     exec(R(_f))
