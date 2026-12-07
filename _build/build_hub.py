@@ -273,6 +273,10 @@ page = f'''<!doctype html>
 </div></div>
 </div>
 </div>
+<div class="rec"><h4>הקלטת השיעור, מהמפגש של {n("1.12.2026")}</h4>
+<div class="recbox" id="rec-5">
+<iframe src="https://www.youtube-nocookie.com/embed/mUXkGvzxMQg" title="הקלטת שיעור 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></div>
 <div class="todo"><h4>📝 תרגילי הבית של שיעור {n(5)}: מה פותרים, ובאיזה סדר</h4>
 <p style="font-size:16px;margin:0 0 8px">כל התרגילים נמצאים ב<b>קובץ התרגול</b>, לפי סדר המצגת, והם עוסקים רק במה שלמדנו עד שקף {n(27)}. אין חובת הגשה.</p>
 <ol>
