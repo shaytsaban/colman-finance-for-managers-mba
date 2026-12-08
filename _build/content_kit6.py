@@ -46,6 +46,7 @@ def STAGES(flows, rates):
     chg = {a - 1 for a, b, r in rates if a > 1}
     P = sorted({0, T} | set(flows) | chg, reverse=True)
     out = []
+    sep = '\n' if len(P) > 4 else ' '   # four stages: ״שלב 1:״ over ״שנים 13-15״, as in Shay's workbook; fewer: one line, as on his slide
     for k in range(1, len(P)):
         e, s = P[k - 1], P[k]
         r = rate_of(e)
@@ -56,7 +57,7 @@ def STAGES(flows, rates):
         pv = _fin.PV(r, e - s, 0, fv)
         why = 'today' if s == 0 else 'both' if s in flows and s in chg else 'flow' if s in flows else 'rate'
         out.append(dict(k=k, e=e, s=s, rate=r, nper=e - s, add=add, carried=carried, fv=fv, pv=pv, why=why,
-                        L=chr(66 + k), P=chr(65 + k), hdr=_yrs(s, e), pct=_pct(r)))
+                        L=chr(66 + k), P=chr(65 + k), hdr=f'שלב {k}:{sep}' + _yrs(s, e), pct=_pct(r)))
     return out
 
 
@@ -92,7 +93,7 @@ def stage_parts(st, flows, rates):
     steps, inotes, traps = [], {}, {}
     allr = sorted({x['rate'] for x in st})
     for x in st:
-        L, P, k = x['L'], x['P'], x['k']; h = f'עמודה {L}, ' + _yrp(x['s'], x['e'])
+        L, P, k = x['L'], x['P'], x['k']; h = f'שלב {k}, עמודה {L}, ' + _yrp(x['s'], x['e'])
         inotes[f'{L}2'] = (f'<b>ריבית תקופתית, {h}:</b> כותבים {XL(x["pct"])}. '
                            + (f'בשנים {x["s"] + 1} עד {x["e"]} הריבית היא {x["pct"]}.' if multi and x['nper'] > 1 else f'בשנה {x["e"]} הריבית היא {x["pct"]}.' if multi else 'ריבית אחת לכל הדרך: אותה ריבית בכל עמודה.'))
         if multi:
@@ -125,7 +126,7 @@ def stage_parts(st, flows, rates):
         tail = ('זה השווי היום, הסכום המרבי שכדאי לשלם. הוא שלילי, כי זה מחיר: כסף שיוצא.' if x is last
                 else f'זה השווי בזמן {x["s"]} של {what}. הוא עובר לעמודה הבאה.')
         steps.append(dict(cells={f'{L}5': f'=PV({L}2,{L}3,{L}4,{L}6)'}, note=f'<b>{h}:</b> =PV({L}2,{L}3,{L}4,{L}6) נותן −{_c(-x["pv"])}. ' + tail))
-    hints = ['העמודות, מהסוף להיום: ' + '; '.join(f'{_yrp(x["s"], x["e"])}, {_yn(x["nper"])} ב-{x["pct"]}' for x in st) + '.',
+    hints = ['השלבים, מהסוף להיום: ' + '; '.join(f'שלב {x["k"]}, {_yrp(x["s"], x["e"])}, {_yn(x["nper"])} ב-{x["pct"]}' for x in st) + '.',
              'בכל עמודה: =PV(C2,C3,C4,C6). הסכום בסוף של כל עמודה אחרי הראשונה: התא pv של העמודה הקודמת, בסימן הפוך'
              + (', ועוד הסכום שמתקבל באותו זמן.' if any(x['add'] for x in st) else '.')]
     return steps, inotes, traps, hints
@@ -147,38 +148,51 @@ def READ(flows, rates, extra=''):
     else:
         r = rates[0][2] if isinstance(rates, list) else rates
         s.append(f'<b>הריבית:</b> {_pct(r)} לכל הדרך. השלבים נקבעים רק לפי הסכומים.')
-    s.append('<b>הנדרש:</b> שווי היום, PV בזמן 0. עובדים מהסוף להתחלה.')
+    s.append('<b>הנדרש:</b> שווי היום, PV בזמן 0. עובדים מהסוף להתחלה. <b>על הציר:</b> מתחת לכל חץ סגול, השלב, nper ו-rate שלו. '
+             'בלחיצה האחרונה, מתחת לכל נקודת עצירה: השווי שמגיע אליה מהשלב שאחריה.')
     return ' '.join(s) + (f' <b>מה חדש כאן:</b> {extra}' if extra else '')
 
 
-def PLAN(st, flows, W=340, fs=17, n0=1):
-    """The map of a question, as on Shay's board: the sums above the axis, and under it one arrow per stage, back in time,
-    with its years and its rate. Each stage arrow opens on its own click."""
+def PLAN(st, flows, W=340, fs=17, n0=1, vals=True):
+    """The map of a question, as Shay drew it in class (slide 14, 8.12): the sums above the axis; under it one arrow per stage, back in
+    time, with ״שלב k״, its nper and its rate, each on its own click; a last click shows, under every stop on the way, the value that
+    arrives there from the later sums (the pv of the stage that ends there, with its sign reversed)."""
     P = [0] + [x['e'] for x in reversed(st)]
     left, right = 26, W - 30
     X = {t: left + i * (right - left) / (len(P) - 1) for i, t in enumerate(P)}
-    ya, y0 = fs + 2, fs + 32
+    lf = fs - 1
+    ya, y0 = fs + 1, fs + 25
     T = _lib._txt
     p = [f'<line x1="6" y1="{y0}" x2="{W - 10}" y2="{y0}" stroke="#1b2d55" stroke-width="2.4"/><polygon points="{W - 2},{y0} {W - 14},{y0 - 6} {W - 14},{y0 + 6}" fill="#1b2d55"/>']
     for t in P:
-        p.append(f'<line x1="{X[t]:.1f}" y1="{y0 - 5}" x2="{X[t]:.1f}" y2="{y0 + 5}" stroke="#1b2d55" stroke-width="2"/>' + T(X[t], y0 + fs + 4, str(t), fs, W, weight=600))
+        p.append(f'<line x1="{X[t]:.1f}" y1="{y0 - 5}" x2="{X[t]:.1f}" y2="{y0 + 5}" stroke="#1b2d55" stroke-width="2"/>' + T(X[t], y0 + fs + 2, str(t), fs, W, weight=600))
     for t, a in list(flows.items()) + [(0, None)]:
         p.append(f'<line x1="{X[t]:.1f}" y1="{y0}" x2="{X[t]:.1f}" y2="{ya + 9}" stroke="#ff6a4d" stroke-width="2.6"/><polygon points="{X[t]:.1f},{ya + 2} {X[t] - 5:.1f},{ya + 11} {X[t] + 5:.1f},{ya + 11}" fill="#ff6a4d"/>')
         p.append(T(X[t], ya - 2, '?' if a is None else f'{a:,}', fs - 1, W, fill='#b8391f', weight=800))
-    yb = y0 + fs + 16
-    lab = {x['k']: f"{_yn(x['nper'])} · {x['pct']}" for x in st}
-    one = all(len(lab[x['k']]) * (fs - 1) * .56 <= X[x['e']] - X[x['s']] - 6 for x in st)
+    yb = y0 + fs + 14
     for x in st:
-        xa, xb = X[x['e']], X[x['s']]
-        g = (f'<path d="M{xa - 2:.1f} {yb - 7} V{yb} H{xb + 9:.1f}" fill="none" stroke="#6d4df2" stroke-width="2.4"/>'
-             f'<polygon points="{xb + 1:.1f},{yb} {xb + 11:.1f},{yb - 5} {xb + 11:.1f},{yb + 5}" fill="#6d4df2"/>')
-        if one:
-            g += T((xa + xb) / 2, yb + fs + 3, lab[x['k']], fs - 1, W, fill='#4b32b8', weight=700)
-        else:
-            g += (T((xa + xb) / 2, yb + fs + 3, _yn(x['nper']), fs - 1, W, fill='#4b32b8', weight=700)
-                  + T((xa + xb) / 2, yb + 2 * fs + 4, x['pct'], fs - 1, W, fill='#4b32b8', weight=700))
+        xa, xb = X[x['e']], X[x['s']]; xm = (xa + xb) / 2
+        lab = f'שלב {x["k"]}'; lw = len(lab) * lf * .56 + 8
+        g = (f'<path d="M{xa - 2:.1f} {yb - 8} V{yb} H{xb + 9:.1f}" fill="none" stroke="#6d4df2" stroke-width="2.4"/>'
+             f'<polygon points="{xb + 1:.1f},{yb} {xb + 11:.1f},{yb - 5} {xb + 11:.1f},{yb + 5}" fill="#6d4df2"/>'
+             f'<rect x="{xm - lw / 2:.1f}" y="{yb - 10}" width="{lw:.1f}" height="20" rx="4" fill="#efeaff" stroke="#6d4df2" stroke-width="1.2"/>'
+             + T(xm, yb + 5.5, lab, lf, W, fill='#4b32b8', weight=800)
+             + T(xm, yb + lf + 13, f'nper={x["nper"]}', lf, W, fill='#4b32b8', weight=600)
+             + T(xm, yb + 2 * lf + 16, f'rate={x["pct"]}', lf, W, fill='#4b32b8', weight=600))
         p.append(f'<g class="st" data-n="{(n0 + x["k"] - 1) * 10}">{g}</g>')
-    H = yb + (1 if one else 2) * fs + 10
+    H = yb + 2 * lf + 22
+    mids = sorted((X[x['s']], _c(-x['pv'])) for x in st if x['s'] > 0)
+    if vals and mids:
+        w = lambda t: len(t) * lf * .56
+        stag = any(q[0] - o[0] < (w(o[1]) + w(q[1])) / 2 + 6 for o, q in zip(mids, mids[1:]))
+        yv = H + lf - 2
+        g = ''
+        for i, (xx, t) in enumerate(mids):
+            yy = yv + (lf + 3 if stag and i % 2 else 0)
+            g += (f'<line x1="{xx:.1f}" y1="{yb + 11}" x2="{xx:.1f}" y2="{yy - lf + 2}" stroke="#6d4df2" stroke-width="1.6" stroke-dasharray="4 3"/>'
+                  + T(xx, yy, t, lf, W, fill='#4b32b8', weight=800))
+        p.append(f'<g class="st" data-n="{(n0 + len(st)) * 10}">{g}</g>')
+        H = yv + (lf + 3 if stag else 0) + 6
     return f'<svg class="tl" dir="ltr" viewBox="0 0 {W} {H}" role="img" aria-label="ציר הזמן והשלבים">' + ''.join(p) + '</svg>'
 
 
@@ -234,7 +248,27 @@ def RELAY(st, flows, n0=1):
 
 
 def _wid(st):
-    return {1: [200, 46, 200], 2: [160, 44, 170, 170], 3: [150, 40, 150, 150, 150], 4: [140, 38, 130, 130, 130, 130]}[len(st)]
+    return {1: [200, 46, 200], 2: [160, 44, 170, 170], 3: [150, 40, 150, 150, 150], 4: [130, 40, 117, 117, 117, 117]}[len(st)]
+
+
+def _rate_of(rates, y):
+    return next(r for a, b, r in rates if a <= y <= b)
+
+
+def RATEPROSE(rates, T):
+    """The same table as prose, year by year, for the workbook and for the slide before the table replaces it."""
+    return ', '.join(f'שנה {y}: {_pct(_rate_of(rates, y))}' for y in range(1, T + 1)) + '.'
+
+
+def RATETAB(rates, T):
+    """The rate of every year in a table, as in Shay's workbook. Two blocks, so the type stays large in the question column."""
+    cut = (T + 1) // 2
+
+    def block(a, b):
+        pad = ''.join('<td class="x"></td>' for _ in range(cut - (b - a + 1)))
+        return ('<table class="yrt"><tr><th>' + TX('שנה') + '</th>' + ''.join(f'<td>{TX(str(y))}</td>' for y in range(a, b + 1)) + pad + '</tr>'
+                + '<tr><th>' + TX('ריבית') + '</th>' + ''.join(f'<td>{TX(_pct(_rate_of(rates, y)))}</td>' for y in range(a, b + 1)) + pad + '</tr></table>')
+    return '<div class="yrtw">' + block(1, cut) + block(cut + 1, T) + '</div>'
 
 
 def RQ(sid, tag, title, stem, flows, rates, task, kicktag, extra='', notes=None, xtitle=None, read=None):
@@ -243,9 +277,15 @@ def RQ(sid, tag, title, stem, flows, rates, task, kicktag, extra='', notes=None,
     d, s, f = pvs6(st)
     steps, inotes, traps, hints = stage_parts(st, flows, rates)
     AUTOKEY[sid] = (f'{st[-1]["L"]}5', st[-1]['pv'])
+    T = max(flows); tab = '@RT' in stem
+    stem = [RATEPROSE(rates, T) if x == '@RT' else x for x in stem]
     QX(sid, tag, title, stem, task, d, s, _wid(st), [1], fmt=f, kicktag=kicktag, qmc=PLANC(st, flows, read or READ(flows, rates, extra)), hints=hints,
        remind='=PV(C2,C3,C4,C6)', partial=[], traps=traps, inotes=inotes, steps=steps, note=notes,
        done=f'{_c(-st[-1]["pv"])} ש״ח.', xtitle=xtitle or title)
+    if tab:
+        old = f'<p>{link_terms(TX(RATEPROSE(rates, T)))}</p>'
+        assert SL[-1]['body'].count(old) == 1, sid
+        SL[-1]['body'] = SL[-1]['body'].replace(old, RATETAB(rates, T))
     return st
 
 

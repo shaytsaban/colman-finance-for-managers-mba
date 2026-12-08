@@ -42,3 +42,14 @@
 .stage.l6 .relay.s4 .leg{font-size:17px;padding:0 3px}
 .stage.l6 .relay.s4 .leg code.xl{font-size:16.5px}
 .stage.l6 .sav code.xl{font-size:1em}
+/* the arrow from the pv of a stage to the fv of the next (fix_l6.js), and rates given year by year in a table (Ronen Shoren) */
+.stage.l6 .xl-wrap{position:relative}
+.stage.l6 svg.carry{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+.stage.l6 .yrtw{display:flex;flex-direction:column;gap:6px;margin:6px 0 8px}
+.stage.l6 .yrt{border-collapse:collapse;table-layout:fixed;width:100%;font-size:17px}
+.stage.l6 .yrt th,.stage.l6 .yrt td{border:1px solid #cfd6e6;text-align:center;padding:3px 0;line-height:1.2}
+.stage.l6 .yrt th{width:58px;background:#e8eefb;color:#1b2d55;font-weight:700}
+.stage.l6 .yrt tr+tr td{font-weight:700;color:#1b2d55;background:#fffbe6}
+.stage.l6 .yrt td.x{border:0;background:none}
+/* stage headers on two lines, as in Shay's workbook: ״שלב 1:״ over ״שנים 13-15״ */
+.stage.l6 .xl-g td.hd{white-space:pre-line;line-height:1.12;height:auto;padding-top:4px;padding-bottom:4px;font-size:17px}

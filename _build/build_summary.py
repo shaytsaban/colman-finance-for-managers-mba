@@ -161,7 +161,7 @@ if LESSON >= 6:   # lesson 6 on: the walk back in time (relay), the post-dated c
 .relay .leg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:rtl;font-size:9.5pt;color:#4b32b8;text-align:center}.relay .leg svg{width:100%;height:8px}
 .relay .q0{font-size:14pt;color:#8a93aa}.relay .nochk{font-size:9.5pt;color:#5d6a86}
 .chqs{display:flex;flex-direction:column;gap:4px}.chq{border:1px solid #a86703;border-radius:5px;padding:3px 8px;background:#fff8e6}.chq .dt{display:block;font-size:9.5pt}.sav{border:1px solid #27447f;border-radius:5px;padding:3px 8px}
-.plan svg{display:block;max-width:85mm;height:auto}.plan .plh{display:flex;gap:8px;align-items:baseline}
+.plan svg{display:block;max-width:85mm;height:auto}.yrtw{display:flex;flex-direction:column;gap:2mm;margin:1mm 0 2mm;max-width:110mm}.yrt{border-collapse:collapse;table-layout:fixed;width:100%;font-size:9pt}.yrt th,.yrt td{border:1px solid #cfd6e6;text-align:center;padding:1px 0}.yrt th{width:13mm;background:#e8eefb}.yrt tr+tr td{font-weight:700}.yrt td.x{border:0}.plan .plh{display:flex;gap:8px;align-items:baseline}
 """
 page = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{COURSE} | שיעור {LESSON} | סיכום</title><style>{CSS}</style></head><body>{cover}{toc}{body}</body></html>').replace('¤', '$')
 for bad in ('—', '־'):
