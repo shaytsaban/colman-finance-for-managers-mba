@@ -1,0 +1,9 @@
+/* Lesson 6 on (2026-12-08): step explanations under the sheet where the question column is crowded; the expectations chart. */
+.stage.l6 .qx.fbdown .xw .xfb .xl-fb{max-height:170px;overflow:auto;font-size:18.5px;line-height:1.4;margin-top:6px}
+.stage.l6 .expw{padding:8px 12px}
+.stage.l6 .expw svg{display:block;width:100%;height:auto;direction:ltr;unicode-bidi:isolate;font-family:inherit}
+.stage.l6 .ptags{display:flex;gap:10px;margin-top:6px}
+.stage.l6 .ptags .pt{flex:1;border-radius:12px;padding:7px 12px;background:#eef2ff;font-size:19px;line-height:1.35}
+.stage.l6 .ptags .pt b{display:block;font-size:24px}
+.stage.l6 .ptags .pt.dn{background:#fde8e6}
+.stage.l6 .ptags .pt.dn b{color:#b8391f}
