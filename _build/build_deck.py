@@ -59,7 +59,14 @@ fonts = R('shell/fonts.css')
 base = R('shell/base.css')
 tail = R('shell/tail.html')
 gj = json.dumps({k: {f: (TX(FXW(v)) if f != 'en' else v) for f, v in g.items()} for k, g in G.items()}, ensure_ascii=False)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('xl.js') + '\n' + R('act.js') + (('\n' + R('autofit.js')) if LESSON >= 5 else '') + (('\n' + R('fix_l6.js')) if LESSON >= 6 else '')
+# Lesson 6 on (2026-12-08): a known wrong number typed in an input cell (the years from today instead of the length of the stage, the rate of
+# other years, the sum of all receipts) gets its own explanation, as a wrong formula already does. Lessons 1-5 embed xl.js unchanged.
+_XLJS = R('xl.js')
+if LESSON >= 6:
+    _o = "else if(!near(got,want))w=pc&&near(got/100,want)?"
+    assert _XLJS.count(_o) == 1
+    _XLJS = _XLJS.replace(_o, "else if(!near(got,want)&&((cfg.traps&&cfg.traps[a])||[]).some(([f])=>String(f).replace(/\\s+/g,'')===String(raw).replace(/\\s+/g,'')))w=cfg.traps[a].find(([f])=>String(f).replace(/\\s+/g,'')===String(raw).replace(/\\s+/g,''))[1];" + _o)
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + _XLJS + '\n' + R('act.js') + (('\n' + R('autofit.js')) if LESSON >= 5 else '') + (('\n' + R('fix_l6.js')) if LESSON >= 6 else '')
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + (R('deck_l5.css') if LESSON >= 5 else '') + (R('deck_l6.css') if LESSON >= 6 else '') + '</style>\n</head>\n<body>\n<div class="stage' + (' wide-x' if LESSON >= 4 else '') + (' l5' if LESSON >= 5 else '') + (' l6' if LESSON >= 6 else '') + '" id="stage">\n' + slides_html + '\n' + tail

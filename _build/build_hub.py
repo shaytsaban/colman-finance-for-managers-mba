@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [('7', 'הלוואות ולוחות סילוקין'), ('8 ו-9', 'קריטריונים לבחינת כדאיות השקעות'), ('10 ו-11', 'קיצוב הון ובניית תחזית תזרימי מזומנים לתכניות השקעה'), (12, 'דיון אקטואלי: מקרה בוחן (Case Study) ומשמעות מעשית של פרספקטיבה פיננסית'), (13, 'חזרה ודיון אינטגרטיבי')]
+UP = [('8 ו-9', 'קריטריונים לבחינת כדאיות השקעות'), ('10 ו-11', 'קיצוב הון ובניית תחזית תזרימי מזומנים לתכניות השקעה'), (12, 'דיון אקטואלי: מקרה בוחן (Case Study) ומשמעות מעשית של פרספקטיבה פיננסית'), (13, 'חזרה ודיון אינטגרטיבי')]
 D = open(os.path.join(H, '..', 'lectures', 'lecture-1', 'presentation.html'), encoding='utf8').read()
 NS, NX, NM = D.count('<section class="slide'), D.count('act xlq'), D.count('class="mc"')
 D2 = open(os.path.join(H, '..', 'lectures', 'lecture-2', 'presentation.html'), encoding='utf8').read()
@@ -15,6 +15,8 @@ D5 = open(os.path.join(H, '..', 'lectures', 'lecture-5', 'presentation.html'), e
 NS5, NX5 = D5.count('<section class="slide'), D5.count('act xlq')
 D6 = open(os.path.join(H, '..', 'lectures', 'lecture-6', 'presentation.html'), encoding='utf8').read()
 NS6, NX6 = D6.count('<section class="slide'), D6.count('act xlq')
+D7 = open(os.path.join(H, '..', 'lectures', 'lecture-7', 'presentation.html'), encoding='utf8').read()
+NS7, NX7 = D7.count('<section class="slide'), D7.count('act xlq')
 ups = ''.join(f'<li><span class="un">{n(i if isinstance(i, int) else i.replace(" ו-", "-").replace(" עד ", "-"))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -288,15 +290,15 @@ page = f'''<!doctype html>
 </ol></div>
 </article>
 <article class="lec" id="lesson-6">
-<div class="lec-head"><div class="lec-n">6</div><div><h3>ערך נוכחי בשלבים ובסדרה, ובחירה בין חלופות</h3><div class="sub">מפגש {n(6)} · {n("8.12.2026")}</div></div></div>
+<div class="lec-head"><div class="lec-n">6</div><div><h3>ערך נוכחי בשלבים: ריבית שמשתנה וכמה סכומים</h3><div class="sub">מפגש {n(6)} · {n("8.12.2026")}</div></div></div>
 <div class="lec-body">
 <div><h4>מה לומדים בשיעור</h4><ul class="learn">
 <li>ממשיכים מהשאלה שבה עצרנו במפגש {n(5)}: הנכס של ד״ר צבאן, סעיף ג, והריבית עולה</li>
-<li>ריבית שמשתנה: מהסוף להתחלה, שלב אחר שלב, ובדיקת סבירות לתשובה</li>
-<li>כמה סכומים בעתיד: ערך של שלב, ועוד הסכום של אותו זמן</li>
-<li>ערך נוכחי של סדרה: סכום קבוע בכל תקופה, ולמה זה השווי</li>
-<li>בוחרים בין חלופות בשקלים של היום, וסדרה שמתחילה מאוחר</li>
-<li>שלוש שאלות בית, ואחרי שקף הסיום {n(5)} שאלות לתרגול עצמי</li>
+<li>למה גם ציפיות לריבית, ולא רק הריבית בפועל, משנות את השווי</li>
+<li>ריבית שמשתנה: מהסוף להתחלה, תחנה אחר תחנה, ובדיקת סבירות לתשובה</li>
+<li>כמה סכומים בעתיד: כל תקבול עומד בפני עצמו, ובתחנה שלו מוסיפים אותו</li>
+<li>איך קוראים כל סוג של שאלה, ובמה הוא שונה משאלות קודמות</li>
+<li>שמונה שאלות בית, ואחרי שקף הסיום {n(6)} שאלות לתרגול עצמי</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
@@ -308,6 +310,40 @@ page = f'''<!doctype html>
 <div class="grp"><h5>3. תרגול</h5><div class="links">
 <a class="lk x" href="materials/practice-6.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX6)} גיליונות: שאלות המצגת, שאלות הבית ותרגול עצמי. ליד כל גיליון: השאלה ורמזים.</span></span></a>
 <a class="lk r" href="materials/practice-6-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות (Excel)</b><span class="d">נוסחאות חיות, וליד כל גיליון הפתרון מוסבר תא אחר תא.</span></span></a>
+</div></div>
+</div>
+</div>
+<div class="todo"><h4>📝 תרגילי הבית של שיעור {n(6)}: מה פותרים, ובאיזה סדר</h4>
+<p style="font-size:16px;margin:0 0 8px">בכיתה הגענו לסוף חלק {n(3)}, כמה סכומים בעתיד. המצגת עודכנה אחרי השיעור: בכל סוג של שאלה, איך קוראים אותה, ציר זמן שנפתח בלחיצות, והסבר לכל צעד. כל התרגילים נמצאים ב<b>קובץ התרגול</b>, לפי סדר המצגת. אין חובת הגשה.</p>
+<ol>
+<li><b>קודם, חזרה על חלקים {n(2)} ו-{n(3)}:</b> השקפים ״איך קוראים״, ״כל תקבול עומד בפני עצמו״ ו״ולדי על ציר הזמן״. בכל אחד לוחצים, ועוברים תחנה אחר תחנה.</li>
+<li><b>שמונה שאלות הבית</b> (חלק {n(4)}), מהקלה למורכבת: אורית (ריבית שעולה), טובולינה (שלוש ריביות), מלון בוטיק (שני תקבולים), שירה בשני סעיפים (שלושה תקבולים, ואותו סכום כולו בסוף), חוות שמש (תקבול בנקודת השינוי), זכויות יוצרים (שינוי ריבית בין שני תקבולים), ואיפה הטעות (שני תקבולים).</li>
+<li><b>אחר כך, תרגול עצמי</b> (חלק {n(5)}, אחרי שקף הסיום): {n(6)} שאלות, עד ארבע עמודות.</li>
+<li><b>בכל שאלה, לפני הגיליון:</b> ״איך קוראים את השאלה?״ וציר הזמן: איפה כל סכום, איפה משתנה הריבית, וכמה עמודות.</li>
+<li><b>בדיקה:</b> הכפתור ״בדיקה״ בגיליון, או קובץ הפתרונות, תא אחר תא.</li>
+<li><b>מה עבר למפגש {n(7)}:</b> ערך נוכחי של סדרה, ובחירה בין חלופות.</li>
+</ol></div>
+</article>
+<article class="lec" id="lesson-7">
+<div class="lec-head"><div class="lec-n">7</div><div><h3>ערך נוכחי של סדרה ובחירה בין חלופות</h3><div class="sub">מפגש {n(7)} · טיוטה, כפופה לעדכונים</div></div></div>
+<div class="lec-body">
+<div><h4>מה לומדים בשיעור</h4><ul class="learn">
+<li>תזכורת קצרה למפגש {n(6)}: שאלה אחת, תחנה אחר תחנה</li>
+<li>ערך נוכחי של סדרה: סכום קבוע בכל תקופה, ולמה זה השווי</li>
+<li>בוחרים בין חלופות בשקלים של היום, ו-fv כתוספת בסוף</li>
+<li>סדרה שמתחילה מאוחר</li>
+<li>אחר כך, לפי הסילבוס: הלוואות ולוחות סילוקין</li>
+</ul></div>
+<div><h4>חומרי השיעור (טיוטה)</h4>
+<div class="grp"><h5>1. בשיעור</h5><div class="links">
+<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS7)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX7)} גיליונות).</span></span></a>
+</div></div>
+<div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
+<a class="lk s" href="lectures/lecture-7/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
+</div></div>
+<div class="grp"><h5>3. תרגול</h5><div class="links">
+<a class="lk x" href="materials/practice-7.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX7)} גיליונות: שאלות המצגת, שאלת הבית ותרגול עצמי.</span></span></a>
+<a class="lk r" href="materials/practice-7-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות (Excel)</b><span class="d">נוסחאות חיות, וליד כל גיליון הפתרון מוסבר תא אחר תא.</span></span></a>
 </div></div>
 </div>
 </div>

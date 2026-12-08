@@ -154,6 +154,15 @@ CSS += """
 .morep{color:#444}
 .tpl4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tpl{border:1px solid #c8cfde;border-radius:6px;padding:6px 8px}.tpl h5{margin:2px 0;font-size:12pt}.tpl h5 em{font-style:normal;font-weight:normal;font-size:10pt;margin-inline-start:8px}.tpl svg{max-height:70px}
 """
+if LESSON >= 6:   # lesson 6 on: the walk back in time (relay), the post-dated checks, the plan of a stage question, the reading tables
+    CSS += """
+.relay{display:flex;direction:ltr;align-items:stretch;margin:6px 0;gap:4px;width:100%;max-width:180mm}.relay .stn,.relay .leg{min-width:0}.relay .leg code{white-space:normal;overflow-wrap:anywhere;font-size:8.5pt}.relay .stn{flex:0 0 24%;border:1px solid #1b2d55;border-radius:6px;padding:4px 6px;text-align:center;direction:rtl}
+.relay.s4 .stn{flex-basis:18%;font-size:9.5pt}.relay .sh{font-weight:bold}.relay .chk{color:#b8391f}.relay .arr b,.relay .tot b,.relay .fin b{display:block}.relay .tot{color:#0b6b62}.relay .fin{font-weight:bold;color:#0b6b62}
+.relay .leg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:rtl;font-size:9.5pt;color:#4b32b8;text-align:center}.relay .leg svg{width:100%;height:8px}
+.relay .q0{font-size:14pt;color:#8a93aa}.relay .nochk{font-size:9.5pt;color:#5d6a86}
+.chqs{display:flex;flex-direction:column;gap:4px}.chq{border:1px solid #a86703;border-radius:5px;padding:3px 8px;background:#fff8e6}.chq .dt{display:block;font-size:9.5pt}.sav{border:1px solid #27447f;border-radius:5px;padding:3px 8px}
+.plan svg{display:block;max-width:85mm;height:auto}.plan .plh{display:flex;gap:8px;align-items:baseline}
+"""
 page = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{COURSE} | שיעור {LESSON} | סיכום</title><style>{CSS}</style></head><body>{cover}{toc}{body}</body></html>').replace('¤', '$')
 for bad in ('—', '־'):
     assert bad not in page, bad

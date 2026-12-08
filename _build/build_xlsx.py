@@ -157,14 +157,18 @@ KEY = {1: {'q-1': ('C7', 57881.25), 'q-dand': ('D6', 76153.6325971544), 'q-valdi
        5: {'q-yarom': ('D5', -81629.79), 'q-land': ('C5', -783526.17), 'q-ts7': ('C5', -232769.99)},
        # lesson 6 (pushed from lesson 5): the same sheet
        6: {'q-ts7c': ('C5', -232769.99), 'q-shmuel': ('D5', -285715.39), 'q-zarov': ('D5', -398357.06), 'q-ts7b': ('D5', -216000.83), 'q-hadil': ('E5', -167526.33), 'q-valdi': ('E5', -878595.25),
-           'q-ilana': ('E5', -151444.97), 'q-adiel': ('E5', -803709.04), 'h-1': ('E5', -190536.10),
-           # sheet "Lecture 5 Final" (Moshe left out: the coursebook's formula types 6.616778% where its text says 6.16778%)
-           'q-bal': ('E5', -197408.63), 'q-yev': ('C5', -34120.81), 'q-grace': ('C5', -4741476.24), 'q-valm': ('C5', 817814.13), 'm-fvx': ('C5', -106199.64), 'q-inbar': ('D5', -23301.20), 'q-late': ('D5', -1834788.41)}}[LESSON]
+           'q-ilana': ('E5', -151444.97), 'q-adiel': ('E5', -803709.04), 'h-2': ('E5', -190536.10)},
+       # lesson 7 (moved from lesson 6 on 8.12.2026): sheet "Lecture 5 Final" (Moshe left out: the coursebook's formula types 6.616778% where its text says 6.16778%)
+       7: {'q-bal': ('E5', -197408.63), 'q-yev': ('C5', -34120.81), 'q-grace': ('C5', -4741476.24), 'q-valm': ('C5', 817814.13), 'm-fvx': ('C5', -106199.64), 'q-inbar': ('D5', -23301.20), 'q-late': ('D5', -1834788.41)}}[LESSON]
+NB = len(KEY)
+# lesson 6 on: every question built from its story (content_kit6.py) is checked too, against the value computed in Python
+for _k, _v in globals().get('AUTOKEY', {}).items():
+    KEY.setdefault(_k, _v)
 for s in XSPECS:
     if s['sid'] in KEY:
         a, e = KEY[s['sid']]; v = V[sname(s)][a].value
         assert abs(v - e) < 0.006, (s['sid'], a, v, e)
-print(f'key answers match the coursebook (Lecture {LESSON}):', len(KEY))
+print(f'key answers match the coursebook (Lecture {LESSON}):', NB, '· generated questions checked:', len(KEY) - NB)
 assert not errs
 shutil.copy(rec, raw)   # ship the recalculated copy, so values also show in Protected View
 shutil.rmtree(d, True)

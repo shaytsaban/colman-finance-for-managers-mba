@@ -6,7 +6,7 @@ COURSE = 'מימון למנהלות ומנהלים'
 INST = 'המסלול האקדמי המכללה למנהל · MBA'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 6, 2: 7, 3: 7, 4: 7, 5: 5, 6: 7}[LESSON]
+TOTAL_PARTS = {1: 6, 2: 7, 3: 7, 4: 7, 5: 5, 6: 5, 7: 5}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The first meeting date is not in the source files.
 LMETA = {
  1: dict(date='', h1=('מבוא למימון:', 'מטרת הפירמה וערך עתידי'), title='מבוא למימון וערך עתידי',
@@ -29,9 +29,13 @@ LMETA = {
          sub='פותחים בהסדרי מימון: מתי fv הוא 0, מה עושים עם מקדמה, תשלום בסוף והנחות סמויות. אחר כך הופכים את הכיוון: סכום שיתקבל בעתיד, כמה הוא שווה היום?', chip='כל שאלה נפתרת ב-Excel',
          cover='הסדרי השקעה מול הסדרי מימון, fv של 0 או ערך מוצב, הלוואות רכב בבלון מהעולם האמיתי, הנחות סמויות שמשנות את ה-pv, הפונקציה PV, ריבית אלטרנטיבית ומשמעות השווי, שש שאלות בית ותרגול עצמי עם פתרון מלא.',
          cover_img='l5_cover.jpg', cover_cap='מפגש 5, 1.12.2026', next_h='ריבית שמשתנה וכמה סכומים', next_t='ממשיכים מהמקום שעצרנו: ערך נוכחי כשהריבית משתנה לאורך הדרך, וכשהנכס מניב כמה סכומים. מהסוף להתחלה, שלב אחר שלב. אחר כך: ערך נוכחי של סדרה.'),
- 6: dict(date='', h1=('ערך נוכחי:', 'בשלבים ובסדרה'), title='ערך נוכחי בשלבים ובסדרה, ובחירה בין חלופות',
-         sub='ממשיכים מהשאלה שבה עצרנו, הנכס של ד״ר צבאן: מה קורה לשווי כשהריבית עולה, כשהיא משתנה באמצע הדרך, וכשיש כמה סכומים. אחר כך ערך נוכחי של סדרה, ובחירה בין חלופות.', chip='כל שאלה נפתרת ב-Excel',
-         cover='המשך השאלה של ד״ר צבאן ממפגש 5, ערך נוכחי כשהריבית משתנה, בדיקת סבירות לתשובה, כמה סכומים בעתיד, ערך נוכחי של סדרה, בחירה בין חלופות, סדרה שמתחילה מאוחר, שאלות בית ותרגול עצמי עם פתרון מלא.',
+ 6: dict(date='', h1=('ערך נוכחי:', 'ריבית שמשתנה וכמה סכומים'), title='ערך נוכחי בשלבים: ריבית שמשתנה וכמה סכומים',
+         sub='ממשיכים מהשאלה שבה עצרנו, הנכס של ד״ר צבאן: מה קורה לשווי כשהריבית עולה, כשהיא משתנה באמצע הדרך, וכשיש כמה סכומים. הולכים אחורה, תחנה אחר תחנה.', chip='כל שאלה נפתרת ב-Excel',
+         cover='המשך השאלה של ד״ר צבאן ממפגש 5, למה גם ציפיות לריבית משנות את השווי, איך קוראים כל סוג של שאלה, ערך נוכחי כשהריבית משתנה, בדיקת סבירות, כמה סכומים בעתיד ולמה כל תקבול עומד בפני עצמו, שמונה שאלות בית ושש שאלות לתרגול עצמי עם פתרון מלא.',
+         next_h='ערך נוכחי של סדרה, ובחירה בין חלופות', next_t='סכום קבוע בכל תקופה: כמה הוא שווה היום, ולמה. אחר כך: בחירה בין חלופות בשקלים של היום, וסדרה שמתחילה מאוחר.'),
+ 7: dict(date='', h1=('ערך נוכחי של סדרה', 'ובחירה בין חלופות'), title='ערך נוכחי של סדרה ובחירה בין חלופות',
+         sub='פותחים בתזכורת קצרה: תחנה אחר תחנה, מהסוף להתחלה. אחר כך סכום קבוע בכל תקופה, והארגומנט pmt. ולבסוף: בוחרים בין חלופות בשקלים של היום.', chip='טיוטה, כפופה לעדכונים',
+         cover='תזכורת לערך נוכחי בשלבים, ערך נוכחי של סדרה והארגומנט pmt, למה זה השווי, בחירה בין חלופות בשקלים של היום, fv כתוספת בסוף, סדרה שמתחילה מאוחר, שאלות בית ותרגול עצמי עם פתרון מלא.',
          next_h='הלוואות ולוחות סילוקין', next_t='סכום ההלוואה הוא הערך הנוכחי של ההחזרים: ההחזר החודשי, ויתרת ההלוואה בכל רגע.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -616,5 +620,6 @@ def RL(items, start=1):
 
 
 exec(R('content_g.py'))
-for _f in ['content_fv.py'] + {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_kit3.py', 'content_l3a.py', 'content_l3b.py', 'content_l3c.py'], 4: ['content_kit3.py', 'content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_kit3.py', 'content_l5o.py', 'content_l5f.py', 'content_l5a.py', 'content_l5h.py'], 6: ['content_kit3.py', 'content_l6a.py', 'content_l6b.py', 'content_l6c.py', 'content_l6d.py']}[LESSON]:
+for _f in ['content_fv.py'] + {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_kit3.py', 'content_l3a.py', 'content_l3b.py', 'content_l3c.py'], 4: ['content_kit3.py', 'content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_kit3.py', 'content_l5o.py', 'content_l5f.py', 'content_l5a.py', 'content_l5h.py'], 6: ['content_kit3.py', 'content_kit6.py', 'content_l6a.py', 'content_l6b.py', 'content_l6d.py'],
+                               7: ['content_kit3.py', 'content_kit6.py', 'content_l7a.py', 'content_l7b.py', 'content_l7c.py']}[LESSON]:
     exec(R(_f))
