@@ -30,8 +30,8 @@ LMETA = {
          cover='הסדרי השקעה מול הסדרי מימון, fv של 0 או ערך מוצב, הלוואות רכב בבלון מהעולם האמיתי, הנחות סמויות שמשנות את ה-pv, הפונקציה PV, ריבית אלטרנטיבית ומשמעות השווי, שש שאלות בית ותרגול עצמי עם פתרון מלא.',
          cover_img='l5_cover.jpg', cover_cap='מפגש 5, 1.12.2026', next_h='ריבית שמשתנה וכמה סכומים', next_t='ממשיכים מהמקום שעצרנו: ערך נוכחי כשהריבית משתנה לאורך הדרך, וכשהנכס מניב כמה סכומים. מהסוף להתחלה, שלב אחר שלב. אחר כך: ערך נוכחי של סדרה.'),
  6: dict(date='', h1=('ערך נוכחי:', 'בשלבים ובסדרה'), title='ערך נוכחי בשלבים ובסדרה, ובחירה בין חלופות',
-         sub='ממשיכים מהמקום שעצרנו: ריבית שמשתנה וכמה סכומים בעתיד. אחר כך ערך נוכחי של סדרה, ובחירה בין חלופות בשקלים של היום.', chip='טיוטה, כפופה לעדכונים',
-         cover='תזכורת למפגש 5, ערך נוכחי כשהריבית משתנה, כמה סכומים בעתיד, ערך נוכחי של סדרה, בחירה בין חלופות, סדרה שמתחילה מאוחר, שאלות בית ותרגול עצמי עם פתרון מלא.',
+         sub='ממשיכים מהשאלה שבה עצרנו, הנכס של ד״ר צבאן: מה קורה לשווי כשהריבית עולה, כשהיא משתנה באמצע הדרך, וכשיש כמה סכומים. אחר כך ערך נוכחי של סדרה, ובחירה בין חלופות.', chip='כל שאלה נפתרת ב-Excel',
+         cover='המשך השאלה של ד״ר צבאן ממפגש 5, ערך נוכחי כשהריבית משתנה, בדיקת סבירות לתשובה, כמה סכומים בעתיד, ערך נוכחי של סדרה, בחירה בין חלופות, סדרה שמתחילה מאוחר, שאלות בית ותרגול עצמי עם פתרון מלא.',
          next_h='הלוואות ולוחות סילוקין', next_t='סכום ההלוואה הוא הערך הנוכחי של ההחזרים: ההחזר החודשי, ויתרת ההלוואה בכל רגע.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -564,7 +564,10 @@ def MCX(sid, title, h, item, task, data, sol, widths, head, **kw):
     if MODE == 'pdf':
         S(sid, title, h, item + r); return
     cfgd, inner = r
-    S(sid, title, h, f'<div class="act xlq qx" id="{sid}-x" data-cfg="{_cfg(cfgd)}"><div class="qr">{item}</div><div class="xw">{inner}<div class="xfb"></div></div></div>', kick=f'חלק {CUR[0]} · בדיקת הבנה', cls='qslide')
+    wide = ''
+    if LESSON >= 6:   # lesson 6 on: a check with stage columns gets the same widths as a question (lessons 1-5 rebuild unchanged)
+        wide = (' wide' if sum(widths) > 470 else '') + (' wide3' if sum(widths) > 640 else '')
+    S(sid, title, h, f'<div class="act xlq qx{wide}" id="{sid}-x" data-cfg="{_cfg(cfgd)}"><div class="qr">{item}</div><div class="xw">{inner}<div class="xfb"></div></div></div>', kick=f'חלק {CUR[0]} · בדיקת הבנה', cls='qslide')
 
 
 def _repr_targets(sol):

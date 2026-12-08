@@ -1,4 +1,4 @@
-# Lesson 6 (DRAFT): part 4 (present value of a series) and part 5 (choosing between alternatives by present value; a series that starts late).
+# Lesson 6 (class of 8.12.2026): part 4 (present value of a series) and part 5 (choosing between alternatives by present value; a series that starts late).
 # Source: Coursebook 2026A, sheet "Lecture 5 Final": question 0 (Balbulo a, c, d), question 1 and 1b (Gracie), question 2 (Valdi's machine),
 # question 7.1 route 3 (Shimi), 7.1.1 (a deferred series), home 5.1 (Moshe), 5.2 (Yevgeni, with the withdrawal table), 5.2 second (Inbar).
 # Moshe: the coursebook's text gives 6.16778% (exactly 0.5% a month) but its formula types 6.616778%; the deck follows the text: 380,476.11.

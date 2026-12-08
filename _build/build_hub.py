@@ -284,14 +284,15 @@ page = f'''<!doctype html>
 <li><b>אחר כך, תרגול עצמי</b> (חלק {n(5)}, אחרי שקף הסיום): {n(4)} שאלות על ערך נוכחי והסדרי מימון.</li>
 <li><b>בכל שאלה, לפני הנוסחה:</b> מה מקבלים היום (pv, בפלוס במימון), מה יוצא בכל תקופה (pmt), ומה קורה ביום האחרון (fv: {n(0)}, יעד, או תשלום בסוף).</li>
 <li><b>בדיקה:</b> רק אחרי שפתרתם, מול קובץ הפתרונות, תא אחר תא.</li>
+<li><b>מה נשאר פתוח:</b> בכיתה עצרנו בשאלה על הנכס של ד״ר צבאן, אחרי סעיפים א ו-ב. סעיף ג, ריבית שעולה, נפתר בפתיחת מפגש {n(6)}.</li>
 </ol></div>
 </article>
 <article class="lec" id="lesson-6">
-<div class="lec-head"><div class="lec-n">6</div><div><h3>ערך נוכחי בשלבים ובסדרה, ובחירה בין חלופות</h3><div class="sub">מפגש {n(6)} · <b style="color:#c0392b">טיוטה, כפופה לעדכונים</b></div></div></div>
+<div class="lec-head"><div class="lec-n">6</div><div><h3>ערך נוכחי בשלבים ובסדרה, ובחירה בין חלופות</h3><div class="sub">מפגש {n(6)} · {n("8.12.2026")}</div></div></div>
 <div class="lec-body">
 <div><h4>מה לומדים בשיעור</h4><ul class="learn">
-<li>תזכורת קצרה למפגש {n(5)}, עם בדיקת הבנה</li>
-<li>ריבית שמשתנה: מהסוף להתחלה, שלב אחר שלב</li>
+<li>ממשיכים מהשאלה שבה עצרנו במפגש {n(5)}: הנכס של ד״ר צבאן, סעיף ג, והריבית עולה</li>
+<li>ריבית שמשתנה: מהסוף להתחלה, שלב אחר שלב, ובדיקת סבירות לתשובה</li>
 <li>כמה סכומים בעתיד: ערך של שלב, ועוד הסכום של אותו זמן</li>
 <li>ערך נוכחי של סדרה: סכום קבוע בכל תקופה, ולמה זה השווי</li>
 <li>בוחרים בין חלופות בשקלים של היום, וסדרה שמתחילה מאוחר</li>
@@ -299,11 +300,14 @@ page = f'''<!doctype html>
 </ul></div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
-<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS6)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX6)} גיליונות).</span></span></a>
+<a class="lk p" href="lectures/lecture-6/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS6)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX6)} גיליונות), עם בדיקה, רמזים, ו״הצעד הבא״ שמראה את הפתרון תא אחר תא.</span></span></a>
 </div></div>
-<div class="grp"><h5>2. תרגול</h5><div class="links">
-<a class="lk x" href="materials/practice-6.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel, טיוטה)</b><span class="d">{n(NX6)} גיליונות. ליד כל גיליון: השאלה ורמזים.</span></span></a>
-<a class="lk r" href="materials/practice-6-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות (Excel, טיוטה)</b><span class="d">נוסחאות חיות, וליד כל גיליון הפתרון מוסבר תא אחר תא.</span></span></a>
+<div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
+<a class="lk s" href="lectures/lecture-6/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, השאלות והפתרון שלהן בגיליון.</span></span></a>
+</div></div>
+<div class="grp"><h5>3. תרגול</h5><div class="links">
+<a class="lk x" href="materials/practice-6.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX6)} גיליונות: שאלות המצגת, שאלות הבית ותרגול עצמי. ליד כל גיליון: השאלה ורמזים.</span></span></a>
+<a class="lk r" href="materials/practice-6-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות (Excel)</b><span class="d">נוסחאות חיות, וליד כל גיליון הפתרון מוסבר תא אחר תא.</span></span></a>
 </div></div>
 </div>
 </div>
