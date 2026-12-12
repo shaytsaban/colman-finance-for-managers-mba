@@ -53,6 +53,8 @@ css += '''
 .rec{margin:0 30px 26px;background:#f4f6fb;border:1px solid var(--line);border-radius:18px;padding:18px 22px 22px}
 .rec h4{font-size:19px;font-weight:800;color:var(--navy2);margin:0 0 12px;display:flex;gap:10px;align-items:center}
 .rec h4::before{content:"🎬";font-size:22px}
+.rec .recnote{font-size:16.5px;line-height:1.65;margin:0 0 6px;color:var(--navy2)}
+.rec .rech{font-size:17px;font-weight:800;color:var(--navy2);margin:16px auto 8px;max-width:880px}
 .recbox{position:relative;width:100%;max-width:880px;margin:0 auto;aspect-ratio:16/9;background:#0b1326;border-radius:14px;overflow:hidden;border:4px solid var(--navy2);box-shadow:0 12px 30px rgba(22,33,58,.22)}
 .recbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 @media (max-width:760px){.rec{margin:0 18px 22px;padding:14px 14px 16px}.rec h4{font-size:17px}.recbox{border-width:3px;border-radius:12px}}
@@ -314,6 +316,16 @@ page = f'''<!doctype html>
 </div></div>
 </div>
 </div>
+<div class="rec"><h4>הקלטות השיעור, מהמפגש של {n("8.12.2026")}</h4>
+<p class="recnote">לאור הקושי שביטאו חלק מהסטודנטים, העליתי את הקלטות שתי הקבוצות בנפרד. מי שהתבלבל בהקלטת קבוצת {n("16:00")} יכול לעיתים להיעזר בהקלטת קבוצת {n("19:00")}, שבה חזרתי על הדברים, לעיתים באופן מעט שונה.</p>
+<h5 class="rech">קבוצת {n("16:00")}</h5>
+<div class="recbox" id="rec-6">
+<iframe src="https://www.youtube-nocookie.com/embed/ufmUcmuSoF8" title="הקלטת שיעור 6, קבוצת 16:00" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<h5 class="rech">קבוצת {n("19:00")}</h5>
+<div class="recbox" id="rec-6b">
+<iframe src="https://www.youtube-nocookie.com/embed/oVhzMbImjoQ" title="הקלטת שיעור 6, קבוצת 19:00" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></div>
 <div class="todo"><h4>📝 תרגילי הבית של שיעור {n(6)}: מה פותרים, ובאיזה סדר</h4>
 <p style="font-size:16px;margin:0 0 8px">בכיתה הגענו לסוף חלק {n(3)}, כמה סכומים בעתיד. המצגת עודכנה אחרי השיעור: בכל סוג של שאלה, איך קוראים אותה, ציר זמן שנפתח בלחיצות (שלב, nper ו-rate מתחת לכל חץ, והשווי בכל נקודת עצירה), חץ בגיליון מה-pv של שלב ל-fv של השלב הבא, והסבר לכל צעד. כל התרגילים נמצאים ב<b>קובץ התרגול</b>, לפי סדר המצגת. אין חובת הגשה.</p>
 <ol>
