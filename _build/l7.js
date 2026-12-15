@@ -5,7 +5,7 @@
 document.querySelectorAll('.pf').forEach(function(pf){
   var Q=[].slice.call(pf.querySelectorAll('.pf-q')),E=[].slice.call(pf.querySelectorAll('.pf-e')),AR=[].slice.call(pf.querySelectorAll('.pf-ar'));
   var SS=[].slice.call(pf.querySelectorAll('.pf-s')),fb=pf.querySelector('.pf-fb'),qt=pf.querySelector('.pf-qt'),res=pf.querySelector('.pf-res'),intro=pf.querySelector('.pf-intro');
-  var st=null,a=[null,null,null],timers=[];
+  var st=null,a=[null,null,null],timers=[],miss=[0,0,0],CUE=JSON.parse(pf.dataset.cue||'[]');
   var PATH={fv:['fv',null,null],one:['pv','one','fix'],stg:['pv','one','chg'],stn:['pv','many','fix'],ser:['pv','ser',null]};
   function clear(){timers.forEach(clearTimeout);timers=[];}
   function story(){return st?JSON.parse(st.dataset.s):null;}
@@ -24,20 +24,21 @@ document.querySelectorAll('.pf').forEach(function(pf){
   }
   function answer(i,v,btn){
     var s=story();
-    if(s&&s.a[i]!==v){btn.classList.remove('bad');void btn.offsetWidth;btn.classList.add('bad');say('<b>לא בדיוק. רמז:</b> '+s.h[i],'bad');return;}
+    if(s&&s.a[i]!==v){btn.classList.remove('bad');void btn.offsetWidth;btn.classList.add('bad');miss[i]++;
+      say(miss[i]<2&&CUE[i]?'<b>לא בדיוק. רמז:</b> '+CUE[i]:'<b>לא בדיוק. בשאלה הזו:</b> '+s.h[i],'bad');return;}
     a[i]=v;for(var k=i+1;k<3;k++)a[k]=null;
     if(s)say((s.h[i]?s.h[i]+' ':'')+(endOf()?'<b>הגעתם לדרך הפתרון.</b>':'<b>נכון.</b> לשאלה הבאה במפה.'),'ok');else say('');
     paint();
   }
   pf.addEventListener('click',function(e){if(!e.target.closest('[data-go]'))e.stopPropagation();});
   Q.forEach(function(q,i){q.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){clear();if(!q.classList.contains('open')||q.classList.contains('skip'))return;answer(i,b.dataset.v,b);});});});
-  SS.forEach(function(b){b.addEventListener('click',function(){clear();SS.forEach(function(x){x.classList.toggle('on',x===b);});st=b;a=[null,null,null];
+  SS.forEach(function(b){b.addEventListener('click',function(){clear();SS.forEach(function(x){x.classList.toggle('on',x===b);});st=b;a=[null,null,null];miss=[0,0,0];
     qt.innerHTML='<b>השאלה:</b> '+b.querySelector('.t').innerHTML;say('ענו על שאלה 1 במפה: מה מחפשים?');paint();});});
   E.forEach(function(x){x.addEventListener('click',function(){clear();if(st){say('קודם עונים על שאלות המפה, מלמעלה למטה.','bad');return;}a=PATH[x.dataset.e].slice();say('');paint();});});
   pf.querySelector('.pf-show').addEventListener('click',function(){clear();var s=story();if(!s){say('קודם בוחרים שאלה מלמעלה.','bad');return;}
     a=[null,null,null];paint();say('');
     s.a.forEach(function(v,i){if(v)timers.push(setTimeout(function(){a[i]=v;paint();say('<b>'+(i+1)+'.</b> '+s.h[i],'ok');},900*(i+1)));});});
-  pf.querySelector('.pf-rst').addEventListener('click',function(){clear();st=null;SS.forEach(function(x){x.classList.remove('on');});a=[null,null,null];qt.innerHTML='';say('');paint();});
+  pf.querySelector('.pf-rst').addEventListener('click',function(){clear();st=null;miss=[0,0,0];SS.forEach(function(x){x.classList.remove('on');});a=[null,null,null];qt.innerHTML='';say('');paint();});
   paint();
 });
 })();

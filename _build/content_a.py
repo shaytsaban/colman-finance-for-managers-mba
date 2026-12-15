@@ -393,6 +393,15 @@ def _one_cell_steps(data, inputs, given_f, steps, head, fmt, inotes=None):
         if inotes and a in inotes: return inotes[a]
         lab, name = label(a); raw = typed[a]; v = num(a)
         t = f'<b>{lab}' + (f' ({name})' if name else '') + ':</b> כותבים ' + XL(raw) + '.'
+        if LESSON >= 7:   # lesson 7 (15.12.2026): notes in the words of present value and of a series; lessons 1-6 keep theirs
+            if name == 'pmt': t += ' אין תשלום קבוע: pmt של 0.' if v == 0 else (' התשלום הקבוע. הכסף יוצא, ולכן במינוס.' if v is not None and v < 0 else ' התשלום הקבוע שמתקבל: בפלוס.')
+            elif name == 'pv': t += ' אין סכום חד פעמי היום.' if v == 0 else (' סכום שיוצא היום: במינוס.' if v is not None and v < 0 else ' סכום שמתקבל היום: בפלוס.')
+            elif name == 'rate' and a in given_f: t += ' הריבית הנתונה היא לתקופה אחרת מתקופת התשלום, ולכן ממירים אותה בתוך התא, בחזקה.'
+            elif name == 'rate': t += (' יש תשלום קבוע, ולכן זו הריבית לתקופת התשלום.' if has_pmt(a) else ' הריבית הנתונה, לתקופה אחת.') + ' אחוזים כותבים עם סימן האחוז.'
+            elif name == 'nper': t += (' יש תשלום קבוע, ולכן זה מספר התשלומים.' if has_pmt(a) else ' מספר התקופות, באותה יחידה כמו rate.') + (' ההמרה נכתבת כנוסחה.' if a in given_f else '')
+            elif name == 'fv': t += ((' אין סכום נוסף ביום התשלום האחרון: הכול ב-pmt.' if has_pmt(a) else ' אין סכום בסוף.') if v == 0 else
+                                     ' סכום חד פעמי ביום האחרון' + (', מעבר לתשלום הקבוע' if has_pmt(a) else '') + (': הכסף יוצא, ולכן במינוס.' if v is not None and v < 0 else ': בפלוס.'))
+            return t
         if name == 'pmt': t += ' אין הפקדה קבועה בשלב הזה.' if v == 0 else (' ההפקדה הקבועה. הכסף יוצא, ולכן במינוס.' if v is not None and v < 0 else ' תשלום קבוע שמתקבל: בפלוס.')
         elif name == 'pv': t += ' אין סכום חד פעמי בתחילת הדרך.' if v == 0 else (' סכום חד פעמי שמופקד: הכסף יוצא, ולכן במינוס.' if v is not None and v < 0 else ' סכום שמתקבל היום: בפלוס.')
         elif name == 'rate' and a in given_f: t += ' הריבית הנתונה היא לתקופה אחרת מתקופת התשלום, ולכן ממירים אותה בתוך התא.'
@@ -402,6 +411,7 @@ def _one_cell_steps(data, inputs, given_f, steps, head, fmt, inotes=None):
         return t
     def note_f(a, f):
         lab, name = label(a)
+        if LESSON >= 7 and re.fullmatch(r'=-[A-Z]+\d+', f): return f'<b>{lab}' + (f' ({name})' if name else '') + ':</b> ' + XL(f) + '. השווי שחישבנו בעמודה הקודמת, בנקודה שבה השלב הזה מסתיים, נכנס לכאן בסימן הפוך.'
         if re.fullmatch(r'=-[A-Z]+\d+', f): return f'<b>{lab}' + (f' ({name})' if name else '') + ':</b> ' + XL(f) + '. ה-FV של השלב הקודם נכנס לכאן בסימן הפוך: הוא שוב הפקדה.'
         return f'<b>{lab}:</b> כותבים ' + XL(f.replace('$', '¤')) + '.'
     out, done = [], set()
@@ -560,7 +570,9 @@ def QX(sid, tag, title, stem, task, data, sol, widths, head, note=None, qmc='', 
 
 def MCX(sid, title, h, item, task, data, sol, widths, head, **kw):
     """A multiple choice question with a live sheet beside it, where the answer is computed with the right formula."""
-    if LESSON >= 5:
+    if LESSON >= 7:   # lesson 7: a check is not a rung of the ladder, so it takes no question number
+        h = 'בדיקה: ' + re.sub(r'^בדיקה:\s*', '', h)
+    elif LESSON >= 5:
         QN[0] += 1
         h = f'שאלה {QN[0]}: ' + re.sub(r'^בדיקה:\s*', '', h)
     qt = re.sub('<[^>]+>', ' ', item.split('<div class="w">')[0]); qt = re.sub(r'\s+', ' ', qt).strip()
