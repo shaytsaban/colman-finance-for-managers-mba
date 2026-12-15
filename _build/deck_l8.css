@@ -35,3 +35,7 @@
 .sf-bar{display:flex;gap:10px;margin-top:auto}
 .sf-bar button{font:inherit;font-weight:800;font-size:17px;border-radius:10px;padding:6px 14px;cursor:pointer;border:0;background:#27447f;color:#fff}
 .sf-bar .sf-show{background:#6d4df2}.sf-bar .sf-rst{background:#e9ecf3;color:#16213a}
+/* lesson 8, part 2 (15.12.2026): two wordings, each row a quote beside its timeline */
+.wrow{display:grid;grid-template-columns:1fr 1.45fr;gap:10px;margin-bottom:8px;align-items:stretch}.wrow>.card{margin:0}
+.wtx p{margin:3px 0;font-size:19px;line-height:1.35}.wtx .wq{font-weight:700;color:#1b2d55;background:#f3f0ff;border-radius:8px;padding:4px 8px}
+.offx svg{display:block;width:100%;height:auto}.offx .vk{display:flex;flex-wrap:wrap;gap:2px 16px}

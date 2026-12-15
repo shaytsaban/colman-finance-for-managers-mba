@@ -6,7 +6,7 @@ COURSE = 'מימון למנהלות ומנהלים'
 INST = 'המסלול האקדמי המכללה למנהל · MBA'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 6, 2: 7, 3: 7, 4: 7, 5: 5, 6: 5, 7: 6, 8: 5}[LESSON]
+TOTAL_PARTS = {1: 6, 2: 7, 3: 7, 4: 7, 5: 5, 6: 5, 7: 6, 8: 6}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The first meeting date is not in the source files.
 LMETA = {
  1: dict(date='', h1=('מבוא למימון:', 'מטרת הפירמה וערך עתידי'), title='מבוא למימון וערך עתידי',
@@ -38,8 +38,8 @@ LMETA = {
          cover='סיכום מפגש 6 בשקף אחד, מפת החלטות אינטראקטיבית, ערך נוכחי של סדרה והארגומנט pmt, מהניסוח לחמש השורות, למה זה השווי, סולם תרגול מהקל אל הכבד, בחירה בין חלופות בשקלים של היום, fv כתוספת בסוף, פיצול התשלום האחרון, סדרה שמתחילה מאוחר, תשע שאלות בית עם ציר זמן שנפתח בלחיצות, ותרגול עצמי עם פתרון מלא.',
          next_h='ערך נוכחי: כמה סדרות, וריבית שמשתנה', next_t='ממשיכים מהמקום שעצרנו: חוזה מיידי מול חוזה מאוחר, וסדרה ואחריה סדרה. אחר כך תרגול אינטנסיבי, מהקל אל הכבד: כמה סדרות, ריבית שמשתנה באמצע סדרה, ושילובים של שניהם.'),
  8: dict(date='', h1=('ערך נוכחי:', 'כמה סדרות וריבית שמשתנה'), title='ערך נוכחי: כמה סדרות וריבית שמשתנה',
-         sub='פותחים במפגש 7 בשקף אחד, ובתרגיל ״איפה עוצרים?״. אחר כך כלל אחד, עוצרים בכל שינוי, וסולם של שמונה מדרגות: קודם עוד סדרות, אחר כך ריבית שמשתנה, ובסוף הכול יחד.', chip='כל שאלה נפתרת ב-Excel',
-         cover='מפגש 7 בשקף אחד, תרגיל אינטראקטיבי ״איפה עוצרים?״, הכלל ״עוצרים בכל שינוי״, חוזה מיידי מול חוזה מאוחר, סדרה ואחריה סדרה, הפסקה בין סדרות, שלוש סדרות, ריבית שמשתנה באמצע סדרה שנתית וחודשית, סדרה מאוחרת בריבית משתנה, שאלה שמחברת הכול, שש שאלות בית ותרגול עצמי עם פתרון מלא.',
+         sub='פותחים במפגש 7 בשקף אחד, ובתרגיל ״איפה עוצרים?״. אחר כך סדרה דחויה בשני ניסוחים, ואיך מבדילים ביניהם. ובסוף כלל אחד, עוצרים בכל שינוי, וסולם של שמונה מדרגות: עוד סדרות, ריבית שמשתנה, והכול יחד.', chip='כל שאלה נפתרת ב-Excel',
+         cover='מפגש 7 בשקף אחד, תרגיל אינטראקטיבי ״איפה עוצרים?״, סדרה דחויה בשני ניסוחים (״הראשון בעוד X״ מול ״X בלי תקבולים״), הכלל ״עוצרים בכל שינוי״, חוזה מיידי מול חוזה מאוחר, סדרה ואחריה סדרה, הפסקה בין סדרות, שלוש סדרות, ריבית שמשתנה באמצע סדרה שנתית וחודשית, סדרה מאוחרת בריבית משתנה, שאלה שמחברת הכול, שש שאלות בית ותרגול עצמי עם פתרון מלא.',
          next_h='הלוואות ולוחות סילוקין', next_t='סכום ההלוואה הוא הערך הנוכחי של ההחזרים: ההחזר החודשי, ויתרת ההלוואה בכל רגע.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -640,5 +640,5 @@ def RL(items, start=1):
 exec(R('content_g.py'))
 for _f in ['content_fv.py'] + {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_kit3.py', 'content_l3a.py', 'content_l3b.py', 'content_l3c.py'], 4: ['content_kit3.py', 'content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_kit3.py', 'content_l5o.py', 'content_l5f.py', 'content_l5a.py', 'content_l5h.py'], 6: ['content_kit3.py', 'content_kit6.py', 'content_l6a.py', 'content_l6b.py', 'content_l6d.py'],
                                7: ['content_kit3.py', 'content_kit6.py', 'content_kit7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7c.py'],
-                               8: ['content_kit3.py', 'content_kit6.py', 'content_kit7.py', 'content_l8a.py', 'content_l8b.py', 'content_l8c.py']}[LESSON]:
+                               8: ['content_kit3.py', 'content_kit6.py', 'content_kit7.py', 'content_l8a.py', 'content_l8w.py', 'content_l8b.py', 'content_l8c.py']}[LESSON]:
     exec(R(_f))
