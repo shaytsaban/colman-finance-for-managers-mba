@@ -172,15 +172,62 @@ QX('q-grace', 'שאלה', 'גרייסי זכתה בלוטו: עכשיו, או ב
 
 # Shay in class, 15.12.2026 (19:00 group): a student from the class beside Valdi, with a joke on the grey market. Deck only, not in the summary.
 import base64 as _b64m
-_nissim = '' if MODE == 'pdf' else ('<div class="card" style="display:flex;align-items:center;gap:16px;margin-top:12px">'
+_nissim = '' if MODE == 'pdf' else ('<div class="card" style="display:flex;align-items:center;gap:14px;margin-top:10px;padding:10px 14px">'
     '<img src="data:image/png;base64,' + _b64m.b64encode(open(os.path.join(H, 'assets', 'l7_nissim.png'), 'rb').read()).decode()
-    + '" alt="ניסים" style="width:230px;height:auto;border-radius:10px;flex:none">'
-    + '<p style="margin:0;font-size:22px;line-height:1.5"><b>' + TX('ניסים, על ההצעה של ולדי:') + '</b><br>' + TX('״8% לשנה? בשוק האפור שאני חייב לו, זה 8% לשבוע.״') + '</p></div>')
+    + '" alt="ניסים" style="width:150px;height:auto;border-radius:10px;flex:none">'
+    + '<p style="margin:0;font-size:19px;line-height:1.4"><b>' + TX('ניסים, על ההצעה של ולדי:') + '</b><br>' + TX('״8% לשנה? בשוק האפור שאני חייב לו, זה 8% לשבוע.״') + '</p></div>')
+# Shay in class, 15.12.2026 (19:00 group), from his board: the last payment split on the axis, 90,000 = 48,000 in pmt + 42,000 in fv,
+# click by click, and two popups on the two wrong entries (nper 19 with fv 90,000; nper 20 with fv 90,000). Deck only.
+_r8q = 1.08 ** 0.25 - 1
+assert (round(_fin.PV(_r8q, 19, -48000, -90000), 2), round(_fin.PV(_r8q, 20, -48000, -90000), 2)) == (819004.05, 850482.12)
+
+
+def _vsplit_svg():
+    W, fs, T = 490, 17, _lib._txt
+    X = {0: 24, 1: 95, 2: 165, '...': 226, 19: 288, 20: 362}
+    ya, r1, r2, h = 34, 46, 80, 28
+    cw = lambda t: len(t) * fs * .56 + 14
+    def chip(x, y, t, fill, stroke, col):
+        return (f'<rect x="{x - cw(t) / 2:.1f}" y="{y}" width="{cw(t):.1f}" height="{h}" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+                + T(x, y + h - 8, t, fs, W, fill=col, weight=800))
+    o = ('#ffe3bf', '#f0a040', '#b8391f')
+    p = [f'<line x1="6" y1="{ya}" x2="{W - 12}" y2="{ya}" stroke="#1b2d55" stroke-width="2.6"/><polygon points="{W - 2},{ya} {W - 14},{ya - 6} {W - 14},{ya + 6}" fill="#1b2d55"/>']
+    for t, x in X.items():
+        if t == '...':
+            p.append(T(x, 20, '...', fs, W, fill='#7a8299', weight=800) + T(x, r1 + h - 8, '...', fs, W, fill='#b8391f', weight=800)); continue
+        p.append(f'<line x1="{x}" y1="{ya - 6}" x2="{x}" y2="{ya + 6}" stroke="#1b2d55" stroke-width="2.2"/>' + T(x, 22, str(t), fs, W, fill='#c4421f', weight=800))
+    for t in (1, 2, 19):
+        p.append(chip(X[t], r1, '48,000', *o))
+    # before the first click: the last payment as one sum; it gives way to the split
+    p.append(f'<g class="st xo" data-n="10">' + chip(X[20], r1, '90,000', '#ffd0c4', '#c4421f', '#a3341a') + '</g>')
+    bx, yt, yb = X[20] + 40, r1 + 1, r2 + h - 1; ym = (yt + yb) / 2
+    p.append(f'<g class="st an-pop" data-n="10">' + chip(X[20], r1, '48,000', *o) + chip(X[20], r2, '42,000', '#ffd6e8', '#d6457a', '#a01f55')
+             + f'<path d="M{bx} {yt} q8 0 8 8 V{ym - 6} q0 6 7 6 q-7 0 -7 6 V{yb - 8} q0 8 -8 8" fill="none" stroke="#1b2d55" stroke-width="2"/>'
+             + T(bx + 21, ym + 6, '90,000', fs, W, anchor='start', fill='#a3341a', weight=800) + '</g>')
+    ylab = r2 + h - 6
+    p.append(f'<g class="st" data-n="20"><path d="M{X[1] - 30} {r1 + h + 4} v5 H{X[19] + 30} v-5" fill="none" stroke="#6d4df2" stroke-width="1.8"/>'
+             + T((X[1] + X[19]) / 2, ylab + 4, 'pmt = −48,000 · nper = 20', fs, W, fill='#4b32b8', weight=800)
+             + T(X[20] + 8, r2 + h + 24, 'fv = −42,000', fs, W, fill='#a01f55', weight=800) + '</g>')
+    H = r2 + h + 32
+    return (f'<svg class="tl" dir="ltr" viewBox="0 0 {W} {H}" role="img" aria-label="פירוק התשלום האחרון על ציר הזמן">' + ''.join(p) + '</svg>')
+
+
+_w19 = ('Excel מבין כך: 19 תשלומים של 48,000, בזמנים 1 עד 19, ואת ה-fv הוא שם בסוף התקופה האחרונה, בזמן 19. כלומר ה-90,000 יוצא בזמן 19, '
+        'במקום בזמן 20: תקופה אחת מוקדם מדי. התוצאה 819,004.05, במקום 817,814.13.')
+_w20 = ('Excel מבין כך: 20 תשלומים של 48,000, בזמנים 1 עד 20, ועוד 90,000 ב-fv בזמן 20. בזמן 20 יוצאים 138,000 במקום 90,000: '
+        'ה-48,000 של זמן 20 נספר פעמיים. התוצאה 850,482.12, במקום 817,814.13.')
+_vsplit = ('<p>' + TX('פירוק התשלום האחרון: 90,000 = 48,000 ב-pmt ועוד 42,000 ב-fv. כשיש סדרה, fv הוא רק התוספת לתשלום האחרון, מעבר לקבוע.') + '</p>'
+           '<p>' + TX('טעות 1, nper 19 ו-fv של 90,000: ' + _w19) + '</p><p>' + TX('טעות 2, nper 20 ו-fv של 90,000: ' + _w20) + '</p>') if MODE == 'pdf' else (
+    '<div class="card tlw vsp" style="margin-top:10px;padding:8px 12px 6px">'
+    + _vsplit_svg()
+    + ST(2, '<p style="margin:2px 0 0;font-size:18px;line-height:1.35">' + TX('כשיש סדרה, fv הוא רק התוספת לתשלום האחרון, מעבר לקבוע.') + '</p>')
+    + ST(2, '<div class="vk">' + MORE('טעות 1: <bdi dir="ltr">nper 19, fv 90,000</bdi>', _w19, 'up') + MORE('טעות 2: <bdi dir="ltr">nper 20, fv 90,000</bdi>', _w20, 'up') + '</div>')
+    + '</div>')
 _d, _s, _f, _o = ft([dict(h='מסלול 2', rate='=(1+8%)^(1/4)-1', nper=20, pmt=-48000, fv='=-90000+48000')], target='pv')
 QX('q-valm', 'שאלה', 'ולדי: מזומן, או תשלומים רבעוניים?', ['ולדי קונה מכונה לחימום נקניק. מסלול 1: 800,000 ש״ח במזומן, היום. מסלול 2: 48,000 ש״ח בתום כל רבעון, 5 שנים, אבל התשלום האחרון (ה-20) הוא 90,000 ש״ח. הריבית השנתית האפקטיבית 8%.',
                                                          '<b>נדרש:</b> באיזה מסלול ולדי יבחר?'],
    'מסבירים יחד. משלמים, ולכן בוחרים בערך הנוכחי הנמוך. והתשלום האחרון שונה.',
-   _d, _s, [210, 50, 210], [1], fmt=_f, kicktag='מדרגה 5 מתוך 11 · מסבירים יחד', qmc=_nissim,
+   _d, _s, [210, 50, 210], [1], fmt=_f, kicktag='מדרגה 5 מתוך 11 · מסבירים יחד', qmc=_vsplit + _nissim,
    hints=['rate: =(1+8%)^(1/4)-1. nper 20. pmt −48,000.', 'fv: רק התוספת בסוף: =-90000+48000, כלומר −42,000.'], remind='=PV(C2,C3,C4,C6)', partial=[],
    traps={'C5': [('=PV(C2,C3,C4,-90000)', 'ב-fv רק התוספת: 48,000 מתוך ה-90,000 כבר ב-pmt. fv: =-90000+48000.')]},
    inotes={'C2': '<b>rate:</b> כותבים ' + XL('=(1+8%)^(1/4)-1') + '. תשלום רבעוני: ריבית רבעונית.', 'C3': '<b>nper:</b> כותבים ' + XL('=5*4') + '. ארבעה תשלומים בשנה, 5 שנים: 20 תשלומים.', 'C4': '<b>pmt:</b> כותבים ' + XL('-48000') + '. ולדי משלם: מינוס.',

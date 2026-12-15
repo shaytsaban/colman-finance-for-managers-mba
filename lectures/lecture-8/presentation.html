@@ -843,6 +843,10 @@ svg .st.show .ring{animation:xlring 1.6s ease-out 1s 2}
 /* the plan of a series question (SPLAN, content_kit7.py) */
 .stage.l7 .sp7 svg{display:block;width:100%;height:auto}
 .stage.l7 .sp7 .splk{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px 16px;margin-top:2px}
+/* lesson 7, slide 18 (15.12.2026): the last payment split on the axis; .xo is shown until its click, then gives way */
+.stage.l7 .vsp svg{display:block;width:100%;height:auto}.stage.l7 .vsp .vk{display:flex;flex-wrap:wrap;gap:2px 18px}
+.stage.l7 .vsp svg .st.xo:not(.show){opacity:1}.stage.l7 .vsp svg .st.xo.show{opacity:0}
+@media print{.vsp .xo{display:none}}
 /* lesson 8 on: "where do we stop?" (.sf, l8.js) */
 .sf{display:grid;grid-template-columns:300px 1fr;gap:14px;height:100%;font-size:17px}
 .sf-sto{display:flex;flex-direction:column;gap:8px}
