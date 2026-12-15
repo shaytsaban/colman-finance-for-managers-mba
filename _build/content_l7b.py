@@ -301,13 +301,13 @@ QX('q-inbar', 'שאלה', 'ענבר: התקבול הראשון בתום שנה 4
           dict(cells={'D5': '=PV(D2,D3,D4,D6)'}, note='<b>שלב 2:</b> −23,301.20. זה השווי היום.')],
    done='23,301.20 ש״ח.', xtitle='ענבר')
 
-# Shay in class, 15.12.2026 (19:00 group): Nissim's photo on a bourekas box, "ניסימוקו", beside the late monthly series. An original
+# Shay in class, 15.12.2026 (19:00 group): Nissim's photo on a bourekas box, "ניסימיקו", beside the late monthly series. An original
 # drawing (no real brand). Deck only.
 def _bourekas():
     img = 'data:image/png;base64,' + _b64m.b64encode(open(os.path.join(H, 'assets', 'l7_nissim2.png'), 'rb').read()).decode()
     T = _lib._txt; W, Hh = 390, 88
     tri = lambda x, y, f: f'<path d="M{x} {y} l9 -15 l9 15 z" fill="{f}" stroke="#a8641c" stroke-width="1"/>'
-    return (f'<svg class="tl" dir="ltr" viewBox="0 0 {W} {Hh}" style="display:block;width:100%;height:auto" role="img" aria-label="אריזת בורקס ניסימוקו">'
+    return (f'<svg class="tl" dir="ltr" viewBox="0 0 {W} {Hh}" style="display:block;width:100%;height:auto" role="img" aria-label="אריזת בורקס ניסימיקו">'
             '<defs><clipPath id="nsk"><ellipse cx="52" cy="48" rx="35" ry="33"/></clipPath></defs>'
             f'<rect x="2" y="6" width="{W - 4}" height="{Hh - 9}" rx="11" fill="#f7d98f" stroke="#a8641c" stroke-width="2"/>'
             f'<rect x="2" y="6" width="{W - 4}" height="9" rx="4" fill="#e3a94f"/>'
@@ -315,7 +315,7 @@ def _bourekas():
             f'<image href="{img}" x="15" y="13" width="74" height="70" preserveAspectRatio="xMidYMid slice" clip-path="url(#nsk)"/>'
             '<rect x="100" y="20" width="280" height="30" rx="7" fill="#c8102e"/>'
             + tri(110, 43, '#f2c46a') + tri(352, 43, '#f2c46a')
-            + T(240, 42, 'בורקס ניסימוקו', 21, W, fill='#fff', weight=900)
+            + T(240, 42, 'בורקס ניסימיקו', 21, W, fill='#fff', weight=900)
             + T(240, 74, 'נפתח בחודש 37. עד אז, pmt של 0', 17, W, fill='#5a2d0c', weight=800)
             + '</svg>')
 
