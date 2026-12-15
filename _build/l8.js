@@ -10,10 +10,10 @@ document.querySelectorAll('.sf').forEach(function(sf){
       tab=sf.querySelector('.sf-tab'),qt=sf.querySelector('.sf-qt'),intro=sf.querySelector('.sf-intro'),cur=null,mine={};
   function plan(c){  // the stops and the stages of a story
     var N=c.f.length,fb2=c.f.slice(),extra=0;
-    if(N>1&&fb2[N-1]!==fb2[N-2]&&fb2[N-2]!==0){extra=fb2[N-1]-fb2[N-2];fb2[N-1]=fb2[N-2];}
+    if(N>1&&fb2[N-1]!==fb2[N-2]&&fb2[N-2]!==0&&fb2[N-1]!==0){extra=fb2[N-1]-fb2[N-2];fb2[N-1]=fb2[N-2];}
     var stops={},why={};
     for(var t=1;t<N;t++){var a=fb2[t-1],b=fb2[t],r1=c.r[t-1],r2=c.r[t],w=[];
-      if(a!==b){if(a===0)w.push('בתום '+c.u+' '+(t+1)+' מתחילה סדרה: היא נוחתת תקופה אחת לפני התשלום הראשון');else if(b===0)w.push('אחרי זמן '+t+' אין עוד תשלומים');else w.push('הסכום משתנה מ-'+L(fmt(a))+' ל-'+L(fmt(b)));}
+      if(a!==b){if(a===0)w.push('בתום '+c.u+' '+(t+1)+' מתחילה סדרה: היא נוחתת תקופה אחת לפני התשלום הראשון');else if(b===0)w.push('בזמן '+t+' הסדרה נעצרת: מתחיל קטע בלי תשלומים, שלב עם pmt של 0');else w.push('הסכום משתנה מ-'+L(fmt(a))+' ל-'+L(fmt(b)));}
       if(r1!==r2)w.push('הריבית משתנה מ-'+L(r1)+' ל-'+L(r2));
       if(w.length){stops[t]=1;why[t]=w.join(', וגם ');}}
     var cuts=[0].concat(Object.keys(stops).map(Number)).concat([N]),st=[],k=0;
@@ -44,14 +44,14 @@ document.querySelectorAll('.sf').forEach(function(sf){
   sf.addEventListener('click',function(e){if(!e.target.closest('[data-go]'))e.stopPropagation();});
   SS.forEach(function(b,i){b.addEventListener('click',function(){SS.forEach(function(x){x.classList.toggle('on',x===b);});cur=i;mine={};tab.innerHTML='';
     intro.classList.add('gone');qt.innerHTML='<b>השאלה:</b> '+b.querySelector('.t').innerHTML;draw();say('לחצו על כל נקודה על הציר שבה משהו משתנה, ואז ״בדיקה״. זמן 0 והסוף אינם נקודות עצירה.');});});
-  sf.querySelector('.sf-chk').addEventListener('click',function(){if(cur==null){say('קודם בוחרים שאלה מלמעלה.','bad');return;}
+  sf.querySelector('.sf-chk').addEventListener('click',function(){if(cur==null){say('קודם בוחרים שאלה מימין.','bad');return;}
     var P=draw('chk'),c=SC[cur],miss=[],bad=[],ok=0;
     for(var t=1;t<P.N;t++){if(P.stops[t]&&mine[t])ok++;else if(P.stops[t])miss.push(t);else if(mine[t])bad.push(t);}
-    if(!miss.length&&!bad.length){say('<b>כל נקודות העצירה נכונות.</b> '+(ok?'':'אין כאן אף נקודת עצירה: שלב אחד. ')+'הנה השלבים, מהסוף להיום.','ok');table(P,c);draw('all');return;}
+    if(!miss.length&&!bad.length){say(ok?'<b>כל נקודות העצירה נכונות.</b> הנה השלבים, מהסוף להיום.':'<b>נכון: אין כאן נקודות עצירה.</b> שלב אחד, עמודה אחת.','ok');table(P,c);draw('all');return;}
     var m='';if(miss.length)m+='<b>חסרה נקודה:</b> '+miss.map(function(t){return 'בזמן '+t+': '+P.why[t]+'.';}).join(' ')+' ';
-    if(bad.length)m+='<b>מיותרת:</b> '+bad.map(function(t){return 'בזמן '+t+(t===P.N-1&&P.extra?' הסכום האחרון שונה, אבל לא עוצרים: ההפרש נכנס ל-fv.':' לא משתנה כלום: אותו סכום ואותה ריבית משני הצדדים.');}).join(' ');
+    if(bad.length)m+='<b>מיותרת:</b> '+bad.map(function(t){var c2=SC[cur].f;return 'בזמן '+t+(t===P.N-1&&P.extra?' הסכום האחרון שונה, אבל לא עוצרים: ההפרש נכנס ל-fv.':(P.stops[t-1]&&c2[t-1]!==c2[t-2]&&c2[t-1]!==0)?' מגיע התשלום הראשון של הסדרה החדשה. היא נוחתת תקופה אחת לפניו: עוצרים בזמן '+(t-1)+'.':' לא משתנה כלום: אותו סכום ואותה ריבית משני הצדדים.');}).join(' ');
     say(m,'bad');});
-  sf.querySelector('.sf-show').addEventListener('click',function(){if(cur==null){say('קודם בוחרים שאלה מלמעלה.','bad');return;}
+  sf.querySelector('.sf-show').addEventListener('click',function(){if(cur==null){say('קודם בוחרים שאלה מימין.','bad');return;}
     var P=plan(SC[cur]);mine={};for(var t in P.stops)mine[t]=true;draw('all');table(P,SC[cur]);
     say(Object.keys(P.stops).length?'<b>נקודות העצירה:</b> '+Object.keys(P.stops).map(function(t){return 'זמן '+t+' ('+P.why[t]+')';}).join('; ')+'.':'<b>אין נקודות עצירה:</b> שלב אחד.','ok');});
   sf.querySelector('.sf-rst').addEventListener('click',function(){cur=null;mine={};SS.forEach(function(x){x.classList.remove('on');});ax.innerHTML='';tab.innerHTML='';qt.innerHTML='';say('');intro.classList.remove('gone');});

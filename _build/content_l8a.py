@@ -35,7 +35,7 @@ def _sfplan(c):
     """The stops and the stages of a story, as l8.js finds them (for the pdf, and to check the stories here)."""
     f, r, N = list(c['f']), c['r'], len(c['f'])
     extra = 0
-    if N > 1 and f[-1] != f[-2] and f[-2] != 0:
+    if N > 1 and f[-1] != f[-2] and f[-2] != 0 and f[-1] != 0:
         extra, f[-1] = f[-1] - f[-2], f[-2]
     stops = [t for t in range(1, N) if f[t - 1] != f[t] or r[t - 1] != r[t]]
     cuts = [0] + stops + [N]
@@ -63,7 +63,8 @@ def SF(sid, title, h, intro, scen, kick):
     S(sid, title, h,
       f'<div class="sf" data-sc="{_html.escape(json.dumps(data, ensure_ascii=False), quote=True)}"><div class="sf-sto">{sto}</div><div class="sf-main">'
       + '<div class="sf-intro"><b>' + TX('איך עובדים') + '</b><ol><li>' + TX('בוחרים שאלה מימין.') + '</li><li>' + TX('לוחצים על כל נקודה על הציר שבה משהו משתנה: סדרה מתחילה או נעצרת, הסכום משתנה, או הריבית משתנה.') + '</li><li>'
-      + TX('״בדיקה״: ירוק נכון, כתום חסר, אדום מיותר, ולכל אחד הסבר. ״הראו לי״ מסמן הכול, ובונה את השלבים.') + '</li></ol><p>' + TX(intro) + '</p></div>'
+      + TX('״בדיקה״: ירוק נכון, כתום חסר, אדום מיותר, ולכל אחד הסבר. ״הראו לי״ מסמן הכול, ובונה את השלבים.') + '</li><li>'
+      + TX('חריג אחד: תשלום אחרון שונה אינו נקודת עצירה. ההפרש נכנס ל-fv של שלב 1, כמו אצל יובל.') + '</li></ol><p>' + TX(intro) + '</p></div>'
       + '<div class="sf-qt"></div><div class="sf-ax"></div><div class="sf-fb"></div><div class="sf-tab"></div>'
       + '<div class="sf-bar"><button class="sf-chk">' + TX('בדיקה') + '</button><button class="sf-show">' + TX('הראו לי') + '</button><button class="sf-rst">' + TX('מתחילים מחדש') + '</button></div></div></div>',
       kick=kick)
@@ -97,10 +98,14 @@ def SQ(sid, tag, title, stem, task, kicktag, st, plan, done_note='', done=None, 
             if isinstance(x['rate'], str) and re.fullmatch(r'=[A-Z]2', x['rate']): cells[f'{L}2'] = x['rate']
             steps.append(dict(cells=cells, note=f'<b>המעבר:</b> ה-pv של שלב {k}, בסימן הפוך, הוא ה-fv של שלב {k + 1}.' + (' אותה ריבית: ' + XL(x['rate']) + '.' if f'{L}2' in cells else '')))
         steps.append(dict(cells={f'{L}5': f'=PV({L}2,{L}3,{L}4,{L}6)'}, note=f'<b>שלב {k + 1}:</b> {_money(pv)}, {x["at"]}.' + (' ' + done_note if k == len(st) - 1 and done_note else '')))
-        hints.append(f'שלב {k + 1}: rate {x["rate"]}, nper {x["nper"]}, pmt {x["pmt"]:,}, fv ' + (str(x.get('fv', 0)) if k == 0 else f'=-{P}5') + '.')
+        rt = f'{x["rate"] * 100:g}%' if not isinstance(x['rate'], str) else x['rate']
+        hints.append(f'שלב {k + 1}: rate {rt}, nper {x["nper"]}, pmt {x["pmt"]:,}, fv ' + (str(x.get('fv', 0)) if k == 0 else f'=-{P}5') + '.')
     widths = {1: [210, 50, 200], 2: [200, 50, 190, 190], 3: [150, 44, 145, 145, 145]}[len(st)]
     inn = dict(inotes or {})
     for k, x in enumerate(st):
+        sp = next((q for q in plan['stages'] if q['k'] == k + 1), None)
+        if not x.get('why') and sp:
+            x['why'] = f'מזמן {sp["b"]} לזמן {sp["a"]}: {sp["a"]} פחות {sp["b"]}, כלומר {sp["a"] - sp["b"]} תקופות.'
         if x.get('why'): inn.setdefault(f'{chr(67 + k)}3', f'<b>nper, שלב {k + 1}:</b> כותבים ' + XL(str(x['nper'])) + '. ' + x['why'])
     QX(sid, tag, title, stem, task, _d, _s, widths, [1], fmt=_f, kicktag=kicktag, qmc=SPLAN(**plan), note=note,
        hints=hints, remind='=PV(C2,C3,C4,C6)', partial=[], traps=traps or {}, inotes=inn, steps=steps,
@@ -117,7 +122,7 @@ S('s-rec7', 'מפגש 7 בשקף אחד', 'מה למדנו במפגש 7, בשק�
           TX('יבגני, 4,000 בכל שנה, 10 שנים, 3%: ') + '<b>' + TX('34,120.81') + '</b>' + TX('. בגיליון: ') + XL('=PV(3%,10,4000,0)'))
   + _tile(2, '2', 'בוחרים בשקלים של היום', 'כל חלופה מגיעה להיום, ורק אז משווים, בלי הסימן.',
           TX('מקבלים: בוחרים בערך הנוכחי הגבוה. משלמים: בנמוך. רונית: 250,000 במזומן מול ') + '<b>' + TX('266,008.62') + '</b>' + TX(' בתשלומים: מזומן.'))
-  + _tile(3, '3', 'תשלום אחרון שונה: מפצלים', 'הקבוע ב-pmt, וההפרש ב-fv. אחרון גדול: ההפרש באותו סימן. אחרון קטן: בסימן הפוך.',
+  + _tile(3, '3', 'תשלום אחרון שונה: מפצלים', 'הקבוע ב-pmt, וההפרש ב-fv. אחרון גדול: ההפרש באותו סימן. אחרון קטן: בסימן הפוך. זו אינה נקודת עצירה.',
           TX('יובל, 25,000 במקום 10,000: ') + XL('=25000-10000') + TX(' ב-fv.'))
   + _tile(4, '4', 'סדרה מאוחרת: שני שלבים', 'שלב 1: הסדרה, נוחתת תקופה לפני התשלום הראשון. שלב 2: הדרך להיום, עם pmt של 0, ו-fv של ' + '=-C5.',
           TX('ענבר, 5,000 משנה 4 עד 9, 4%: שלב 1 נוחת בזמן 3, והשווי היום ') + '<b>' + TX('23,301.20') + '</b>.')
@@ -127,9 +132,9 @@ S('s-rec7', 'מפגש 7 בשקף אחד', 'מה למדנו במפגש 7, בשק�
 
 assert round(_fin.PV(0.03, 10, 4000, 0), 2) == -34120.81 and round(_fin.PV(0.04, 3, 0, -_fin.PV(0.04, 6, 5000, 0)), 2) == -23301.20
 SF('s-stops7', 'איפה עוצרים? מפגש 7', 'איפה עוצרים? ארבע שאלות ממפגש 7',
-   'כל נקודת עצירה היא גבול בין שתי עמודות בגיליון. הסוף והיום אינם נקודות עצירה: שם השלבים מתחילים ונגמרים.',
+   'במפגש 6 עצרנו בכל סכום. בסדרה, pmt אחד מטפל בכל התשלומים, ולכן עוצרים רק כשסדרה מתחילה, נעצרת או משתנה, או כשהריבית משתנה. כל נקודת עצירה היא גבול בין שתי עמודות.',
    [('א', 'יבגני: 4,000 ש״ח בתום כל שנה, 10 שנים. ריבית 3%.', 'שנה', [4000] * 10, ['3%'] * 10),
-    ('ב', 'נכס: 6,000 ש״ח בתום כל שנה, 5 שנים, ובשנה 5 מתקבלים 26,000 ש״ח במקום 6,000. ריבית 4%.', 'שנה', [6000] * 4 + [26000], ['4%'] * 5),
+    ('ב', 'נכס: 6,000 ש״ח בתום כל שנה, 5 שנים, ובתום שנה 5 מתקבלים 26,000 ש״ח במקום 6,000. ריבית 4%.', 'שנה', [6000] * 4 + [26000], ['4%'] * 5),
     ('ג', 'ענבר: 5,000 ש״ח בתום כל שנה, מתום שנה 4 עד תום שנה 9. ריבית 4%.', 'שנה', [0] * 3 + [5000] * 6, ['4%'] * 9),
     ('ד', 'יובל: 10,000 ש״ח בתום כל שנה, מתום שנה 3 עד תום שנה 8, והאחרון 25,000 ש״ח. ריבית 5%.', 'שנה', [0] * 2 + [10000] * 5 + [25000], ['5%'] * 8)],
    'חלק 1 · תרגיל אינטראקטיבי')
