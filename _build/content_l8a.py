@@ -70,50 +70,6 @@ def SF(sid, title, h, intro, scen, kick):
       kick=kick)
 
 
-def _num(x, rates):
-    if not isinstance(x, str): return x
-    e = x[1:]
-    if re.fullmatch(r'[A-Z]2', e): return rates[e[0]]
-    return eval(e.replace('%', '/100').replace('^', '**'), {})
-
-
-def _money(v):
-    return ('−' if v < 0 else '') + f'{abs(v):,.2f}'
-
-
-def SQ(sid, tag, title, stem, task, kicktag, st, plan, done_note='', done=None, xtitle='', traps=None, inotes=None, note=None):
-    """A question solved in stages, one column per stage from the end (C, D, E): rate, nper and pmt of each stage, the fv of stage 1,
-    and the fv of every later stage linked to the pv of the stage before it. st: dict(h, rate, nper, pmt, fv (stage 1), at, why)."""
-    cols = [dict(h=x['h'], rate=x['rate'], nper=x['nper'], pmt=x['pmt'], fv=x.get('fv', 0)) for x in st]
-    _d, _s, _f, _o = ft(cols, target='pv')
-    rates, pv, steps, hints = {}, None, [], []
-    for k, x in enumerate(st):
-        L, P = chr(67 + k), chr(66 + k)
-        rates[L] = _num(x['rate'], rates)
-        fv = _num(x.get('fv', 0), rates) if k == 0 else -pv
-        pv = _fin.PV(rates[L], _num(x['nper'], rates), x['pmt'], fv)
-        if k:
-            del _d[f'{L}6']; _s[f'{L}6'] = f'=-{P}5'
-            cells = {f'{L}6': f'=-{P}5'}
-            if isinstance(x['rate'], str) and re.fullmatch(r'=[A-Z]2', x['rate']): cells[f'{L}2'] = x['rate']
-            steps.append(dict(cells=cells, note=f'<b>המעבר:</b> ה-pv של שלב {k}, בסימן הפוך, הוא ה-fv של שלב {k + 1}.' + (' אותה ריבית: ' + XL(x['rate']) + '.' if f'{L}2' in cells else '')))
-        steps.append(dict(cells={f'{L}5': f'=PV({L}2,{L}3,{L}4,{L}6)'}, note=f'<b>שלב {k + 1}:</b> {_money(pv)}, {x["at"]}.' + (' ' + done_note if k == len(st) - 1 and done_note else '')))
-        rt = f'{x["rate"] * 100:g}%' if not isinstance(x['rate'], str) else x['rate']
-        hints.append(f'שלב {k + 1}: rate {rt}, nper {x["nper"]}, pmt {x["pmt"]:,}, fv ' + (str(x.get('fv', 0)) if k == 0 else f'=-{P}5') + '.')
-    widths = {1: [210, 50, 200], 2: [200, 50, 190, 190], 3: [150, 44, 145, 145, 145]}[len(st)]
-    inn = dict(inotes or {})
-    for k, x in enumerate(st):
-        sp = next((q for q in plan['stages'] if q['k'] == k + 1), None)
-        if not x.get('why') and sp:
-            x['why'] = f'מזמן {sp["b"]} לזמן {sp["a"]}: {sp["a"]} פחות {sp["b"]}, כלומר {sp["a"] - sp["b"]} תקופות.'
-        if x.get('why'): inn.setdefault(f'{chr(67 + k)}3', f'<b>nper, שלב {k + 1}:</b> כותבים ' + XL(str(x['nper'])) + '. ' + x['why'])
-    QX(sid, tag, title, stem, task, _d, _s, widths, [1], fmt=_f, kicktag=kicktag, qmc=SPLAN(**plan), note=note,
-       hints=hints, remind='=PV(C2,C3,C4,C6)', partial=[], traps=traps or {}, inotes=inn, steps=steps,
-       done=done or f'{_money(abs(pv))} ש״ח.', xtitle=xtitle)
-    AUTOKEY[sid] = (f'{chr(66 + len(st))}5', pv)
-    return pv
-
-
 # ================================================================ part 1: lesson 7 in one slide, and "where do we stop?"
 CUR[0] = 1   # no opener: the recap goes straight in
 S('s-rec7', 'מפגש 7 בשקף אחד', 'מה למדנו במפגש 7, בשקף אחד',

@@ -88,3 +88,6 @@
 .stage.l7 .vsp svg{display:block;width:100%;height:auto}.stage.l7 .vsp .vk{display:flex;flex-wrap:wrap;gap:2px 18px}
 .stage.l7 .vsp svg .st.xo:not(.show){opacity:1}.stage.l7 .vsp svg .st.xo.show{opacity:0}
 @media print{.vsp .xo{display:none}}
+/* lesson 7, the class file (15.12.2026): the drawings of an explanation slide fill their card; the steps list is tight */
+.stage.l7 .dx svg{display:block;width:100%;height:auto}.stage.l7 .dxl{margin:0;padding-inline-start:22px}.stage.l7 .dxl li{margin:0 0 5px;line-height:1.32;font-size:19px}.stage.l7 .dxq p{margin:0 0 4px}.stage.l7 .dxq a.dl{font-size:18px}
+.stage.l7 a.dl{font-weight:800;color:#0f7a6e;border-bottom:2px dashed #0f7a6e;text-decoration:none}

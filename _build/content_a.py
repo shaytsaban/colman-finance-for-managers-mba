@@ -545,6 +545,8 @@ QN = [0]
 def _qnum(tag, kicktag):
     """Lesson 5 on (Shay, 2026-11-29): questions are numbered in deck order, never by their place in the coursebook.
     The kick keeps the mode (explain together, try alone, home, self practice) and drops any source label."""
+    if (tag or '') == 'מהכיתה':   # lesson 7 (15.12.2026): a question from his class file takes no number, so the homework keeps its numbers
+        return tag, kicktag or None
     QN[0] += 1
     t = f'שאלה {QN[0]}' + (' · לבית' if (tag or '').startswith('שאלת בית') else ' · תרגול עצמי' if (tag or '').startswith('תרגול עצמי') else '')
     keep = [x for x in (kicktag or '').split(' · ') if x and 'מחברת' not in x and not x.startswith('שאלה') and x != 'חדשה']
