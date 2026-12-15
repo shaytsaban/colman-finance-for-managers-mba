@@ -338,7 +338,7 @@ page = f'''<!doctype html>
 </ol></div>
 </article>
 <article class="lec" id="lesson-7">
-<div class="lec-head"><div class="lec-n">7</div><div><h3>ערך נוכחי של סדרה ובחירה בין חלופות</h3><div class="sub">מפגש {n(7)} · טיוטה, כפופה לעדכונים</div></div></div>
+<div class="lec-head"><div class="lec-n">7</div><div><h3>ערך נוכחי של סדרה ובחירה בין חלופות</h3><div class="sub">מפגש {n(7)} · {n("15.12.2026")}</div></div></div>
 <div class="lec-body">
 <div><h4>מה לומדים בשיעור</h4><ul class="learn">
 <li>ממשיכים מהמקום שעצרנו במפגש {n(6)}: שקפי התוכן שלא הספקנו (השווי מגיב לציפיות, איך קוראים שאלה שבה הריבית משתנה, כל תקבול עומד בפני עצמו, ולדי על ציר הזמן, איך קוראים כמה סכומים), סיכום, ושאלה אחת</li>
@@ -347,12 +347,12 @@ page = f'''<!doctype html>
 <li>סדרה שמתחילה מאוחר</li>
 <li>אחר כך, לפי הסילבוס: הלוואות ולוחות סילוקין</li>
 </ul></div>
-<div><h4>חומרי השיעור (טיוטה)</h4>
+<div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
-<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS7)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX7)} גיליונות).</span></span></a>
+<a class="lk p" href="lectures/lecture-7/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS7)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX7)} גיליונות).</span></span></a>
 </div></div>
 <div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
-<a class="lk s" href="lectures/lecture-7/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF, טיוטה)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
+<a class="lk s" href="lectures/lecture-7/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
 </div></div>
 <div class="grp"><h5>3. תרגול</h5><div class="links">
 <a class="lk x" href="materials/practice-7.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX7)} גיליונות: שאלות המצגת, שאלת הבית ותרגול עצמי.</span></span></a>
