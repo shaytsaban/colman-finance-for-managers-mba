@@ -126,8 +126,11 @@ for s in parts[None]:
 front = ''.join(f'<h3>{TX(s["h"])}</h3>{s["body"]}' for s in SL if s['kind'] == 'slide' and s['part'] is None)
 body += f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>'
 for n in range(1, TOTAL_PARTS + 1):
-    op = next(s for s in parts[n] if s['kind'] == 'opener')
-    inner = f'<p class="pq">{TX(op["q"])}</p>' + (f'<p>{TX(op["note"])}</p>' if op.get('note') else '') + '<ul class="pl">' + ''.join(f'<li>{TX(x)}</li>' for x in op['learn']) + '</ul>'
+    op = next((s for s in parts[n] if s['kind'] == 'opener'), None)
+    if op is None:   # lesson 7 on: a part without an opener (the lesson 6 recap) takes its heading from its first slide
+        f0 = parts[n][0]
+        op = dict(h=f0['h'], q='', learn=[])
+    inner = (f'<p class="pq">{TX(op["q"])}</p>' if op['q'] else '') + (f'<p>{TX(op["note"])}</p>' if op.get('note') else '') + ('<ul class="pl">' + ''.join(f'<li>{TX(x)}</li>' for x in op['learn']) + '</ul>' if op['learn'] else '')
     for s in parts[n]:
         if s['kind'] == 'opener': continue
         h = '' if s['kind'] == 'cont' else f'<h3>{TX(s["h"])}</h3>'
@@ -162,6 +165,10 @@ if LESSON >= 6:   # lesson 6 on: the walk back in time (relay), the post-dated c
 .relay .q0{font-size:14pt;color:#8a93aa}.relay .nochk{font-size:9.5pt;color:#5d6a86}
 .chqs{display:flex;flex-direction:column;gap:4px}.chq{border:1px solid #a86703;border-radius:5px;padding:3px 8px;background:#fff8e6}.chq .dt{display:block;font-size:9.5pt}.sav{border:1px solid #27447f;border-radius:5px;padding:3px 8px}
 .plan svg{display:block;max-width:85mm;height:auto}.yrtw{display:flex;flex-direction:column;gap:2mm;margin:1mm 0 2mm;max-width:110mm}.yrt{border-collapse:collapse;table-layout:fixed;width:100%;font-size:9pt}.yrt th,.yrt td{border:1px solid #cfd6e6;text-align:center;padding:1px 0}.yrt th{width:13mm;background:#e8eefb}.yrt tr+tr td{font-weight:700}.yrt td.x{border:0}.plan .plh{display:flex;gap:8px;align-items:baseline}
+"""
+if LESSON >= 7:   # lesson 7 on: the lesson 6 recap tiles
+    CSS += """
+.rc4{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rc{border:1px solid #c8cfde;border-radius:6px;padding:4px 8px}.rc-h{display:flex;gap:6px;align-items:center}.rc-n{font-weight:bold;color:#b8391f}.rc p{margin:2px 0}.rc-x{background:#eef2ff;padding:2px 6px}
 """
 page = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{COURSE} | שיעור {LESSON} | סיכום</title><style>{CSS}</style></head><body>{cover}{toc}{body}</body></html>').replace('¤', '$')
 for bad in ('—', '־'):

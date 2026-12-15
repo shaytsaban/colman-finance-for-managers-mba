@@ -1,0 +1,83 @@
+/* Lesson 7 on (2026-12-15): the lesson 6 recap tiles, the decision map, the series that travels to today, the ladder of questions. */
+.stage.l7 .rc4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stage.l7 .rc{padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.stage.l7 .rc-h{display:flex;gap:10px;align-items:center}
+.stage.l7 .rc-h b{font-size:22px;color:var(--navy2);line-height:1.25}
+.stage.l7 .rc-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.stage.l7 .rc p{margin:0;font-size:19.5px;line-height:1.4}
+.stage.l7 .rc-x{background:#eef2ff;border-radius:10px;padding:6px 10px;font-size:19px;line-height:1.4}
+.stage.l7 .pf{display:flex;flex-direction:column;gap:10px}
+.stage.l7 .pf-sto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stage.l7 .pf-s{display:flex;gap:8px;align-items:flex-start;text-align:right;background:#fff;border:2px solid #d9dfee;border-radius:12px;padding:6px 10px;font:inherit;font-size:17px;line-height:1.3;color:#16213a;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.stage.l7 .pf-s .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+.stage.l7 .pf-s:hover{border-color:var(--navy2);transform:translateY(-2px)}
+.stage.l7 .pf-s.on{border-color:#ff6a4d;background:#fff4f1;box-shadow:0 0 0 4px rgba(255,106,77,.22)}
+.stage.l7 .pf-s.on .l{background:#ff6a4d}
+.stage.l7 .pf-main{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:stretch}
+.stage.l7 .pf-map{display:flex;flex-direction:column}
+.stage.l7 .pf-q{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 2px 0 var(--line),0 8px 20px rgba(22,33,58,.06);opacity:.4;transition:opacity .35s}
+.stage.l7 .pf-q.open{opacity:1}
+.stage.l7 .pf-q.skip{opacity:.25}
+.stage.l7 .pf-n{flex:none;width:44px;height:44px;background:var(--navy2);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center}
+.stage.l7 .pf-n i{font-style:normal;color:#fff;font-weight:800;font-size:19px}
+.stage.l7 .pf-q.open .pf-n{background:#ff6a4d}
+.stage.l7 .pf-q>b{font-size:20px;color:var(--navy2);flex:none;width:190px}
+.stage.l7 .pf-opts{display:flex;gap:8px;flex-wrap:wrap}
+.stage.l7 .pf-opts button{font:inherit;font-size:18px;font-weight:700;padding:6px 14px;border-radius:10px;border:2px solid var(--navy2);background:#fff;color:var(--navy2);cursor:pointer;transition:all .25s}
+.stage.l7 .pf-q.open .pf-opts button:hover{background:#eef2ff}
+.stage.l7 .pf-opts button.on{background:#0f9d90;border-color:#0f9d90;color:#fff}
+.stage.l7 .pf-opts button.on:after{content:' ✓'}
+.stage.l7 .pf-opts button.off{opacity:.35}
+.stage.l7 .pf-opts button.bad{animation:pfshake .45s;border-color:#d0362a;color:#d0362a;background:#fde8e6}
+@keyframes pfshake{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.stage.l7 .pf-ar{height:24px;position:relative}
+.stage.l7 .pf-ar:before{content:'';position:absolute;right:31px;top:2px;bottom:8px;width:5px;border-radius:3px;background:#d9dfee;transition:background .4s}
+.stage.l7 .pf-ar:after{content:'';position:absolute;right:25px;bottom:-6px;border:8.5px solid transparent;border-top:12px solid #d9dfee;transition:border-color .4s}
+.stage.l7 .pf-ar.on:before{background:#0f9d90}
+.stage.l7 .pf-ar.on:after{border-top-color:#0f9d90}
+.stage.l7 .pf-ends{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+.stage.l7 .pf-e{font:inherit;background:#eef2ff;border:2px solid #c9d3ee;border-radius:12px;padding:7px 4px;text-align:center;cursor:pointer;transition:all .35s;display:flex;flex-direction:column;gap:2px}
+.stage.l7 .pf-e b{font-size:18.5px;color:var(--navy2);line-height:1.2}
+.stage.l7 .pf-e em{font-style:normal;font-size:16.5px;color:#5b6478}
+.stage.l7 .pf-e.new{border-color:#ff6a4d;background:#fff4f1}
+.stage.l7 .pf-e.new em{color:#b8391f;font-weight:700}
+.stage.l7 .pf-e.on{background:#0f9d90;border-color:#0f9d90;transform:translateY(-4px) scale(1.06);box-shadow:0 10px 24px rgba(15,157,144,.35)}
+.stage.l7 .pf-e.on b,.stage.l7 .pf-e.on em{color:#fff}
+.stage.l7 .pf-e.off{opacity:.35}
+.stage.l7 .pf-out{background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 2px 0 var(--line),0 10px 26px rgba(22,33,58,.06);display:flex;flex-direction:column;gap:8px;min-height:330px}
+.stage.l7 .pf-qt{font-size:18.5px;line-height:1.4;background:#fff8e6;border-right:5px solid #d9822b;border-radius:10px;padding:6px 10px}
+.stage.l7 .pf-qt:empty,.stage.l7 .pf-fb:empty,.stage.l7 .pf-res:empty{display:none}
+.stage.l7 .pf-fb{font-size:18.5px;line-height:1.4}
+.stage.l7 .pf-fb.ok{color:#0b6b62}
+.stage.l7 .pf-fb.bad{color:#b8391f}
+.stage.l7 .pf-intro{font-size:18.5px;line-height:1.45}
+.stage.l7 .pf-intro b{color:var(--navy2);font-size:20px}
+.stage.l7 .pf-intro ol{margin:4px 0;padding-inline-start:22px}
+.stage.l7 .pf-intro p{margin:4px 0 0;color:#5b6478}
+.stage.l7 .pf-intro.gone{display:none}
+.stage.l7 .pf-d{display:none}
+.stage.l7 .pf-d.on{display:flex;flex-direction:column;gap:6px;animation:pfin .45s ease}
+@keyframes pfin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stage.l7 .pf-d h4{margin:0;font-size:22px;color:#0b6b62}
+.stage.l7 .pf-d h4 em{font-style:normal;font-size:17px;color:#5b6478;font-weight:600}
+.stage.l7 .pf-d p{margin:0;font-size:19px;line-height:1.4}
+.stage.l7 .pf-res{font-size:18.5px;line-height:1.4;background:#e6f6f4;border-radius:10px;padding:6px 10px}
+.stage.l7 .pf-bar{display:flex;gap:8px;margin-top:auto}
+.stage.l7 .pf-bar button,.stage.l7 .pf-go{font:inherit;font-size:18px;font-weight:700;padding:7px 14px;border-radius:10px;background:var(--navy2);color:#fff;border:0;cursor:pointer}
+.stage.l7 .pf-bar .pf-rst{background:#eef2ff;color:var(--navy2)}
+.stage.l7 .pf-go{background:#ff6a4d;align-self:flex-start}
+/* the series that travels to today */
+.stage.l7 .serw{padding:6px 10px}
+.stage.l7 .serw svg{display:block;width:100%;height:auto;direction:ltr;unicode-bidi:isolate;font-family:inherit}
+.stage.l7 .ser3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.stage.l7 .ser3 .card p{margin:4px 0 0;font-size:19px;line-height:1.4}
+/* the ladder of questions, easy to hard */
+.stage.l7 .lad{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;margin-top:6px}
+.stage.l7 .rung{font:inherit;display:flex;flex-direction:column;gap:5px;text-align:right;border:0;border-radius:14px 14px 6px 6px;padding:10px 10px 12px;color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(22,33,58,.12);transition:transform .2s}
+.stage.l7 .rung:hover{transform:translateY(-4px)}
+.stage.l7 .rung .k{font-size:30px;font-weight:800;line-height:1}
+.stage.l7 .rung b{font-size:20px;line-height:1.2}
+.stage.l7 .rung span{font-size:17px;line-height:1.3}
+.stage.l7 .rung em{font-style:normal;font-size:16.5px;font-weight:700;background:rgba(255,255,255,.22);border-radius:8px;padding:1px 8px;align-self:flex-start}
+.stage.l7 .lad-ax{display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:#5b6478;margin-top:6px}
+.stage.l7 .pf-qt{display:none!important}
