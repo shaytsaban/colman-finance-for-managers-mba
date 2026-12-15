@@ -30,13 +30,17 @@ def SPLAN(ticks, blocks, stages, split=None, rates=None, links=(), read='', n0=1
         y += fs + 2; ysp = y; y += 6
     yb0, bh = y, fs + 12
     for b in blocks:
-        pad = lambda t: max(13, len(str(b['amts'].get(t, ''))) * fs * .28 + 6)
-        xa, xb = X(b['a']) - pad(b['a']), X(b['b']) + pad(b['b'])
+        pad = lambda t: max(13, len(str(b.get('amts', {}).get(t, ''))) * fs * .28 + 6) if not b.get('mid') else 9
+        xa, xb = (X(b['a']) + 5, X(b['b']) + 3) if b.get('open') else (X(b['a']) - pad(b['a']), X(b['b']) + pad(b['b']))
         p.append(f'<rect x="{xa:.1f}" y="{yb0}" width="{xb - xa:.1f}" height="{bh}" rx="5" fill="#ffe3bf" stroke="#f0a040" stroke-width="1.4"/>')
-        for t, lab in b['amts'].items():
+        for t, lab in b.get('amts', {}).items():
             p.append(T(X(t), yb0 + bh - 8, lab, fs, W, fill='#b8391f', weight=800))
-        if '...' in ticks and b['a'] in ticks and b['b'] in ticks and ticks.index(b['a']) < ticks.index('...') < ticks.index(b['b']):
-            p.append(T(X('...'), yb0 + bh - 8, '...', fs, W, fill='#b8391f', weight=800))
+        if b.get('mid'):
+            p.append(T((xa + xb) / 2, yb0 + bh - 8, b['mid'], fs, W, fill='#b8391f', weight=800))
+        else:
+            ia, ib = ticks.index(b['a']), ticks.index(b['b'])
+            for i in range(ia + 1, ib):
+                if ticks[i] == '...': p.append(T(xs[i], yb0 + bh - 8, '...', fs, W, fill='#b8391f', weight=800))
     y0 = yb0 + bh + 12
     p.append(f'<line x1="6" y1="{y0}" x2="{W - 10}" y2="{y0}" stroke="#1b2d55" stroke-width="2.4"/><polygon points="{W - 2},{y0} {W - 14},{y0 - 6} {W - 14},{y0 + 6}" fill="#1b2d55"/>')
     for i, t in enumerate(ticks):

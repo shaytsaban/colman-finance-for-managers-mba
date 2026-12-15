@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [('8 ו-9', 'קריטריונים לבחינת כדאיות השקעות'), ('10 ו-11', 'קיצוב הון ובניית תחזית תזרימי מזומנים לתכניות השקעה'), (12, 'דיון אקטואלי: מקרה בוחן (Case Study) ומשמעות מעשית של פרספקטיבה פיננסית'), (13, 'חזרה ודיון אינטגרטיבי')]
+UP = [('בהמשך', 'הלוואות ולוחות סילוקין'), ('בהמשך', 'קריטריונים לבחינת כדאיות השקעות'), ('בהמשך', 'קיצוב הון ובניית תחזית תזרימי מזומנים לתכניות השקעה'), (12, 'דיון אקטואלי: מקרה בוחן (Case Study) ומשמעות מעשית של פרספקטיבה פיננסית'), (13, 'חזרה ודיון אינטגרטיבי')]
 D = open(os.path.join(H, '..', 'lectures', 'lecture-1', 'presentation.html'), encoding='utf8').read()
 NS, NX, NM = D.count('<section class="slide'), D.count('act xlq'), D.count('class="mc"')
 D2 = open(os.path.join(H, '..', 'lectures', 'lecture-2', 'presentation.html'), encoding='utf8').read()
@@ -17,7 +17,9 @@ D6 = open(os.path.join(H, '..', 'lectures', 'lecture-6', 'presentation.html'), e
 NS6, NX6 = D6.count('<section class="slide'), D6.count('act xlq')
 D7 = open(os.path.join(H, '..', 'lectures', 'lecture-7', 'presentation.html'), encoding='utf8').read()
 NS7, NX7 = D7.count('<section class="slide'), D7.count('act xlq')
-ups = ''.join(f'<li><span class="un">{n(i if isinstance(i, int) else i.replace(" ו-", "-").replace(" עד ", "-"))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
+D8 = open(os.path.join(H, '..', 'lectures', 'lecture-8', 'presentation.html'), encoding='utf8').read()
+NS8, NX8 = D8.count('<section class="slide'), D8.count('act xlq')
+ups = ''.join(f'<li><span class="un">{n(i) if isinstance(i, int) else i if i == "בהמשך" else n(i.replace(" ו-", "-").replace(" עד ", "-"))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
 css += '''
@@ -369,6 +371,29 @@ page = f'''<!doctype html>
 <li><b>אחר כך, תרגול עצמי</b> (חלק {n(5)}, אחרי שקף הסיום): מאיה (חזרה על מפגש {n(6)}), קצבה, ופיצוי.</li>
 <li><b>בדיקה:</b> הכפתור ״בדיקה״ בגיליון, או קובץ הפתרונות, תא אחר תא.</li>
 </ol></div>
+</article>
+<article class="lec" id="lesson-8">
+<div class="lec-head"><div class="lec-n">8</div><div><h3>ערך נוכחי: כמה סדרות וריבית שמשתנה</h3><div class="sub">מפגש {n(8)} · טיוטה</div></div></div>
+<div class="lec-body">
+<div><h4>מה לומדים בשיעור</h4><ul class="learn">
+<li>פותחים במפגש {n(7)} בשקף אחד, ובתרגיל אינטראקטיבי: ״איפה עוצרים?״. מסמנים על הציר כל נקודה שבה משהו משתנה, ומקבלים משוב והסבר</li>
+<li>כלל אחד: עוצרים בכל שינוי. סדרה מתחילה או נעצרת, הסכום משתנה, או הריבית משתנה, ועמודה לכל קטע של הציר</li>
+<li>סולם של {n(8)} שאלות, מהקל אל הכבד: חוזה מיידי מול חוזה מאוחר, סדרה ואחריה סדרה, הפסקה בין סדרות, שלוש סדרות, ריבית שמשתנה באמצע סדרה שנתית וחודשית, סדרה מאוחרת בריבית משתנה, ושאלה שמחברת הכול</li>
+<li>ליד כל שאלה: ציר זמן שנפתח בלחיצות, עם הסבר מאחורי כל קישור. שש שאלות בית באותו סדר, ושתי שאלות לתרגול עצמי</li>
+</ul></div>
+<div><h4>חומרי השיעור</h4>
+<div class="grp"><h5>1. בשיעור</h5><div class="links">
+<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS8)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX8)} גיליונות).</span></span></a>
+</div></div>
+<div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
+<a class="lk s" href="lectures/lecture-8/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
+</div></div>
+<div class="grp"><h5>3. תרגול</h5><div class="links">
+<a class="lk x" href="materials/practice-8.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX8)} גיליונות: שאלות המצגת, שש שאלות הבית ותרגול עצמי, לפי סדר המצגת. ליד כל גיליון: השאלה ורמזים.</span></span></a>
+<a class="lk r" href="materials/practice-8-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות (Excel)</b><span class="d">נוסחאות חיות, וליד כל גיליון הפתרון מוסבר תא אחר תא.</span></span></a>
+</div></div>
+</div>
+</div>
 </article>
 <h2 class="sec" style="margin-top:36px">השיעורים הבאים</h2>
 <ul class="ups">{ups}</ul>
