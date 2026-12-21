@@ -21,7 +21,7 @@ if LMETA.get('cover_img'):
 def render(s, total):
     k = s['kind']
     if k == 'title':
-        chips = [f'{NX} גיליונות Excel חיים בתוך השקפים'] + ([f'{NSV} תרגילים עם רמזים'] if NSV else []) + [('שאלת רב ברירה אחת' if NMC == 1 else f'{NMC} שאלות רב ברירה'), LMETA['chip']]
+        chips = [f'{NX} גיליונות Excel חיים בתוך השקפים'] + ([f'{NSV} תרגילים עם רמזים'] if NSV else []) + ([('שאלת רב ברירה אחת' if NMC == 1 else f'{NMC} שאלות רב ברירה')] if NMC or LESSON < 8 else []) + [LMETA['chip']]
         return (f'<section class="slide dark s1 on" id="s-title" data-title="פתיחה">'
                 '<div class="orb" style="width:320px;height:320px;background:radial-gradient(circle at 30% 30%,#58e0cf,#0f9d90 60%,transparent 72%);left:-90px;top:-70px"></div>'
                 '<div class="orb" style="width:180px;height:180px;background:radial-gradient(circle at 30% 30%,#ffd37a,#e8960c 60%,transparent 72%);left:230px;bottom:90px;animation-delay:-3s"></div>'
@@ -47,7 +47,7 @@ def render(s, total):
                 f'<div class="pd-cols"><div class="pd-box"><b>מה נעשה בחלק הזה</b><ul>{"".join("<li>" + TX(x) + "</li>" for x in s["learn"])}</ul></div></div></div></section>')
     kick = f'<div class="kick"><span>{TX(s["kick"])}</span></div>' if s.get('kick') else ''
     body = s['body']
-    if LESSON >= 5 and 'qslide' not in s['cls'] and 'act xlq' not in body:   # lesson 5 on: the body of a content slide is scaled up to fill the slide (autofit.js)
+    if LESSON >= 5 and 'qslide' not in s['cls'] and 'act xlq' not in body and 'class="sf"' not in body:   # lesson 5 on: the body of a content slide is scaled up to fill the slide (autofit.js)
         body = f'<div class="afit">{body}</div>'
     return f'<section class="slide {s["cls"]}" id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}">{kick}<h2>{TX(s["h"])}</h2>{body}</section>'
 

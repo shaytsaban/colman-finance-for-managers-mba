@@ -11,9 +11,11 @@ MAP = [('1 עד 4', 'מבוא למימון ומטרת הפירמה, ערך הז�
        ('בהמשך', 'קיצוב הון ובניית תחזית תזרימי מזומנים לתכניות השקעה', ''), (12, 'דיון אקטואלי: מקרה בוחן (Case Study) ומשמעות מעשית של פרספקטיבה פיננסית', ''), (13, 'חזרה ודיון אינטגרטיבי', '')]
 S('s-course', 'מפת הקורס', 'איפה אנחנו בקורס',
   '<div class="lmap">' + ''.join(f'<div class="{c}"><b>{TX(str(i))}</b>{TX(t)}</div>' for i, t, c in MAP) + '</div>'
-  + '<div class="row eq2 top" style="margin-top:14px">'
-  + '<div class="card"><b class="ct">במפגש 7</b><p class="lg">' + TX('ערך נוכחי של סדרה, בחירה בין חלופות, תשלום אחרון שונה, וסדרה שמתחילה מאוחר. סיימנו את המצגת בשאלת יובל, מדרגה 9. קבוצת 19:00 פתרה גם את שרה ושרי מהקובץ שבכיתה, והן במצגת של מפגש 7.') + '</p></div>'
-  + '<div class="card"><b class="ct">היום, מפגש 8</b><p class="lg">' + TX('קודם סדרה דחויה בשני ניסוחים, ואיך מבדילים ביניהם. אחר כך כלל אחד: עוצרים בכל שינוי. עוד סדרות, ריבית שמשתנה באמצע סדרה, ובסוף שאלה שמחברת הכול.') + '</p></div></div>', kick='לפני שמתחילים')
+  + '<div class="row eq2 top lcols" style="margin-top:14px">'
+  + '<div class="card"><b class="ct">במפגש 7</b><ul><li>' + TX('ערך נוכחי של סדרה, ובחירה בין חלופות') + '</li><li>' + TX('תשלום אחרון שונה, וסדרה שמתחילה מאוחר') + '</li><li>'
+  + TX('סיימנו את המצגת בשאלת יובל, מדרגה 9') + '</li><li>' + TX('קבוצת ') + '<span dir="ltr" style="unicode-bidi:isolate">19:00</span>' + TX(' פתרה גם את שרה ושרי מהקובץ שבכיתה, והן במצגת של מפגש 7') + '</li></ul></div>'
+  + '<div class="card"><b class="ct">היום, מפגש 8</b><ul><li>' + TX('סדרה דחויה בשני ניסוחים, ואיך מבדילים ביניהם') + '</li><li>' + TX('כלל אחד: עוצרים בכל שינוי') + '</li><li>'
+  + TX('עוד סדרות, וריבית שמשתנה באמצע סדרה') + '</li><li>' + TX('בסוף: שאלה שמחברת הכול') + '</li></ul></div></div>', kick='לפני שמתחילים')
 
 ROUTE = [(1, 'מה למדנו במפגש 7', 'סיכום בשקף אחד, ו״איפה עוצרים?״', 'כ-15 דקות'),
          (2, 'סדרה דחויה: שני ניסוחים', '״הראשון בעוד X״ מול ״X בלי תקבולים״, וארבע שאלות', 'כ-35 דקות'),
@@ -28,6 +30,23 @@ S('s-route', 'מסלול המפגש', 'מסלול המפגש',
 
 
 # ---------------------------------------------------------------- helpers of this lesson
+def MINI(n, labels, blocks, stops, aria, W=340):
+    """A small drawn time axis: n periods, labels {time: text}, blocks (from, to, text) and purple stop lines."""
+    T, X = _lib._txt, lambda t: 16 + (W - 36) * t / n
+    p = []
+    for a, b, text in blocks:
+        p.append(f'<rect x="{X(a) + 2:.1f}" y="8" width="{X(b) - X(a) - 4:.1f}" height="34" rx="6" fill="#ffe3bf" stroke="#f0a040" stroke-width="1.4"/>'
+                 + T((X(a) + X(b)) / 2, 31, text, 17, W, fill='#b8391f', weight=800))
+    p.append(f'<line x1="8" y1="56" x2="{W - 10}" y2="56" stroke="#1b2d55" stroke-width="2.4"/><polygon points="{W - 1},56 {W - 12},50 {W - 12},62" fill="#1b2d55"/>')
+    for t, lab in labels.items():
+        stop = t in stops
+        if stop:
+            p.append(f'<line x1="{X(t):.1f}" y1="4" x2="{X(t):.1f}" y2="56" stroke="#6d4df2" stroke-width="3.4"/>')
+        p.append(f'<circle cx="{X(t):.1f}" cy="56" r="{7 if stop else 4}" fill="{"#6d4df2" if stop else "#1b2d55"}"/>'
+                 + T(X(t), 82, str(lab), 17, W, fill='#4b32b8' if stop else '#16213a', weight=800))
+    return f'<svg class="mini" dir="ltr" viewBox="0 0 {W} 88" role="img" aria-label="{aria}">' + ''.join(p) + '</svg>'
+
+
 def _tile(n, num, head, text, demo):
     return ST(n, f'<div class="rc-h"><span class="rc-n">{num}</span><b>{TX(head)}</b></div><p>{TX(text)}</p><div class="rc-x">{demo}</div>', cls='card rc')
 
@@ -48,8 +67,9 @@ def _sfplan(c):
     return stops, st, extra
 
 
-def SF(sid, title, h, intro, scen, kick):
-    """The interactive "where do we stop?" (l8.js). scen: (letter, story, unit, amounts at the end of periods 1..N, rate of each period)."""
+def SF(sid, title, h, intro, scen, kick, key='', step2='', bare=False, one=False):
+    """The interactive "where do we stop?" (l8.js). scen: (letter, story, unit, amounts at the end of periods 1..N, rate of each period).
+    key: the rule of this slide as chips; bare: the period boxes start empty; one: exactly one stop."""
     data = [dict(u=u, f=f, r=r) for l, t, u, f, r in scen]
     if MODE == 'pdf':
         rows = []
@@ -60,15 +80,27 @@ def SF(sid, title, h, intro, scen, kick):
         S(sid, title, h, '<p>' + TX(intro) + '</p>' + TABLE(['השאלה', 'נקודות עצירה', 'השלבים, מהסוף להיום'], rows, cls='tight'), kick=kick)
         return
     NACT[0] += 1
-    sto = ''.join(f'<button class="sf-s"><span class="l">{l}</span><span class="t">{TX(t)}</span></button>' for l, t, u, f, r in scen)
+    name = lambda t: f'<b>{TX(t.split(":", 1)[0])}:</b>{TX(t.split(":", 1)[1])}'
+    sto = ''.join(f'<button class="sf-s"><span class="l">{l}</span>{TX(t.split(":")[0])}<span class="t">{name(t)}</span></button>' for l, t, u, f, r in scen)
+    how = ['קוראים את הסיפור שמעל הציר.', step2 or 'לוחצים על העיגול בכל זמן שבו צריך לעצור. לא משתנה כלום? לא מסמנים.',
+           'לוחצים ״בדיקה״, ומקבלים את השלבים ואת עמודות הגיליון.']
     S(sid, title, h,
-      f'<div class="sf" data-sc="{_html.escape(json.dumps(data, ensure_ascii=False), quote=True)}"><div class="sf-sto">{sto}</div><div class="sf-main">'
-      + '<div class="sf-intro"><b>' + TX('איך עובדים') + '</b><ol><li>' + TX('בוחרים שאלה מימין.') + '</li><li>' + TX('לוחצים על כל נקודה על הציר שבה משהו משתנה: סדרה מתחילה או נעצרת, הסכום משתנה, או הריבית משתנה.') + '</li><li>'
-      + TX('״בדיקה״: ירוק נכון, כתום חסר, אדום מיותר, ולכל אחד הסבר. ״הראו לי״ מסמן הכול, ובונה את השלבים.') + '</li><li>'
-      + TX('חריג אחד: תשלום אחרון שונה אינו נקודת עצירה. ההפרש נכנס ל-fv של שלב 1, כמו אצל יובל.') + '</li></ol><p>' + TX(intro) + '</p></div>'
-      + '<div class="sf-qt"></div><div class="sf-ax"></div><div class="sf-fb"></div><div class="sf-tab"></div>'
-      + '<div class="sf-bar"><button class="sf-chk">' + TX('בדיקה') + '</button><button class="sf-show">' + TX('הראו לי') + '</button><button class="sf-rst">' + TX('מתחילים מחדש') + '</button></div></div></div>',
-      kick=kick)
+      f'<div class="sf" data-bare="{int(bare)}" data-one="{int(one)}" data-sc="{_html.escape(json.dumps(data, ensure_ascii=False), quote=True)}">'
+      + f'<div class="sf-key">{key}</div>'
+      + f'<div class="sf-top"><div class="sf-sto">{sto}</div><div class="sf-bar">'
+      + (('<button class="sf-fill">' + TX('מלאו את הציר') + '</button>') if bare else '')
+      + '<button class="sf-chk">' + TX('בדיקה') + '</button><button class="sf-show">' + TX('הראו לי') + '</button><button class="sf-rst">' + TX('מחדש') + '</button></div></div>'
+      + '<div class="sf-qt"></div><div class="sf-ax"></div><div class="sf-br"></div><div class="sf-fb"></div><div class="sf-tab"></div>'
+      + '<div class="sf-how">' + ''.join(f'<div><b>{i}</b><span>{TX(x)}</span></div>' for i, x in enumerate(how, 1)) + '</div>'
+      + f'<div class="sf-note">{TX(intro)}</div></div>', kick=kick)
+
+
+def _chip(icon, text):
+    return f'<span class="c"><i>{icon}</i>{TX(text)}</span>'
+
+
+KEY_STOP = ('<span class="k">' + TX('עוצרים כאשר:') + '</span>' + _chip('1', 'הסכום משתנה') + _chip('2', 'הריבית משתנה') + _chip('3', 'התקבולים מתחילים או נפסקים')
+            + '<span class="c no">' + TX('רק האחרון שונה? לא עוצרים: ההפרש ל-fv') + '</span>')
 
 
 # ================================================================ part 1: lesson 7 in one slide, and "where do we stop?"
@@ -89,9 +121,9 @@ S('s-rec7', 'מפגש 7 בשקף אחד', 'מה למדנו במפגש 7, בשק�
 
 assert round(_fin.PV(0.03, 10, 4000, 0), 2) == -34120.81 and round(_fin.PV(0.04, 3, 0, -_fin.PV(0.04, 6, 5000, 0)), 2) == -23301.20
 SF('s-stops7', 'איפה עוצרים? מפגש 7', 'איפה עוצרים? ארבע שאלות ממפגש 7',
-   'במפגש 6 עצרנו בכל סכום. בסדרה, pmt אחד מטפל בכל התשלומים, ולכן עוצרים רק כשסדרה מתחילה, נעצרת או משתנה, או כשהריבית משתנה. כל נקודת עצירה היא גבול בין שתי עמודות.',
+   'בסדרה עוצרים רק כשמשהו משתנה, לא בכל תשלום.',
    [('א', 'יבגני: 4,000 ש״ח בתום כל שנה, 10 שנים. ריבית 3%.', 'שנה', [4000] * 10, ['3%'] * 10),
     ('ב', 'נכס: 6,000 ש״ח בתום כל שנה, 5 שנים, ובתום שנה 5 מתקבלים 26,000 ש״ח במקום 6,000. ריבית 4%.', 'שנה', [6000] * 4 + [26000], ['4%'] * 5),
     ('ג', 'ענבר: 5,000 ש״ח בתום כל שנה, מתום שנה 4 עד תום שנה 9. ריבית 4%.', 'שנה', [0] * 3 + [5000] * 6, ['4%'] * 9),
     ('ד', 'יובל: 10,000 ש״ח בתום כל שנה, מתום שנה 3 עד תום שנה 8, והאחרון 25,000 ש״ח. ריבית 5%.', 'שנה', [0] * 2 + [10000] * 5 + [25000], ['5%'] * 8)],
-   'חלק 1 · תרגיל אינטראקטיבי')
+   'חלק 1 · תרגיל אינטראקטיבי', key=KEY_STOP)
