@@ -61,3 +61,19 @@
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ab>.card{margin:0}.ab p{margin:4px 0;font-size:21px;line-height:1.38}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two2>.card{margin:0;font-size:21px;line-height:1.4}
 .sflow{margin-top:12px}
+
+/* 21.12.2026: the redrawn axis beside a question (SPLAN of content_kit8.py) gets a wider column */
+.stage.l5 .qx:has(.sp8),.stage.l5 .qx.wide:has(.sp8),.stage.l5 .qx.wide:has(.offx){grid-template-columns:470px minmax(0,1fr)}
+.sp8{padding:10px 14px}
+.sp8 svg{display:block;width:100%;height:auto}
+.mini,.ax8{direction:ltr;unicode-bidi:isolate}
+.ax8{display:block;width:100%;height:auto;margin:4px 0}
+.more>summary::after{unicode-bidi:isolate;display:inline-block;margin-right:.25em;content:"ⓘ"}
+.more>summary{unicode-bidi:isolate}
+.qx .xl-tools{gap:3px}.qx .xl-tools button{font-size:16.5px;padding:4px 3px;letter-spacing:-.2px}
+.stage.l5 .qx:has(.sp8) .qr .card.qstem,.stage.l5 .qx:has(.offx) .qr .card.qstem{font-size:19px;line-height:1.34;padding:8px 14px}
+.qx:has(.sp8) .qstem p,.qx:has(.offx) .qstem p{margin:0 0 4px}.sp8 .more>summary,.offx .more>summary{font-size:16.5px;border-bottom-width:2px}
+.qx:has(.offx) .offx .ct{font-size:18px}
+.xlf{font-weight:700;color:var(--navy2)}
+.rc-x .rv{margin:4px 0 0;font-size:18px}.rc-x .rv b{color:#c4421f;font-size:20px}
+.wtab td:first-child{white-space:nowrap}

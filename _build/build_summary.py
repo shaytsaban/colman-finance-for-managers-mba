@@ -63,6 +63,7 @@ sup,sub{font-size:.68em;line-height:0}
 .tlw{margin:1.2mm 0;text-align:center;break-inside:avoid}
 .card.tlw{padding:1mm 2mm}
 .tl{display:block;margin:0 auto;width:112mm;max-width:100%;height:auto;direction:ltr;unicode-bidi:isolate;font-family:"David"}
+.mini{direction:ltr;unicode-bidi:isolate}
 .tl[viewBox^="0 0 1120"]{width:178mm}
 .qstem{font-weight:700;margin-bottom:1mm}
 .qstem p{margin:0 0 .6mm}
