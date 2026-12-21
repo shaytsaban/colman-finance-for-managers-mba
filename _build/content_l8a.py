@@ -82,17 +82,10 @@ def SF(sid, title, h, intro, scen, kick, key='', step2='', bare=False, one=False
     NACT[0] += 1
     name = lambda t: f'<b>{TX(t.split(":", 1)[0])}:</b>{TX(t.split(":", 1)[1])}'
     sto = ''.join(f'<button class="sf-s"><span class="l">{l}</span>{TX(t.split(":")[0])}<span class="t">{name(t)}</span></button>' for l, t, u, f, r in scen)
-    how = ['קוראים את הסיפור שמעל הציר.', step2 or 'לוחצים על העיגול בכל זמן שבו צריך לעצור. לא משתנה כלום? לא מסמנים.',
-           'לוחצים ״בדיקה״, ומקבלים את השלבים ואת עמודות הגיליון.']
     S(sid, title, h,
-      f'<div class="sf" data-bare="{int(bare)}" data-one="{int(one)}" data-sc="{_html.escape(json.dumps(data, ensure_ascii=False), quote=True)}">'
-      + f'<div class="sf-key">{key}</div>'
-      + f'<div class="sf-top"><div class="sf-sto">{sto}</div><div class="sf-bar">'
-      + (('<button class="sf-fill">' + TX('מלאו את הציר') + '</button>') if bare else '')
-      + '<button class="sf-chk">' + TX('בדיקה') + '</button><button class="sf-show">' + TX('הראו לי') + '</button><button class="sf-rst">' + TX('מחדש') + '</button></div></div>'
-      + '<div class="sf-qt"></div><div class="sf-ax"></div><div class="sf-br"></div><div class="sf-fb"></div><div class="sf-tab"></div>'
-      + '<div class="sf-how">' + ''.join(f'<div><b>{i}</b><span>{TX(x)}</span></div>' for i, x in enumerate(how, 1)) + '</div>'
-      + f'<div class="sf-note">{TX(intro)}</div></div>', kick=kick)
+      f'<div class="sf" data-sc="{_html.escape(json.dumps(data, ensure_ascii=False), quote=True)}">'
+      + f'<div class="sf-top"><span class="sf-lab">{TX("בוחרים סיפור:")}</span><div class="sf-sto">{sto}</div></div>'
+      + '<div class="sf-qt"></div><div class="sf-ax"></div><div class="sf-bot"><div class="sf-qp"></div><div class="sf-tab"></div></div></div>', kick=kick)
 
 
 def _chip(icon, text):
