@@ -67,33 +67,25 @@ def _sfplan(c):
     return stops, st, extra
 
 
-def SF(sid, title, h, intro, scen, kick, key='', step2='', bare=False, one=False):
-    """The interactive "where do we stop?" (l8.js). scen: (letter, story, unit, amounts at the end of periods 1..N, rate of each period).
-    key: the rule of this slide as chips; bare: the period boxes start empty; one: exactly one stop."""
-    data = [dict(u=u, f=f, r=r) for l, t, u, f, r in scen]
+def SF(sid, title, h, intro, scen, kick, bare=False):
+    """The guided "where do we stop?" (l8.js). scen: (letter, name, story, what is asked, unit, amounts at the end of periods 1..N, rate of each period[, hint]).
+    bare: the sums appear on the axis only after the first receipt is marked, so the wording has to be read."""
+    data = [dict(u=x[4], f=x[5], r=x[6], hint=TX(x[7]) if len(x) > 7 else '') for x in scen]
     if MODE == 'pdf':
         rows = []
-        for (l, t, u, f, r), c in zip(scen, data):
+        for x, c in zip(scen, data):
             stops, st, extra = _sfplan(c)
-            rows.append([f'{l}. {t}', ', '.join(str(x) for x in stops) or 'אין: שלב אחד',
-                         ' · '.join(f'שלב {x["k"]}: מזמן {x["frm"]} ל-{x["to"]}, nper {x["n"]}, pmt {x["p"]:,}, rate {x["r"]}, fv {x["fv"]}' for x in st)])
-        S(sid, title, h, '<p>' + TX(intro) + '</p>' + TABLE(['השאלה', 'נקודות עצירה', 'השלבים, מהסוף להיום'], rows, cls='tight'), kick=kick)
+            rows.append([f'{x[0]}. {x[2]} <b>נדרש:</b> {x[3]}',
+                         ' · '.join(f'שלב {y["k"]}: ' + (f'התקבול הראשון בזמן {y["to"] + 1}, נוחתים בזמן {y["to"]}' if y['p'] else f'אין תקבולים, מזמן {y["frm"]} לזמן {y["to"]}')
+                                    + f'. rate {y["r"]}, nper {y["n"]}, pmt {y["p"]:,}, fv {y["fv"]}' for y in st)])
+        S(sid, title, h, '<p>' + TX(intro) + '</p>' + TABLE(['השאלה', 'השלבים, מהסוף להיום'], rows, cls='tight'), kick=kick)
         return
     NACT[0] += 1
-    name = lambda t: f'<b>{TX(t.split(":", 1)[0])}:</b>{TX(t.split(":", 1)[1])}'
-    sto = ''.join(f'<button class="sf-s"><span class="l">{l}</span>{TX(t.split(":")[0])}<span class="t">{name(t)}</span></button>' for l, t, u, f, r in scen)
+    sto = ''.join(f'<button class="sf-s"><span class="l">{x[0]}</span>{TX(x[1])}<span class="t">{TX(x[2])} <b>{TX("נדרש: " + x[3])}</b></span></button>' for x in scen)
     S(sid, title, h,
-      f'<div class="sf" data-sc="{_html.escape(json.dumps(data, ensure_ascii=False), quote=True)}">'
-      + f'<div class="sf-top"><span class="sf-lab">{TX("בוחרים סיפור:")}</span><div class="sf-sto">{sto}</div></div>'
+      f'<div class="sf" data-bare="{int(bare)}" data-sc="{_html.escape(json.dumps(data, ensure_ascii=False), quote=True)}">'
+      + f'<div class="sf-top"><div class="sf-sto">{sto}</div><div class="sf-acts"><button class="sf-show">{TX("הראו לי")}</button><button class="sf-rst">{TX("מתחילים מחדש")}</button></div></div>'
       + '<div class="sf-qt"></div><div class="sf-ax"></div><div class="sf-bot"><div class="sf-qp"></div><div class="sf-tab"></div></div></div>', kick=kick)
-
-
-def _chip(icon, text):
-    return f'<span class="c"><i>{icon}</i>{TX(text)}</span>'
-
-
-KEY_STOP = ('<span class="k">' + TX('עוצרים כאשר:') + '</span>' + _chip('1', 'הסכום משתנה') + _chip('2', 'הריבית משתנה') + _chip('3', 'התקבולים מתחילים או נפסקים')
-            + '<span class="c no">' + TX('רק האחרון שונה? לא עוצרים: ההפרש ל-fv') + '</span>')
 
 
 # ================================================================ part 1: lesson 7 in one slide, and "where do we stop?"
@@ -115,8 +107,8 @@ S('s-rec7', 'מפגש 7 בשקף אחד', 'מה למדנו במפגש 7, בשק�
 assert round(_fin.PV(0.03, 10, 4000, 0), 2) == -34120.81 and round(_fin.PV(0.04, 3, 0, -_fin.PV(0.04, 6, 5000, 0)), 2) == -23301.20
 SF('s-stops7', 'איפה עוצרים? מפגש 7', 'איפה עוצרים? ארבע שאלות ממפגש 7',
    'בסדרה עוצרים רק כשמשהו משתנה, לא בכל תשלום.',
-   [('א', 'יבגני: 4,000 ש״ח בתום כל שנה, 10 שנים. ריבית 3%.', 'שנה', [4000] * 10, ['3%'] * 10),
-    ('ב', 'נכס: 6,000 ש״ח בתום כל שנה, 5 שנים, ובתום שנה 5 מתקבלים 26,000 ש״ח במקום 6,000. ריבית 4%.', 'שנה', [6000] * 4 + [26000], ['4%'] * 5),
-    ('ג', 'ענבר: 5,000 ש״ח בתום כל שנה, מתום שנה 4 עד תום שנה 9. ריבית 4%.', 'שנה', [0] * 3 + [5000] * 6, ['4%'] * 9),
-    ('ד', 'יובל: 10,000 ש״ח בתום כל שנה, מתום שנה 3 עד תום שנה 8, והאחרון 25,000 ש״ח. ריבית 5%.', 'שנה', [0] * 2 + [10000] * 5 + [25000], ['5%'] * 8)],
-   'חלק 1 · תרגיל אינטראקטיבי', key=KEY_STOP)
+   [('א', 'יבגני', 'יבגני צפוי לקבל 4,000 ש״ח בתום כל שנה, במשך 10 שנים. הריבית השנתית האלטרנטיבית היא 3%.', 'מהו הערך הנוכחי של התקבולים?', 'שנה', [4000] * 10, ['3%'] * 10),
+    ('ב', 'נכס', 'נכס צפוי להניב לבעליו 6,000 ש״ח בתום כל שנה, במשך 5 שנים. בתום שנה 5 יתקבלו 26,000 ש״ח במקום 6,000 ש״ח. הריבית השנתית האלטרנטיבית היא 4%.', 'מהו שווי הנכס היום?', 'שנה', [6000] * 4 + [26000], ['4%'] * 5),
+    ('ג', 'ענבר', 'ענבר שוקלת נכס שיניב לה 5,000 ש״ח בתום כל שנה, במשך 6 שנים. התקבול הראשון יתקבל בתום שנה 4, והאחרון בתום שנה 9. הריבית השנתית האלטרנטיבית היא 4%.', 'מהו שווי הנכס היום?', 'שנה', [0] * 3 + [5000] * 6, ['4%'] * 9),
+    ('ד', 'יובל', 'רשת חנויות תשלם ליובל דמי זיכיון של 10,000 ש״ח בתום כל שנה, מתום שנה 3 עד תום שנה 8. בתום שנה 8 התשלום יהיה 25,000 ש״ח במקום 10,000 ש״ח. הריבית השנתית האלטרנטיבית היא 5%.', 'מהו הערך הנוכחי של דמי הזיכיון?', 'שנה', [0] * 2 + [10000] * 5 + [25000], ['5%'] * 8)],
+   'חלק 1 · תרגיל אינטראקטיבי')
