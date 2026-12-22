@@ -140,8 +140,9 @@ def _nisimiko():
 
 # Shay, 22.12.2026: the check divided by 1+rate, which was never taught. The check is a single sum one period back, in the five rows of the sheet.
 assert round(_fin.PV(1.06 ** .5 - 1, 1, 0, 195878.78), 2) == -190254.29
-_wchk = ('<table class="wtab chk5" dir="rtl"><tr>' + ''.join(f'<th><bdi dir="ltr">{k}</bdi></th>' for k in ('rate', 'nper', 'pmt', 'fv', 'pv')) + '</tr><tr>'
-         + ''.join(f'<td{" class=res5" if k == 4 else ""}><bdi dir="ltr">{v}</bdi></td>' for k, v in enumerate(('2.9563%', '1', '0', '195,878.78', '−190,254.29'))) + '</tr></table>')
+# Shay, 22.12.2026: a table for computing PV is always vertical, one row for each argument, in the order of the sheet
+_wchk = ('<table class="wtab chk5" dir="rtl">' + ''.join(f'<tr{" class=res5" if k == "pv" else ""}><th><bdi dir="ltr">{k}</bdi></th><td><bdi dir="ltr">{v}</bdi></td></tr>'
+         for k, v in (('rate', '2.9563%'), ('nper', '1'), ('pmt', '0'), ('pv', '−190,254.29'), ('fv', '195,878.78'))) + '</table>')
 _seller = '' if MODE == 'pdf' else '<div class="card nsmk">' + _nisimiko() + '</div>'
 
 S('s-wcmp', 'אותם מספרים, שתי תשובות', 'אותם מספרים, שתי תשובות: למה?',
@@ -153,7 +154,7 @@ S('s-wcmp', 'אותם מספרים, שתי תשובות', 'אותם מספרים
   + _wrow(3, 'שווי היום', TX('195,878.78'), TX('190,254.29'), 'res')
   + '</table></div><div class="card tlw dx">' + _wtl + _wvb + '</div></div>'
   + '<div class="two2 w3n">'
-  + ST(4, '<b>' + TX('ניסוח ב מאוחר בחצי שנה,') + '</b> ' + TX('ולכן שווה פחות. בדיקה: התוצאה של ניסוח א, תקופה אחת אחורה.') + _wchk, cls='card')
+  + ST(4, '<div class="chkw"><p><b>' + TX('ניסוח ב מאוחר בחצי שנה,') + '</b> ' + TX('ולכן שווה פחות.') + '<br>' + TX('בדיקה: התוצאה של ניסוח א, תקופה אחת אחורה.') + '</p>' + _wchk + '</div>', cls='card')
   + ST(5, '<b>' + TX('המחיר של קריאה מהירה: 5,624.49 ש״ח.') + '</b> ' + TX('לפני שפותחים גיליון שואלים: כתוב מתי מגיע הראשון, או כמה זמן אין תקבולים?'), cls='card')
   + _seller + '</div>', kick='חלק 2 · ההבדל')
 
