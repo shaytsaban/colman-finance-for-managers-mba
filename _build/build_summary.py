@@ -171,6 +171,8 @@ if LESSON >= 7:   # lesson 7 on: the lesson 6 recap tiles
     CSS += """
 .rc4{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rc{border:1px solid #c8cfde;border-radius:6px;padding:4px 8px}.rc-h{display:flex;gap:6px;align-items:center}.rc-n{font-weight:bold;color:#b8391f}.rc p{margin:2px 0}.rc-x{background:#eef2ff;padding:2px 6px}
 """
+if LESSON >= 8:   # lesson 8 on: the head of a table never stays alone at the foot of a page, nor the line of text before it
+    CSS += 'table.tbl2 tr:first-child{break-after:avoid}p:has(+table.tbl2){break-after:avoid}'
 page = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{COURSE} | שיעור {LESSON} | סיכום</title><style>{CSS}</style></head><body>{cover}{toc}{body}</body></html>').replace('¤', '$')
 for bad in ('—', '־'):
     assert bad not in page, bad
