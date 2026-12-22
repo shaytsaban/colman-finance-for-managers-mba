@@ -42,7 +42,7 @@ document.querySelectorAll('.sf').forEach(function(sf){
       no:si===0&&P.extra?L('pmt')+' הוא הסכום שחוזר בכל '+c.u+'. את ההפרש של התקבול האחרון נוסיף ב-'+L('fv')+'.':'קראו את הסכום שכתוב מתחת לנקודות הזמן של הקטע.'};
     if(key==='nper')return {name:'nper',right:String(s.n),
       h:s.p?'כמה תקבולים יש בקטע, מזמן '+f1+' עד זמן '+e+'? זה ה-'+L('nper')+'.':'כמה תקופות רצופות בלי תקבול יש עד זמן '+e+'? זה ה-'+L('nper')+'.',
-      opts:pick(s.n,[s.n+1,s.n>1?s.n-1:s.n+2],turn),why:s.p?'סופרים את התקבולים, כולל הראשון והאחרון.':'סופרים את הקשתות שאין בסופן תקבול.',
+      opts:pick(s.n,[s.n+1,s.n>1?s.n-1:s.n+2],turn),why:s.p?'סופרים את התקבולים, כולל הראשון והאחרון.':'במילים אחרות: '+(s.n===1?'מביאים':'')+(s.n===1?' את התוצאה של שלב '+si+' עוד תקופה אחת אחורה.':per(s.n)+' נוספות אחורה מביאים את התוצאה של שלב '+si+'.'),
       no:s.p?'ספרו את הסכומים על הציר, כולל זה שבזמן '+f1+' וזה שבזמן '+e+'.':'ספרו את הקשתות מזמן '+e+' אחורה, עד התקבול הקודם או עד היום.'};
     if(key==='rate'){var o=c.r.filter(function(x){return x!==s.r;}),v=parseFloat(s.r);return {name:'rate',right:s.r,
       h:'מה הריבית ל'+c.u+' בקטע הזה? היא כתובה בקשתות המודגשות. זה ה-'+L('rate')+'.',opts:pick(s.r,o.concat([v/2+'%',v*2+'%']),turn),
@@ -98,7 +98,8 @@ document.querySelectorAll('.sf').forEach(function(sf){
       h+=chip(X(t),AY+24,cw,shown?(v?num(v):'אין'):'?','am'+(shown&&v?'':' none')+(on&&v?' on':''),on&&v?BG[o]:'');}
     P.st.forEach(function(s,i){var g=got[i]||{},col=COL[i],xs=X(s.to),x1=X(s.to+1),xe=X(s.from),RY=158;
       if(s.p&&g.first)h+='<path class="br" d="M'+(x1-cw/2)+' '+(AY+57)+' v 7 H '+(xe+cw/2)+' v -7" style="stroke:'+col+'"/>';
-      if(i===0&&P.extra&&g.fv)h+=chip(xe,RY,104,num(P.extra),'wt','#5b3be0')+tx(xe,RY+48,'ההפרש','lb',col);
+      if(i===0&&P.extra&&g.fv)h+=chip(xe,RY,104,num(P.extra),'wt','#5b3be0')+tx(xe,RY+48,'ההפרש','lb',col)
+        +'<text x="1176" y="'+(RY-11)+'" class="sp">'+num(c.f[P.N-1])+' = <tspan class="a">pmt '+num(s.p)+'</tspan> + <tspan class="b">fv '+num(P.extra)+'</tspan></text>';
       if(g.land){
         if(s.p){var ay=RY+14,tip=xs+60;   // from the FIRST receipt, one period back
           h+='<path class="arc one" pathLength="1" d="M'+x1+' '+(AY+66)+' C '+x1+' '+(ay+2)+', '+(x1-4)+' '+ay+', '+(tip+11)+' '+ay+'" style="stroke:'+col+'"/><path d="M'+tip+' '+ay+' l 14 -9 l 0 18 z" style="fill:'+col+'"/>';
@@ -110,16 +111,23 @@ document.querySelectorAll('.sf').forEach(function(sf){
     ax.querySelectorAll('.pt.ask').forEach(function(g){g.addEventListener('click',function(){answer(+g.getAttribute('data-t'));});});
   }
   function table(){
-    var k=fin||wait?'':question().name,h='<table><tr><th class="h">בגיליון</th>'+P.st.map(function(s){return '<th class="h">'+(P.st.length>1?'שלב '+s.k+'<br>':'')+'עמודה '+s.col+'</th>';}).join('')+'</tr>';
-    ['rate','nper','pmt','pv','fv'].forEach(function(r){
-      h+='<tr><th>'+r+'</th>'+P.st.map(function(s,i){var g=got[i]||{},ok=r==='pv'?g.land:g[r],v={rate:s.r,nper:s.n,pmt:num(s.p),pv:'-'+mon(s.pv),fv:s.fv}[r];
-        return '<td'+(i===si&&k===r?' class="now"':'')+'>'+(ok?L(v):'<span class="q">?</span>')+'</td>';}).join('')+'</tr>';});
+    var k=fin||wait?'':question().name,h='<table><tr><th class="rn">1</th><th class="h">בגיליון</th>'+P.st.map(function(s){return '<th class="h">'+(P.st.length>1?'שלב '+s.k+'<br>':'')+'עמודה '+s.col+'</th>';}).join('')+'</tr>';
+    ['rate','nper','pmt','pv','fv'].forEach(function(r,j){
+      h+='<tr><th class="rn">'+(j+2)+'</th><th>'+r+'</th>'+P.st.map(function(s,i){var g=got[i]||{},ok=r==='pv'?g.land:g[r],v={rate:s.r,nper:s.n,pmt:num(s.p),pv:'-'+mon(s.pv),fv:s.fv}[r];
+        return '<td data-c="'+r+i+'"'+(i===si&&k===r?' class="now"':'')+'>'+(ok?L(v):'<span class="q">?</span>')+'</td>';}).join('')+'</tr>';});
     tb.innerHTML=h+'</table>';
+    // the result of a stage goes down into the fv of the next one, with its sign flipped
+    var T=tb.querySelector('table'),a='';
+    P.st.forEach(function(s,i){if(!i||!(got[i]||{}).fv)return;
+      var p=tb.querySelector('[data-c="pv'+(i-1)+'"]'),q=tb.querySelector('[data-c="fv'+i+'"]'),x=T.offsetLeft+p.offsetLeft,y1=T.offsetTop+p.offsetTop+p.offsetHeight/2,y2=T.offsetTop+q.offsetTop+q.offsetHeight/2,m=(y1+y2)/2,col=COL[i-1];
+      a+='<path d="M'+(p.offsetWidth>125?(x+20)+' '+y1+' Q '+(x+2)+' '+y1+' '+x+' '+m:(x+13)+' '+(y1+9)+' L '+x+' '+m+' Q '+(x-2)+' '+y2)+(p.offsetWidth>125?' T ':' ')+(x-16)+' '+y2+'" style="stroke:'+col+'"/><path d="M'+(x-25)+' '+y2+' l 11 -6 l 0 12 z" style="fill:'+col+';stroke:none"/>'
+        +'<circle cx="'+x+'" cy="'+m+'" r="9" style="fill:'+col+'"/><path d="M'+(x-4.5)+' '+m+' h 9" style="stroke:#fff;stroke-width:2.6"/>';});
+    if(a)tb.insertAdjacentHTML('beforeend','<svg class="flip" aria-hidden="true">'+a+'</svg>');
   }
   function panel(msg){
     var s=P.st[si],hd=P.st.length>1?'שלב '+s.k+' מתוך '+P.st.length+' · ':'',h;
     show.disabled=!!(fin||wait);
-    if(fin)h='<div class="sf-hd">התשובה</div><div class="sf-q">שווי התקבולים היום: <b class="res">'+L(mon(s.pv))+'</b> ש״ח</div>'+msg;
+    if(fin)h='<div class="sf-hd">התשובה</div><div class="sf-q">שווי התקבולים היום: <b class="res">'+L(mon(s.pv))+'</b> ש״ח</div>'+msg+(c.learn?'<div class="sf-ln"><b>מה לומדים:</b> '+c.learn+'</div>':'');
     else if(wait)h='<div class="sf-hd">'+hd+'סיימנו את השלב</div><div class="sf-q">השווי בזמן '+s.to+': <b class="res">'+L(mon(s.pv))+'</b> ש״ח</div>'+msg+'<div><button class="sf-next">לשלב '+(si+2)+'</button></div>';
     else{var Q=question();h='<div class="sf-hd">'+hd+'צעד '+(qi+1)+' מתוך '+keys().length+'</div>'+(msg&&bad===null?msg:'')+'<div class="sf-q">'+Q.h+'</div>'
         +(Q.opts?'<div class="sf-opts">'+Q.opts.map(function(o){return '<button class="sf-o'+(bad===o?' bad':'')+'" data-v="'+o+'">'+L(o)+'</button>';}).join('')+'</div>':'')+(msg&&bad!==null?msg:'');}

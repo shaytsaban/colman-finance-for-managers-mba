@@ -69,10 +69,11 @@ def _sfplan(c):
     return stops, st, extra
 
 
-def SF(sid, title, h, intro, scen, kick, bare=False):
+def SF(sid, title, h, intro, scen, kick, bare=False, learn=None):
     """The guided "where do we stop?" (l8.js). scen: (letter, name, story, what is asked, unit, amounts at the end of periods 1..N, rate of each period[, hint]).
+    learn: {letter: what the exercise teaches}, shown under the answer (Shay's remarks in class, 22.12.2026).
     bare: the sums appear on the axis only after the first receipt is marked, so the wording has to be read."""
-    data = [dict(u=x[4], f=x[5], r=x[6], hint=TX(x[7]) if len(x) > 7 else '') for x in scen]
+    data = [dict(u=x[4], f=x[5], r=x[6], hint=TX(x[7]) if len(x) > 7 else '', learn=TX((learn or {}).get(x[0], ''))) for x in scen]
     if MODE == 'pdf':
         rows = []
         for x, c in zip(scen, data):
@@ -80,7 +81,8 @@ def SF(sid, title, h, intro, scen, kick, bare=False):
             rows.append([f'{x[0]}. {x[2]} <b>נדרש:</b> {x[3]}',
                          ' · '.join(f'שלב {y["k"]}: ' + (f'התקבול הראשון בזמן {y["to"] + 1}, נוחתים בזמן {y["to"]}' if y['p'] else f'אין תקבולים, מזמן {y["frm"]} לזמן {y["to"]}')
                                     + f'. <bdi dir="ltr">rate {y["r"]}, nper {y["n"]}, pmt {y["p"]:,}, fv {y["fv"]}</bdi>' for y in st)])
-        S(sid, title, h, '<p>' + TX(intro) + '</p>' + TABLE(['השאלה', 'השלבים, מהסוף להיום'], rows, cls='tight'), kick=kick)
+        S(sid, title, h, '<p>' + TX(intro) + '</p>' + TABLE(['השאלה', 'השלבים, מהסוף להיום'], rows, cls='tight')
+          + ('<p><b>' + TX('מה לומדים מהתרגיל') + '</b></p><ul>' + ''.join(f'<li><b>{TX(x[1])}.</b> {c["learn"]}</li>' for x, c in zip(scen, data) if c['learn']) + '</ul>' if learn else ''), kick=kick)
         return
     NACT[0] += 1
     sto = ''.join(f'<button class="sf-s"><span class="l">{x[0]}</span>{TX(x[1])}<span class="t">{TX(x[2])} <b>{TX("נדרש: " + x[3])}</b></span></button>' for x in scen)
@@ -114,4 +116,8 @@ SF('s-stops7', 'איפה עוצרים? מפגש 7', 'איפה עוצרים? אר
     ('ב', 'נכס', 'נכס צפוי להניב לבעליו 6,000 ש״ח בתום כל שנה, במשך 5 שנים. בתום שנה 5 יתקבלו 26,000 ש״ח במקום 6,000 ש״ח. הריבית השנתית האלטרנטיבית היא 4%.', 'מהו שווי הנכס היום?', 'שנה', [6000] * 4 + [26000], ['4%'] * 5),
     ('ג', 'ענבר', 'ענבר שוקלת נכס שיניב לה 5,000 ש״ח בתום כל שנה, במשך 6 שנים. התקבול הראשון יתקבל בתום שנה 4, והאחרון בתום שנה 9. הריבית השנתית האלטרנטיבית היא 4%.', 'מהו שווי הנכס היום?', 'שנה', [0] * 3 + [5000] * 6, ['4%'] * 9),
     ('ד', 'יובל', 'רשת חנויות תשלם ליובל דמי זיכיון של 10,000 ש״ח בתום כל שנה, מתום שנה 3 עד תום שנה 8. בתום שנה 8 התשלום יהיה 25,000 ש״ח במקום 10,000 ש״ח. הריבית השנתית האלטרנטיבית היא 5%.', 'מהו הערך הנוכחי של דמי הזיכיון?', 'שנה', [0] * 2 + [10000] * 5 + [25000], ['5%'] * 8)],
-   'חלק 1 · תרגיל אינטראקטיבי')
+   'חלק 1 · תרגיל אינטראקטיבי',
+   learn={'א': 'סדרה שמתחילה בתום שנה 1 נוחתת היום. לכן מספיקה עמודה אחת.',
+          'ב': 'התקבול האחרון שונה? מפצלים אותו לשני חלקים. חלק 1, pmt: הסכום של הסדרה, 6,000. חלק 2, fv: ההפרש בין התקבול האחרון ל-pmt, כלומר 20,000.',
+          'ג': 'nper של שלב 2 עונה על השאלה: כמה שנים נוספות אחורה מביאים את התוצאה של שלב 1? ו-fv של שלב 2 הוא אותה תוצאה, מתא C5, בסימן הפוך.',
+          'ד': 'שני הכללים יחד. בשלב 1 מפצלים את התקבול האחרון, ובשלב 2 מביאים את התוצאה עוד שנתיים אחורה, להיום.'})

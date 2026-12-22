@@ -37,7 +37,11 @@
 .sf-next{font:inherit;font-weight:800;font-size:19px;border:0;background:#5b3be0;color:#fff;border-radius:10px;padding:3px 24px;cursor:pointer}
 .sf-fb{border-radius:9px;padding:3px 12px;line-height:1.35}
 .sf-fb.ok{background:#e7f6ee;color:#0b6b3c}.sf-fb.bad{background:#fdeae6;color:#8f2a17}
-.sf-tab{flex:none;width:420px}
+.sf-tab{flex:none;width:446px;position:relative}
+.sf-tab svg.flip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-width:2.6}
+.sf-tab th.rn{width:24px;background:#eceef4;color:#5a6378;font-size:17px;padding:1px 4px;text-align:center}
+.sf-ln{background:#fff6dc;border-inline-start:5px solid #f0b429;border-radius:9px;padding:3px 12px;line-height:1.35}
+.sf-ax text.sp{direction:ltr;text-anchor:end;font-size:18px;fill:#a83217}.sf-ax .sp .a{fill:#a83217}.sf-ax .sp .b{fill:#5b3be0}
 .sf-tab table{border-collapse:collapse;width:100%;font-size:18px;line-height:1.3;background:#fff}
 .sf-tab th{background:#eef2fb;color:#1b2d55;padding:1px 8px;border:1px solid #d5dae8;font-weight:800}.sf-tab th.h{background:#1b2d55;color:#fff;font-size:17px;line-height:1.2}
 .sf-tab td{border:1px solid #d5dae8;padding:1px 6px;text-align:center;font-weight:700}
@@ -93,3 +97,5 @@
 .fxl{text-align:center;margin:8px 0 2px;font-size:20px}.stage .big{direction:ltr;text-align:center;font-size:34px;font-weight:800;color:#4b32b8;margin:4px 0 0}
 .prf td{padding:6px 14px}.prf tr.hit td{background:#fff3cf;font-weight:800}
 #q-dw2 .card.plan,#q-dw3 .card.plan{padding-top:5px;padding-bottom:3px}#q-ref2 .card.plan{padding-top:6px;padding-bottom:4px}
+
+.two2.w2q{margin-top:8px}.two2.w2q>.card{font-size:19.5px;line-height:1.36;padding:7px 16px;background:#fff6dc;border-inline-start:6px solid #f0b429}
