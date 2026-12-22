@@ -93,6 +93,57 @@ def _wrow(n, head, a, b=None, cls=''):
     return f'<tr class="{"" if MODE == "pdf" else "st "}{cls}"{step}><td>{TX(head)}</td>{cells}</tr>'
 
 
+# Shay in class, 22.12.2026 (19:00 group): "ניסימיקו" from lesson 7, now as a cartoon bourekas seller. An original drawing, no photo. Deck only.
+def _nisimiko():
+    T = _lib._txt; W, Hh = 430, 176
+    def bk(x, y, s=1.0):   # a bourekas: a golden triangle with sesame
+        return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-15 0 Q-16 -3 -13 -6 L-3 -20 Q0 -24 3 -20 L13 -6 Q16 -3 15 0 Q0 4 -15 0 z" fill="#eeb04c" stroke="#a8641c" stroke-width="1.6"/>'
+                '<path d="M-9 -4 Q0 -1 9 -4" fill="none" stroke="#c98330" stroke-width="1.4"/>'
+                '<g fill="#fff3d0"><ellipse cx="-3" cy="-9" rx="1.7" ry="1"/><ellipse cx="4" cy="-8" rx="1.7" ry="1"/><ellipse cx="0" cy="-15" rx="1.5" ry="1"/></g></g>')
+    stripes = ''.join(f'<path d="M{4 + i * 25} 4 h25 v20 a12.5 9 0 0 1 -25 0 z" fill="{"#c8102e" if i % 2 == 0 else "#fff"}" stroke="#a30d25" stroke-width="1"/>' for i in range(8))
+    steam = ''.join(f'<path d="M{x} 52 q-5 -6 0 -11 q5 -5 0 -11" fill="none" stroke="#c9b48a" stroke-width="2.4" stroke-linecap="round"/>' for x in (26, 42, 58))
+    return (f'<svg class="tl" dir="ltr" viewBox="0 0 {W} {Hh}" style="display:block;width:100%;height:auto" role="img" aria-label="קריקטורה: ניסימיקו מוכר בורקס בדוכן">'
+            '<rect x="10" y="20" width="5" height="116" fill="#8a5a2b"/><rect x="193" y="20" width="5" height="116" fill="#8a5a2b"/>'
+            # body, shirt and apron
+            '<path d="M68 140 Q70 110 98 106 L128 106 Q156 110 158 140 z" fill="#fff" stroke="#b9c1d4" stroke-width="1.6"/>'
+            '<path d="M91 107 L97 118 H129 L135 107" fill="none" stroke="#c8102e" stroke-width="4"/><path d="M88 140 L93 117 H133 L138 140 z" fill="#c8102e"/>'
+            # raised arm and tray
+            '<path d="M76 126 Q52 122 46 98" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M69 129 Q44 124 39 100 M80 117 Q58 114 53 97" fill="none" stroke="#b9c1d4" stroke-width="1.5"/>'
+            '<circle cx="46" cy="93" r="8" fill="#e8b48f" stroke="#b97f5a" stroke-width="1.4"/>'
+            + steam + bk(27, 80, .95) + bk(57, 80, .95) + bk(42, 80, 1.05)
+            + '<rect x="6" y="79" width="72" height="7" rx="3.5" fill="#8d97ad" stroke="#5d667c" stroke-width="1.2"/>'
+            # other arm on the counter
+            '<path d="M150 124 Q172 128 168 136" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="167" cy="135" r="7.5" fill="#e8b48f" stroke="#b97f5a" stroke-width="1.4"/>'
+            # neck and head
+            '<rect x="102" y="94" width="22" height="17" rx="8" fill="#dca680"/>'
+            '<path d="M84 64 Q83 36 113 35 Q143 36 142 64 Q142 86 130 97 Q113 108 96 97 Q84 86 84 64 z" fill="#efbf9b" stroke="#b97f5a" stroke-width="1.6"/>'
+            '<path d="M84.500 63 Q82 35 113 34 Q144 35 141.500 63 Q138 50 129 47 Q113 42 97 47 Q88 50 84.500 63 z" fill="#6d5644"/>'
+            # eyebrows, eyes, nose, smile
+            '<path d="M91 63 Q99 57 107 62 M119 62 Q127 57 135 63" fill="none" stroke="#4a382b" stroke-width="4" stroke-linecap="round"/>'
+            '<ellipse cx="100" cy="71" rx="5.200" ry="5.800" fill="#fff"/><ellipse cx="126" cy="71" rx="5.200" ry="5.800" fill="#fff"/><circle cx="101" cy="72" r="3" fill="#2b2119"/><circle cx="125" cy="72" r="3" fill="#2b2119"/><circle cx="102" cy="71" r="1" fill="#fff"/><circle cx="126" cy="71" r="1" fill="#fff"/>'
+            '<path d="M113 70 Q105 82 108 84 Q113 87.500 118 84 Q121 82 113 70 z" fill="#e3a680" stroke="#b97f5a" stroke-width="1.2"/>'
+            '<path d="M99 88 Q113 92 127 88 Q124 100 113 100 Q102 100 99 88 z" fill="#8c2f2a"/><path d="M101 89 Q113 92.500 125 89 L124 92.500 Q113 95.500 102 92.500 z" fill="#fff"/>'
+            # headphones
+            '<path d="M82 66 C76 16 150 16 144 66" fill="none" stroke="#1b2433" stroke-width="6.500" stroke-linecap="round"/>'
+            '<rect x="74" y="58" width="14" height="27" rx="6.500" fill="#1b2433"/><rect x="138" y="58" width="14" height="27" rx="6.500" fill="#1b2433"/><rect x="77" y="63" width="3" height="16" rx="1.500" fill="#5b6b86"/><rect x="146" y="63" width="3" height="16" rx="1.500" fill="#5b6b86"/>'
+            + stripes
+            # counter and sign
+            + '<rect x="2" y="136" width="204" height="38" rx="5" fill="#c98f4e" stroke="#8a5a2b" stroke-width="1.8"/><rect x="2" y="136" width="204" height="7" rx="3" fill="#e2b071"/>'
+            '<rect x="22" y="146" width="164" height="25" rx="6" fill="#c8102e"/>'
+            + T(104, 165, 'בורקס ניסימיקו', 19, W, fill='#fff', weight=900)
+            # speech bubble
+            + '<path d="M228 26 H414 Q426 26 426 38 V138 Q426 150 414 150 H228 Q216 150 216 138 V96 L160 84 L216 78 V38 Q216 26 228 26 z" fill="#fff" stroke="#1b2d55" stroke-width="2.200"/>'
+            + T(321, 54, 'הבורקס הראשון', 20, W, fill='#1b2d55', weight=800) + T(321, 79, 'בעוד 3 שנים, או', 20, W, fill='#1b2d55', weight=800)
+            + T(321, 104, '3 שנים בלי בורקס?', 20, W, fill='#1b2d55', weight=800) + T(321, 134, 'ההבדל: חצי שנה בתור!', 18.5, W, fill='#c8102e', weight=900)
+            + '</svg>')
+
+
+# Shay, 22.12.2026: the check divided by 1+rate, which was never taught. The check is a single sum one period back, in the five rows of the sheet.
+assert round(_fin.PV(1.06 ** .5 - 1, 1, 0, 195878.78), 2) == -190254.29
+_wchk = ('<table class="wtab chk5" dir="rtl"><tr>' + ''.join(f'<th><bdi dir="ltr">{k}</bdi></th>' for k in ('rate', 'nper', 'pmt', 'fv', 'pv')) + '</tr><tr>'
+         + ''.join(f'<td{" class=res5" if k == 4 else ""}><bdi dir="ltr">{v}</bdi></td>' for k, v in enumerate(('2.9563%', '1', '0', '195,878.78', '−190,254.29'))) + '</tr></table>')
+_seller = '' if MODE == 'pdf' else '<div class="card nsmk">' + _nisimiko() + '</div>'
+
 S('s-wcmp', 'אותם מספרים, שתי תשובות', 'אותם מספרים, שתי תשובות: למה?',
   '<div class="wcmp"><div class="card"><table class="wtab"><tr><th></th><th>' + TX('ניסוח א') + '</th><th>' + TX('ניסוח ב') + '</th></tr>'
   + '<tr><td>' + TX('מה כתוב') + '</td><td>' + TX('הראשון בעוד 3 שנים') + '</td><td>' + TX('3 שנים בלי תקבולים') + '</td></tr>'
@@ -101,10 +152,10 @@ S('s-wcmp', 'אותם מספרים, שתי תשובות', 'אותם מספרים
   + _wrow(2, 'שלב 2', TX('nper של 5'), TX('nper של 6'), 'diff')
   + _wrow(3, 'שווי היום', TX('195,878.78'), TX('190,254.29'), 'res')
   + '</table></div><div class="card tlw dx">' + _wtl + _wvb + '</div></div>'
-  + '<div class="two2">'
-  + ST(4, '<b>' + TX('ניסוח ב מאוחר בחצי שנה,') + '</b> ' + TX('ולכן שווה פחות. בדיקה, תקופה אחת של היוון: ') + XL('=195878.78/(1+2.9563%)') + TX(' נותן 190,254.29.'), cls='card')
+  + '<div class="two2 w3n">'
+  + ST(4, '<b>' + TX('ניסוח ב מאוחר בחצי שנה,') + '</b> ' + TX('ולכן שווה פחות. בדיקה: התוצאה של ניסוח א, תקופה אחת אחורה.') + _wchk, cls='card')
   + ST(5, '<b>' + TX('המחיר של קריאה מהירה: 5,624.49 ש״ח.') + '</b> ' + TX('לפני שפותחים גיליון שואלים: כתוב מתי מגיע הראשון, או כמה זמן אין תקבולים?'), cls='card')
-  + '</div>', kick='חלק 2 · ההבדל')
+  + _seller + '</div>', kick='חלק 2 · ההבדל')
 
 assert round(SQ('q-wc', 'שאלה', 'פרויקט רבעוני, והתקבול האחרון שונה',
    ['משך הפרויקט הכולל 6 שנים. בשנה וחצי הראשונות אין תקבולים, ובתום כל רבעון עוקב, עד סוף הפרויקט, מתקבלים 12,000 ש״ח. התקבול האחרון יהיה 30,000 ש״ח, במקום 12,000 ש״ח. הריבית השנתית האפקטיבית היא 8%.',
