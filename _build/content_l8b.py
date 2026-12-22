@@ -9,6 +9,38 @@ opener(3, 'עוצרים בכל שינוי, ובוחרים', 'שאלת החלק: 
        ['כלל אחד: עוצרים בכל שינוי', '״איפה עוצרים?״: חמש שאלות קצרות', 'נועה: חוזה שמתחיל מיד, מול חוזה שמתחיל מאוחר', 'בחירה עד הסוף: ערך מוחלט, גבוה או נמוך, ומדוע'], 50,
        note='במפגש 7 היו לכל היותר שני שלבים: הסדרה, והדרך להיום. היום יש עמודה לכל קטע של הציר שבו לא משתנה כלום.')
 
+# Shay in class, 22.12.2026: the seller of slide 11 with Mika, 8, who buys from him. An original cartoon, no photo. Deck only. Their talk is the
+# rule of the slide: one a day until day 3, two a day from day 4, so the stop is day 3.
+def _mika():
+    T = _lib._txt; W, Hh = 470, 182
+    arm = ('<path d="M148 122 Q174 130 196 121" fill="none" stroke="#b9c1d4" stroke-width="15" stroke-linecap="round"/><path d="M148 122 Q174 130 196 121" fill="none" stroke="#fff" stroke-width="12.500" stroke-linecap="round"/>'
+           '<circle cx="202" cy="118" r="7.500" fill="#e8b48f" stroke="#b97f5a" stroke-width="1.4"/>')
+    hair, line = '#c79a5b', '#94692f'
+    girl = (# hair behind, body, arms
+            f'<path d="M238 96 Q234 72 262 70 Q290 72 286 96 L290 134 Q276 142 262 141 Q248 142 234 134 z" fill="{hair}" stroke="{line}" stroke-width="1.4"/>'
+            '<path d="M246 160 Q245 134 256 130 H268 Q279 134 278 160 z" fill="#7c5cf0" stroke="#5b3be0" stroke-width="1.4"/><path d="M262 141 l2.200 4.400 4.800 .7 -3.500 3.400 .8 4.800 -4.300 -2.300 -4.300 2.300 .8 -4.800 -3.500 -3.400 4.800 -.7 z" fill="#ffd45c"/>'
+            '<path d="M250 138 Q236 138 226 127" fill="none" stroke="#7c5cf0" stroke-width="9" stroke-linecap="round"/><circle cx="224" cy="124" r="5" fill="#f3c9a8" stroke="#b97f5a" stroke-width="1.2"/>'
+            '<path d="M275 138 Q284 146 280 154" fill="none" stroke="#7c5cf0" stroke-width="9" stroke-linecap="round"/><circle cx="279" cy="156" r="4.800" fill="#f3c9a8" stroke="#b97f5a" stroke-width="1.2"/><circle cx="279" cy="156" r="3.200" fill="#f0b429" stroke="#a8731a" stroke-width="1"/>'
+            '<rect x="257" y="122" width="10" height="11" rx="4" fill="#e9b995"/>'
+            # face
+            '<path d="M242 100 Q242 80 262 79 Q282 80 282 100 Q281 116 271 123 Q262 128 253 123 Q243 116 242 100 z" fill="#f8d5b8" stroke="#b97f5a" stroke-width="1.4"/>'
+            f'<path d="M262 74 Q240 76 240 104 Q246 98 249 90 Q258 86 262 77 Q266 86 275 90 Q278 98 284 104 Q284 76 262 74 z" fill="{hair}" stroke="{line}" stroke-width="1"/>'
+            f'<path d="M250 96 Q254 93.500 258 96 M266 96 Q270 93.500 274 96" fill="none" stroke="{line}" stroke-width="2" stroke-linecap="round"/>'
+            '<ellipse cx="254" cy="103" rx="3.800" ry="4.400" fill="#fff"/><ellipse cx="270" cy="103" rx="3.800" ry="4.400" fill="#fff"/><circle cx="253.200" cy="103.500" r="2.500" fill="#3a5a7c"/><circle cx="269.200" cy="103.500" r="2.500" fill="#3a5a7c"/><circle cx="254" cy="102.500" r=".9" fill="#fff"/><circle cx="270" cy="102.500" r=".9" fill="#fff"/>'
+            '<path d="M261 107 q-2 4 1.500 4" fill="none" stroke="#c98f68" stroke-width="1.4" stroke-linecap="round"/><path d="M253.500 112.500 Q262 122 270.500 112.500 Q262 116 253.500 112.500 z" fill="#c0463f" stroke="#8c2f2a" stroke-width="1"/>'
+            '<circle cx="248" cy="110.500" r="2.800" fill="#f5a99a" opacity=".6"/><circle cx="276" cy="110.500" r="2.800" fill="#f5a99a" opacity=".6"/>'
+            '<path d="M283 104 q3 0 3 3 v6" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/><circle cx="283" cy="105" r="2.600" fill="#fff" stroke="#b9c1d4" stroke-width=".8"/>')
+    bk1 = '<g transform="translate(213 121)"><path d="M-13 0 Q-14 -3 -11 -6 L-3 -17 Q0 -21 3 -17 L11 -6 Q14 -3 13 0 Q0 4 -13 0 z" fill="#eeb04c" stroke="#a8641c" stroke-width="1.6"/><g fill="#fff3d0"><ellipse cx="-3" cy="-8" rx="1.600" ry="1"/><ellipse cx="4" cy="-7" rx="1.600" ry="1"/><ellipse cx="0" cy="-13" rx="1.400" ry="1"/></g></g>'
+    bub = lambda d: f'<path d="{d}" fill="#fff" stroke="#1b2d55" stroke-width="2.200"/>'
+    talk = (bub('M228 5 H456 Q466 5 466 15 V45 Q466 55 456 55 H228 Q218 55 218 45 V44 L156 82 L218 28 V15 Q218 5 228 5 z') + T(342, 37, 'אחד בכל יום, כרגיל?', 20, W, fill='#1b2d55', weight=800)
+            + bub('M322 66 H456 Q466 66 466 76 V122 Q466 132 456 132 H322 Q312 132 312 122 V118 L290 113 L312 106 V76 Q312 66 322 66 z')
+            + T(389, 93, 'מיום 4, שניים', 19.5, W, fill='#1b2d55', weight=800) + T(389, 118, 'בכל יום!', 19.5, W, fill='#1b2d55', weight=800)
+            + '<rect x="306" y="142" width="160" height="34" rx="9" fill="#c8102e"/>' + T(386, 165, 'עוצרים ביום 3', 20, W, fill='#fff', weight=900) + T(258, 177, 'מיקה, בת 8', 18, W, fill='#5b3be0', weight=900))
+    return _bkseller(W, Hh, 'קריקטורה: מיקה, בת 8, קונה בורקס מניסימיקו', arm, girl + bk1 + talk)
+
+
+_mk = '' if MODE == 'pdf' else '<div class="card nsmk">' + _mika() + '</div>'
+
 S('s-rule8', 'עוצרים בכל שינוי', 'כלל אחד: עוצרים בכל שינוי',
   '<div class="row eq3 top rule3" style="gap:12px">'
   + ST(1, '<b class="ct">' + TX('הסכום משתנה') + '</b><p class="lg">' + TX('סדרה נגמרת, ואחרת מתחילה. עוצרים תקופה אחת לפני התשלום הראשון של הסדרה החדשה.') + '</p>'
@@ -21,8 +53,8 @@ S('s-rule8', 'עוצרים בכל שינוי', 'כלל אחד: עוצרים בכ
        + AX8([0, 1, '..', 3, '...', 5, 6, '....', 9], {1: '6,000', 3: '6,000', 6: '9,000', 9: '9,000'}, [(6, 5, '1')], None, [(5, 3, '2')], aria='הפסקה בין זמן 3 לזמן 5') + '<div class="rc-x">'
        + TX('בשנים 4 ו-5 אין תקבולים: עוצרים בזמן 5, ושוב בזמן 3.') + '</div>', cls='card')
   + '</div>'
-  + BAND('dg', 'בכל עמודה: rate ו-pmt של הקטע, ו-nper כמספר התקופות בקטע. fv של שלב 1: 0, או ההפרש של תשלום אחרון שונה. fv של שלב 2: ה-pv של שלב 1 בסימן הפוך, =-C5. וכך הלאה.', 4)
-  + BAND('trap', 'תשלום אחרון שונה אינו נקודת עצירה: ההפרש נכנס ל-fv של שלב 1, כמו אצל יובל.', 5), kick='חלק 3 · העיקרון')
+  + '<div class="r8x"><div>' + BAND('dg', 'בכל עמודה: rate ו-pmt של הקטע, ו-nper כמספר התקופות בקטע. fv של שלב 1: 0, או ההפרש של תשלום אחרון שונה. fv של שלב 2: ה-pv של שלב 1 בסימן הפוך, =-C5. וכך הלאה.', 4)
+  + BAND('trap', 'תשלום אחרון שונה אינו נקודת עצירה: ההפרש נכנס ל-fv של שלב 1, כמו אצל יובל.', 5) + '</div>' + _mk + '</div>', kick='חלק 3 · העיקרון')
 
 SF('s-stops8', 'איפה עוצרים? חמש שאלות', 'איפה עוצרים? חמש שאלות, מהקל אל הכבד',
    'מספר העמודות בגיליון: מספר נקודות העצירה ועוד אחת.',
