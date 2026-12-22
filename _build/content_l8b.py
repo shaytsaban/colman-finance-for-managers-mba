@@ -109,6 +109,40 @@ assert round(_fin.PV(_m(.07), 13, 0, -_fin.PV(_m(.07), 48, 4000, 0)), 2) == -155
 
 # Shay in class, 22.12.2026: a choice is closed to the end: the absolute value, the higher or the lower, and why
 _nn = lambda k, t, n: ST(n, f'<span class="nn">{k}</span><span>{t}</span>', cls='card')
+# Shay in class, 22.12.2026: two more buyers at the stall, on Noa's slide, in the free corner beside the title. Original cartoons, no photo. Deck only.
+# Their talk is the question itself: contract A is less and at once, contract B is more and after a year. It does not give the answer.
+def _buyers():
+    T = _lib._txt; W, Hh = 450, 100
+    def who(x, hair, front, skin, line, top, neck, lips, hand):
+        return (f'<g transform="translate({x} 34) scale(.86)">' + hair
+                + f'<path d="M-24 52 Q-25 28 -9 25 H9 Q25 28 24 52 z" fill="{top}" stroke="#5d667c" stroke-width="1.3"/>' + neck
+                + f'<rect x="-6" y="16" width="12" height="12" rx="5" fill="{skin}"/>'
+                + f'<path d="M-19 -1 Q-20 -22 0 -23 Q20 -22 19 -1 Q18 14 9 21 Q0 26 -9 21 Q-18 14 -19 -1 z" fill="{skin}" stroke="#b97f5a" stroke-width="1.3"/>' + front
+                + f'<path d="M-12.500 -5 Q-8 -8.500 -3.500 -5.500 M3.500 -5.500 Q8 -8.500 12.500 -5" fill="none" stroke="{line}" stroke-width="2.200" stroke-linecap="round"/>'
+                '<ellipse cx="-8" cy="1.500" rx="3.900" ry="4.200" fill="#fff"/><ellipse cx="8" cy="1.500" rx="3.900" ry="4.200" fill="#fff"/><circle cx="-8.300" cy="2" r="2.500" fill="#33241b"/><circle cx="7.700" cy="2" r="2.500" fill="#33241b"/><circle cx="-7.500" cy="1" r=".9" fill="#fff"/><circle cx="8.500" cy="1" r=".9" fill="#fff"/>'
+                '<path d="M-1 4 q-2 5 1.800 5" fill="none" stroke="#b97f5a" stroke-width="1.4" stroke-linecap="round"/>'
+                f'<path d="M-8.500 12 Q0 22 8.500 12 Q0 15 -8.500 12 z" fill="{lips}" stroke="#8c2f2a" stroke-width=".9"/><path d="M-6.500 12.900 Q0 15.600 6.500 12.900 L5.500 14.600 Q0 16.600 -5.500 14.600 z" fill="#fff"/>' + hand + '</g>')
+    bk = lambda x, y, k: f'<g transform="translate({x} {y}) scale({k})"><path d="M-13 0 Q-14 -3 -11 -6 L-3 -17 Q0 -21 3 -17 L11 -6 Q14 -3 13 0 Q0 4 -13 0 z" fill="#eeb04c" stroke="#a8641c" stroke-width="1.600"/><g fill="#fff3d0"><ellipse cx="-3" cy="-8" rx="1.600" ry="1"/><ellipse cx="4" cy="-7" rx="1.600" ry="1"/></g></g>'
+    dk, br = '#33251e', '#5b3c29'
+    shelly = who(149, f'<path d="M12 -14 Q30 -10 27 14 Q25 24 20 26 Q23 8 14 -2 z" fill="{dk}"/>',
+                 f'<path d="M-20 1 Q-23 -27 1 -27 Q24 -26 20 1 Q18 -11 9 -16 Q-2 -12 -13 -14 Q-19 -9 -20 1 z" fill="{dk}"/>', '#f6d2b8', dk, '#f4f6fb', '<path d="M-9 25 Q0 33 9 25" fill="none" stroke="#b9c1d4" stroke-width="1.6"/>', '#c0463f',
+                 bk(-14, 48, .95) + '<circle cx="-14" cy="50" r="4.600" fill="#f6d2b8" stroke="#b97f5a" stroke-width="1.1"/>')
+    sari = who(318, f'<path d="M-9 -25 Q-12 -38 1 -38 Q14 -38 10 -25 z" fill="{br}" stroke="#3f291b" stroke-width="1"/>',
+               f'<path d="M-20 6 Q-25 -27 0 -28 Q25 -27 20 6 Q17 -4 15 -10 Q8 -14 1 -22 Q-6 -13 -15 -10 Q-17 -4 -20 6 z" fill="{br}"/><path d="M-19 -2 Q-23 8 -19 17 M19 -2 Q23 8 19 17" fill="none" stroke="{br}" stroke-width="2.600" stroke-linecap="round"/>', '#edbd98', '#46301f',
+               '#8b93a1', '<path d="M-7 25 L0 50 L7 25 z" fill="#fff"/><path d="M-9 25 L-3 52 M9 25 L3 52" stroke="#5d667c" stroke-width="1.6" fill="none"/>', '#b8443d',
+               '<path d="M8 36 H27 L25 53 H10 z" fill="#d9b27c" stroke="#94692f" stroke-width="1.2"/>' + bk(14, 38, .7) + bk(21, 38, .7) + '<path d="M8 38 H27 L25 53 H10 z" fill="#d9b27c" stroke="#94692f" stroke-width="1.2"/>')
+    def bub(x, w, tip, l1, l2):
+        d = f'M{x + 8} 10 H{x + w - 8} Q{x + w} 10 {x + w} 18 V56 Q{x + w} 64 {x + w - 8} 64 H{x + 8} Q{x} 64 {x} 56 V47 L{tip} 43 L{x} 37 V18 Q{x} 10 {x + 8} 10 z'
+        return f'<path d="{d}" fill="#fff" stroke="#1b2d55" stroke-width="1.800"/>' + T(x + w / 2, 33, l1, 16, W, fill='#1b2d55', weight=800) + T(x + w / 2, 54, l2, 16, W, fill='#c8102e', weight=900)
+    talk = bub(184, 104, 174, 'פחות בורקס', 'אבל מיד!') + bub(351, 97, 341, 'יותר בורקס', 'אחרי שנה!')
+    tag = T(149, 96, 'שלילילי', 16, W, fill='#5b3be0', weight=900) + T(316, 96, 'שרי', 16, W, fill='#5b3be0', weight=900)
+    return _bkseller(W, Hh, 'קריקטורה: שלילילי ושרי קונות בורקס מניסימיקו', _ARMC, shelly + sari + talk + tag, k=.56, sign=('ניסימיקו', 29))
+
+
+if MODE != 'pdf':
+    assert SL[-1]['id'] == 'q-noa'
+    SL[-1]['body'] = '<div class="nsk3">' + _buyers() + '</div>' + SL[-1]['body']
+
 S('s-close', 'בחירה בין חלופות: עד הסוף', 'בחירה בין חלופות: סוגרים את השאלה עד הסוף',
   '<div class="clo4">' + _nn(1, '<b>' + TX('PV לכל חלופה.') + '</b> ' + TX('כולן לאותו יום: היום.'), 1) + _nn(2, '<b>' + TX('ערך מוחלט.') + '</b> ' + TX('המספר בלי הסימן: ') + XL('=-C5') + '.', 2)
   + _nn(3, '<b>' + TX('מקבלים או משלמים?') + '</b> ' + TX('חוזרים לשאלה, ולא לסימן.'), 3) + _nn(4, '<b>' + TX('בוחרים, ומנמקים.') + '</b> ' + TX('מקבלים: בגבוה. משלמים: בנמוך.'), 4) + '</div>'

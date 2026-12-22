@@ -94,7 +94,10 @@ def _wrow(n, head, a, b=None, cls=''):
 
 
 # Shay in class, 22.12.2026 (19:00 group): "ניסימיקו" from lesson 7, now as a cartoon bourekas seller. An original drawing, no photo. Deck only.
-def _bkseller(W, Hh, aria, arm, extra):   # the stall and the seller; arm = his free arm, extra = what stands beside the stall
+_ARMC = ('<path d="M150 124 Q172 128 168 136" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="167" cy="135" r="7.5" fill="#e8b48f" stroke="#b97f5a" stroke-width="1.4"/>')   # his free arm, on the counter
+
+
+def _bkseller(W, Hh, aria, arm, extra, k=1, sign=('בורקס ניסימיקו', 19)):   # the stall and the seller; arm = his free arm, extra = what stands beside the stall, k = the scale of the stall
     T = _lib._txt
     def bk(x, y, s=1.0):   # a bourekas: a golden triangle with sesame
         return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-15 0 Q-16 -3 -13 -6 L-3 -20 Q0 -24 3 -20 L13 -6 Q16 -3 15 0 Q0 4 -15 0 z" fill="#eeb04c" stroke="#a8641c" stroke-width="1.6"/>'
@@ -103,6 +106,7 @@ def _bkseller(W, Hh, aria, arm, extra):   # the stall and the seller; arm = his 
     stripes = ''.join(f'<path d="M{4 + i * 25} 4 h25 v20 a12.5 9 0 0 1 -25 0 z" fill="{"#c8102e" if i % 2 == 0 else "#fff"}" stroke="#a30d25" stroke-width="1"/>' for i in range(8))
     steam = ''.join(f'<path d="M{x} 52 q-5 -6 0 -11 q5 -5 0 -11" fill="none" stroke="#c9b48a" stroke-width="2.4" stroke-linecap="round"/>' for x in (26, 42, 58))
     return (f'<svg class="tl" dir="ltr" viewBox="0 0 {W} {Hh}" style="display:block;width:100%;height:auto" role="img" aria-label="{aria}">'
+            f'<g transform="scale({k})">'
             '<rect x="10" y="20" width="5" height="116" fill="#8a5a2b"/><rect x="193" y="20" width="5" height="116" fill="#8a5a2b"/>'
             # body, shirt and apron
             '<path d="M68 140 Q70 110 98 106 L128 106 Q156 110 158 140 z" fill="#fff" stroke="#b9c1d4" stroke-width="1.6"/>'
@@ -129,14 +133,14 @@ def _bkseller(W, Hh, aria, arm, extra):   # the stall and the seller; arm = his 
             # counter and sign
             + '<rect x="2" y="136" width="204" height="38" rx="5" fill="#c98f4e" stroke="#8a5a2b" stroke-width="1.8"/><rect x="2" y="136" width="204" height="7" rx="3" fill="#e2b071"/>'
             '<rect x="22" y="146" width="164" height="25" rx="6" fill="#c8102e"/>'
-            + T(104, 165, 'בורקס ניסימיקו', 19, W, fill='#fff', weight=900)
+            + T(104, 159 + sign[1] * .32, sign[0], sign[1], W, fill='#fff', weight=900) + '</g>'
             + extra + '</svg>')
 
 
 def _nisimiko():
     T = _lib._txt; W, Hh = 430, 176
     return _bkseller(W, Hh, 'קריקטורה: ניסימיקו מוכר בורקס בדוכן',
-            '<path d="M150 124 Q172 128 168 136" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="167" cy="135" r="7.5" fill="#e8b48f" stroke="#b97f5a" stroke-width="1.4"/>',
+            _ARMC,
             '<path d="M228 26 H414 Q426 26 426 38 V138 Q426 150 414 150 H228 Q216 150 216 138 V96 L160 84 L216 78 V38 Q216 26 228 26 z" fill="#fff" stroke="#1b2d55" stroke-width="2.200"/>'
             + T(321, 54, 'הבורקס הראשון', 20, W, fill='#1b2d55', weight=800) + T(321, 79, 'בעוד 3 שנים, או', 20, W, fill='#1b2d55', weight=800)
             + T(321, 104, '3 שנים בלי בורקס?', 20, W, fill='#1b2d55', weight=800) + T(321, 134, 'ההבדל: חצי שנה בתור!', 18.5, W, fill='#c8102e', weight=900))
