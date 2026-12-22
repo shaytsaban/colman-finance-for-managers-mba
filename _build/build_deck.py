@@ -67,7 +67,11 @@ if LESSON >= 6:
     _o = "else if(!near(got,want))w=pc&&near(got/100,want)?"
     assert _XLJS.count(_o) == 1
     _XLJS = _XLJS.replace(_o, "else if(!near(got,want)&&((cfg.traps&&cfg.traps[a])||[]).some(([f])=>String(f).replace(/\\s+/g,'')===String(raw).replace(/\\s+/g,'')))w=cfg.traps[a].find(([f])=>String(f).replace(/\\s+/g,'')===String(raw).replace(/\\s+/g,''))[1];" + _o)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + _XLJS + '\n' + R('act.js') + (('\n' + R('autofit.js')) if LESSON >= 5 else '') + (('\n' + R('fix_l6.js')) if LESSON >= 6 else '') + (('\n' + R('l7.js')) if LESSON >= 7 else '') + (('\n' + R('l8.js')) if LESSON >= 8 else '')
+_FIX6 = R('fix_l6.js')
+if LESSON >= 8:      # the arrows between the stages follow the solution of each sheet (carry_l8.js)
+    _a, _b = _FIX6.index("  for(let c=4;c<14;c++){"), _FIX6.index("  let s=w.querySelector(':scope>svg.carry');")
+    _FIX6 = _FIX6[:_a] + R('carry_l8.js') + _FIX6[_b:]
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + _XLJS + '\n' + R('act.js') + (('\n' + R('autofit.js')) if LESSON >= 5 else '') + (('\n' + _FIX6) if LESSON >= 6 else '') + (('\n' + R('l7.js')) if LESSON >= 7 else '') + (('\n' + R('l8.js')) if LESSON >= 8 else '')
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + (R('deck_l5.css') if LESSON >= 5 else '') + (R('deck_l6.css') if LESSON >= 6 else '') + (R('deck_l7.css') if LESSON >= 7 else '') + (R('deck_l8.css') if LESSON >= 8 else '') + '</style>\n</head>\n<body>\n<div class="stage' + (' wide-x' if LESSON >= 4 else '') + (' l5' if LESSON >= 5 else '') + (' l6' if LESSON >= 6 else '') + (' l7' if LESSON >= 7 else '') + '" id="stage">\n' + slides_html + '\n' + tail
