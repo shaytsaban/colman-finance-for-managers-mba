@@ -6,7 +6,7 @@ COURSE = 'מימון למנהלות ומנהלים'
 INST = 'המסלול האקדמי המכללה למנהל · MBA'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 6, 2: 7, 3: 7, 4: 7, 5: 5, 6: 5, 7: 6, 8: 8}[LESSON]
+TOTAL_PARTS = {1: 6, 2: 7, 3: 7, 4: 7, 5: 5, 6: 5, 7: 6, 8: 5, 9: 7}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The first meeting date is not in the source files.
 LMETA = {
  1: dict(date='', h1=('מבוא למימון:', 'מטרת הפירמה וערך עתידי'), title='מבוא למימון וערך עתידי',
@@ -37,9 +37,13 @@ LMETA = {
          sub='פותחים בסיכום של מפגש 6 ובמפת החלטות. אחר כך: כל תשלום בסדרה חוזר להיום, ומה נכנס ל-pmt ומה ל-fv. ולבסוף: תשע מדרגות תרגול, מהקל אל הכבד, ותשע שאלות בית.', chip='כל שאלה נפתרת ב-Excel',
          cover='סיכום מפגש 6 בשקף אחד, מפת החלטות אינטראקטיבית, ערך נוכחי של סדרה והארגומנט pmt, מהניסוח לחמש השורות, למה זה השווי, סולם תרגול מהקל אל הכבד, בחירה בין חלופות בשקלים של היום, fv כתוספת בסוף, פיצול התשלום האחרון, סדרה שמתחילה מאוחר, תשע שאלות בית עם ציר זמן שנפתח בלחיצות, ותרגול עצמי עם פתרון מלא.',
          next_h='ערך נוכחי: כמה סדרות, וריבית שמשתנה', next_t='ממשיכים מהמקום שעצרנו: חוזה מיידי מול חוזה מאוחר, וסדרה ואחריה סדרה. אחר כך תרגול אינטנסיבי, מהקל אל הכבד: כמה סדרות, ריבית שמשתנה באמצע סדרה, ושילובים של שניהם.'),
- 8: dict(date='', h1=('ערך נוכחי בשלבים:', 'סדרות, קצבאות והלוואות'), title='ערך נוכחי בשלבים: סדרות, קצבאות והלוואות',
-         sub='סדרה דחויה, כמה סדרות וריבית שמשתנה: עוצרים בכל שינוי. אחר כך אותו רעיון בפנסיה, איזו קצבה ההפקדות מממנות, ובהלוואות: לוח שפיצר, יתרה, שינוי ריבית ומיחזור.', chip='כל שאלה נפתרת ב-Excel',
-         cover='מפגש 7 בשקף אחד, תרגיל אינטראקטיבי ״איפה עוצרים?״, סדרה דחויה בשני ניסוחים (״הראשון בעוד X״ מול ״X בלי תקבולים״), הכלל ״עוצרים בכל שינוי״, חוזה מיידי מול חוזה מאוחר, סדרה ואחריה סדרה, הפסקה בין סדרות, שלוש סדרות, ריבית שמשתנה באמצע סדרה שנתית וחודשית, סדרה מאוחרת בריבית משתנה, שאלה שמחברת הכול, הפקדות ומשיכות (איזון אקטוארי), לוח שפיצר שורה אחר שורה, יתרת הלוואה, החזרים שמתחילים מאוחר, ריבית שמשתנה באמצע הלוואה, מיחזור, שתים עשרה שאלות בית ותרגול עצמי עם פתרון מלא.',
+ 8: dict(date='', h1=('סדרה דחויה', 'ובחירה בין חלופות'), title='סדרה דחויה, עצירה בכל שינוי ובחירה בין חלופות',
+         sub='מתי מתקבל התקבול הראשון, איפה עוצרים כשהסכום או הריבית משתנים, ואיך סוגרים שאלת בחירה עד הסוף: ערך מוחלט, גבוה או נמוך, ולמה.', chip='כל שאלה נפתרת ב-Excel',
+         cover='מפגש 7 בשקף אחד, תרגיל אינטראקטיבי ״איפה עוצרים?״, סדרה דחויה בשני ניסוחים (״הראשון בעוד X״ מול ״X בלי תקבולים״), הכלל ״עוצרים בכל שינוי״, חוזה מיידי מול חוזה מאוחר, איך סוגרים שאלת בחירה עד הסוף (ערך מוחלט, גבוה או נמוך, ומדוע), שתים עשרה שאלות בית מודרכות, מהקל אל הכבד, ותרגול עצמי עם פתרון מלא.',
+         next_h='כמה סדרות, קצבאות והלוואות', next_t='ממשיכים מהמקום שעצרנו: כמה סדרות וריבית שמשתנה, גם בחודשים. אחר כך: איזו קצבה ההפקדות מממנות, והלוואות: לוח שפיצר, יתרה, שינוי ריבית ומיחזור.'),
+ 9: dict(date='', h1=('ערך נוכחי בשלבים:', 'סדרות, קצבאות והלוואות'), title='ערך נוכחי בשלבים: סדרות, קצבאות והלוואות',
+         sub='ממשיכים מהמקום שעצרנו: כמה סדרות וריבית שמשתנה. אחר כך אותו רעיון בפנסיה, איזו קצבה ההפקדות מממנות, ובהלוואות: לוח שפיצר, יתרה, שינוי ריבית ומיחזור.', chip='כל שאלה נפתרת ב-Excel',
+         cover='מפגש 8 בשקף אחד, חימום אינטראקטיבי ״איפה עוצרים?״, סדרה ואחריה סדרה, הפסקה בין סדרות, שלוש סדרות, ריבית שמשתנה באמצע סדרה שנתית וחודשית, סדרה מאוחרת בריבית משתנה, שאלה שמחברת הכול, הפקדות ומשיכות (איזון אקטוארי), לוח שפיצר שורה אחר שורה, יתרת הלוואה, החזרים שמתחילים מאוחר, ריבית שמשתנה באמצע הלוואה, מיחזור, שבע שאלות בית ותרגול עצמי עם פתרון מלא.',
          next_h='קריטריונים לבחינת כדאיות השקעות', next_t='אותו כלי, ושאלה חדשה: הערך הנוכחי של מה שמקבלים, מול מה שמשלמים היום.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -445,7 +449,7 @@ def _one_cell_steps(data, inputs, given_f, steps, head, fmt, inotes=None):
 
 
 def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None, remind=None, partial=None, chart=None, values=False, done='', extra='',
-            fmt=None, traps=None, allow=None, r0=1, maxh=None, tol=None, need=None, needMsg=None, xname=None, xtitle=None, steps=None, side=False, title='', signMsg=None, qtext=None, build=None, inotes=None):
+            fmt=None, traps=None, allow=None, r0=1, maxh=None, tol=None, need=None, needMsg=None, xname=None, xtitle=None, steps=None, side=False, title='', signMsg=None, qtext=None, build=None, inotes=None, pick=None):
     """The live sheet itself. side=True: the sheet sits beside a question, and its feedback goes under the question (an element .xfb)."""
     fmt = fmt or {}
     # Shay, 2026-11-03: the sheet holds no number of the solution. Every number of the question (and every period number) is typed by the student,
@@ -481,6 +485,7 @@ def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None
     if steps: assert set().union(*[set(st['cells']) for st in steps]) == set(sol), (sid, 'the steps must cover every target')
     XSPECS.append(dict(qtext=qtext or task, vin=list(inputs), sid=sid, name=xname or sid, title=xtitle or re.sub('<[^>]+>', '', title), task=re.sub('<[^>]+>', '', task).replace('¤', '$'), data=data, sol=sol, fmt=fmt, widths=widths, head=head, rows=rs, cols=cs, r0=r0, vals=vals, part=CUR[0], hints=[re.sub('<[^>]+>', '', h).replace('¤', '$') for h in (hints or [])], done=re.sub('<[^>]+>', '', done or ''),
                        xsteps=[(list(st['cells']), re.sub('<[^>]+>', '', st.get('note', '')).replace('¤', '$')) for st in (steps or [])]))
+    if pick: XSPECS[-1]['pick'] = list(pick)
     if MODE == 'pdf':
         L = [chr(65 + i) for i in range(cs)]
         t = ''
@@ -514,6 +519,7 @@ def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None
     cfgd['maxh'] = maxh or 2000   # the real height is fitted to the slide at runtime
     if tol is not None: cfgd['tol'] = tol
     if signMsg: cfgd['signMsg'] = TX(signMsg)
+    if pick: cfgd['pick'] = pick      # lesson 8 on (22.12.2026): a cell with a written decision, {cell: dict(ok, no, m)}
     if inputs: cfgd['vin'] = list(inputs)
     if build:
         # the label cells of each group are held back, and appear one group per click
@@ -643,5 +649,6 @@ def RL(items, start=1):
 exec(R('content_g.py'))
 for _f in ['content_fv.py'] + {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_kit3.py', 'content_l3a.py', 'content_l3b.py', 'content_l3c.py'], 4: ['content_kit3.py', 'content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_kit3.py', 'content_l5o.py', 'content_l5f.py', 'content_l5a.py', 'content_l5h.py'], 6: ['content_kit3.py', 'content_kit6.py', 'content_l6a.py', 'content_l6b.py', 'content_l6d.py'],
                                7: ['content_kit3.py', 'content_kit6.py', 'content_kit7.py', 'content_l7a.py', 'content_l7b.py', 'content_l7c.py'],
-                               8: ['content_kit3.py', 'content_kit6.py', 'content_kit7.py', 'content_kit8.py', 'content_l8a.py', 'content_l8w.py', 'content_l8b.py', 'content_l8p.py', 'content_l8n.py', 'content_l8c.py']}[LESSON]:
+                               8: ['content_kit3.py', 'content_kit6.py', 'content_kit7.py', 'content_kit8.py', 'content_kit8b.py', 'content_l8a.py', 'content_l8w.py', 'content_l8b.py', 'content_l8c.py'],
+                               9: ['content_kit3.py', 'content_kit6.py', 'content_kit7.py', 'content_kit8.py', 'content_kit8b.py', 'content_l9a.py', 'content_l9b.py', 'content_l9p.py', 'content_l9n.py', 'content_l9c.py']}[LESSON]:
     exec(R(_f))

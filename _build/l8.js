@@ -24,7 +24,7 @@ function plan(c){
 function uniq(list){var o=[];list.forEach(function(x){if(o.indexOf(String(x))<0)o.push(String(x));});return o;}
 function pick(right,wrong,turn){var o=uniq([right].concat(wrong)).slice(0,3),k=turn%o.length;return o.slice(k).concat(o.slice(0,k));}
 
-document.querySelectorAll('.sf').forEach(function(sf){
+document.querySelectorAll('.sf:not(.cl)').forEach(function(sf){
   var SC=JSON.parse(sf.dataset.sc),bare=sf.dataset.bare==='1',SS=[].slice.call(sf.querySelectorAll('.sf-s')),qt=sf.querySelector('.sf-qt'),
       ax=sf.querySelector('.sf-ax'),qp=sf.querySelector('.sf-qp'),tb=sf.querySelector('.sf-tab'),show=sf.querySelector('.sf-show'),
       cur=0,P,c,si,qi,got,bad,wait,fin,shown;

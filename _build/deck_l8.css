@@ -99,3 +99,29 @@
 #q-dw2 .card.plan,#q-dw3 .card.plan{padding-top:5px;padding-bottom:3px}#q-ref2 .card.plan{padding-top:6px;padding-bottom:4px}
 
 .two2.w2q{margin-top:8px}.two2.w2q>.card{font-size:19.5px;line-height:1.36;padding:7px 16px;background:#fff6dc;border-inline-start:6px solid #f0b429}
+/* closing a choice between alternatives (22.12.2026): the closing slide (.clo) and the short cases (.cl, l8c.js) */
+.cl .sf-qt{font-size:22px;padding:10px 18px}
+.cl-g{display:grid;grid-template-columns:1fr 1.12fr;gap:16px;flex:1;min-height:0;align-items:start;margin-top:6px}
+.cl-t table{width:100%;border-collapse:collapse;background:#fff;font-size:23px}.cl-t th{background:#1b2d55;color:#fff;padding:9px 10px;font-size:19px}
+.cl-t td{border:1px solid #d5dae8;padding:13px 10px;text-align:center;font-weight:700}.cl-t td:first-child{text-align:right;color:#27447f}.cl-t .q{color:#8a93a8}
+.cl-t tr.win td{background:#e7f6ee}.cl-t tr.win td:first-child{color:#0b6b3c}
+.cl-p{background:#fff;border:2px solid #5b3be0;border-radius:14px;padding:12px 18px;display:flex;flex-direction:column;gap:12px}
+.cl-ds{display:flex;flex-wrap:wrap;gap:8px}.cl-ds:empty{display:none}
+.cl-d{display:flex;gap:7px;align-items:center;background:#e7f6ee;color:#0b6b3c;border-radius:999px;padding:3px 14px 3px 16px;font-weight:800;font-size:18px}
+.cl-d span{width:24px;height:24px;border-radius:50%;background:#0f9d58;color:#fff;display:grid;place-items:center;font-size:17px}
+.cl-q{font-size:23px;font-weight:800;color:#1b2d55}.cl-p .sf-fb,.cl-p .sf-ln{font-size:20px;padding:8px 14px;line-height:1.4}
+.clo4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.clo4 .card{margin:0;padding:9px 14px;display:flex;gap:10px;align-items:flex-start;font-size:18.5px;line-height:1.34}
+.clo4 .nn{flex:none;width:32px;height:32px;border-radius:50%;background:#27447f;color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.clo2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.clo2>.card{margin:0;padding:10px 16px}.clo2 .get{border-top:6px solid #0f9d58}.clo2 .pay{border-top:6px solid #e0523a}
+.clo2 p{margin:5px 0;font-size:19px;line-height:1.38}.clo2 table{width:100%;border-collapse:collapse;font-size:19px;margin:6px 0}
+.clo2 th{background:#eef2fb;color:#1b2d55;padding:4px 8px}.clo2 td{border-bottom:1px solid #dfe3ee;padding:5px 8px;text-align:center;font-weight:700}.clo2 td:first-child,.clo2 th:first-child{text-align:right}
+.clo2 tr.win td{background:#e7f6ee;color:#0b6b3c}
+.how5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.how5 .card{margin:0;padding:12px 14px}.how5 .nn{width:38px;height:38px;border-radius:50%;background:#5b3be0;color:#fff;display:grid;place-items:center;font-weight:800;font-size:21px;margin-bottom:6px}
+.how5 b{display:block;font-size:20px;line-height:1.25;color:#1b2d55}.how5 p{margin:5px 0;font-size:18px;line-height:1.36}.how5 .dm{background:#f3f0ff;border-radius:9px;padding:6px 10px;font-weight:700;font-size:18px;line-height:1.34;color:#4b32b8}
+.stage.l5 .qx.pickq .xl-g td{height:31px;font-size:19px}.stage.l6 .qx.pickq .xl-g td.hd{font-size:17px}
+.stage.l5 .qx.pickq .xl-g tbody tr:nth-child(7) td,.stage.l5 .qx.pickq .xl-g tbody tr:nth-child(7) th{height:12px;line-height:10px;color:transparent;padding-top:0;padding-bottom:0}
+.qx.pickq .xl-tools [data-x="part"]{display:none}
+/* the active cell carries the class of an activity box, which made it a flex box: its text sat at the top of the cell */
+.stage .xl-g td.act{display:table-cell}
+.cl .sf-qt{font-size:24px}.cl-g{margin-top:12px}.cl-t table{font-size:27px}.cl-t th{font-size:22px;padding:12px 10px}.cl-t td{padding:22px 10px}
+.cl-p{gap:16px;padding:18px 20px}.cl-q{font-size:27px}.cl-p .sf-o{font-size:23px;padding:10px 20px}.cl-d{font-size:20px}.cl-p .sf-fb,.cl-p .sf-ln{font-size:23px;padding:11px 16px}

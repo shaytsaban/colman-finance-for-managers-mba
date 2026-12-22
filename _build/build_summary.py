@@ -171,6 +171,8 @@ if LESSON >= 7:   # lesson 7 on: the lesson 6 recap tiles
     CSS += """
 .rc4{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rc{border:1px solid #c8cfde;border-radius:6px;padding:4px 8px}.rc-h{display:flex;gap:6px;align-items:center}.rc-n{font-weight:bold;color:#b8391f}.rc p{margin:2px 0}.rc-x{background:#eef2ff;padding:2px 6px}
 """
+if LESSON >= 8:   # the closing of a choice: numbered lines and two comparison tables side by side
+    CSS += '.clo4,.how5{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm;margin-bottom:1.6mm}.clo4 .card,.how5 .card{margin:0}.nn{font-weight:bold;color:#b8391f;margin-left:1.6mm;display:inline-block}.clo2{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.clo2>.card{direction:rtl;text-align:right;margin:0}.clo2>.card>*{direction:rtl;text-align:right}.clo2 table{width:100%;border-collapse:collapse;margin:1mm 0}.clo2 th{background:#eef2fb}.clo2 th,.clo2 td{border:.2mm solid #c8cfde;padding:.6mm 1.6mm;text-align:center}.clo2 th:first-child,.clo2 td:first-child{text-align:right}'
 if LESSON >= 8:   # lesson 8 on: the head of a table never stays alone at the foot of a page, nor the line of text before it
     CSS += 'table.tbl2 tr:first-child{break-after:avoid}p:has(+table.tbl2){break-after:avoid}'
 page = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{COURSE} | שיעור {LESSON} | סיכום</title><style>{CSS}</style></head><body>{cover}{toc}{body}</body></html>').replace('¤', '$')

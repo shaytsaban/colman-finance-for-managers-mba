@@ -1,95 +1,30 @@
-# Lesson 8 (draft, after lesson 7 of 15.12.2026). Part 2, a deferred series in two wordings, is in content_l8w.py (Shay, 15.12.2026). Lesson 7 stopped after Yuval (slide 25); Noa and the rising rent, rungs 10 and 11 of
-# its ladder, open this lesson. Shay (15.12): push the rest to the next lesson, in a logical structure, with a right effort ramp and
-# intensive practice that grows with the number of series and the number of rate changes. Part 1: lesson 7 in one slide and an
-# interactive "where do we stop?" on lesson 7 stories. Part 2: one rule (stop at every change), the same exercise on today's stories,
-# a ladder of eight rungs, and rungs 1 to 4 (more series). Part 3: rungs 5 to 8 (the rate changes, then all together). All stories are
-# fictional. Parts 2-3 are in content_l8b.py, parts 4-5 in content_l8c.py.
-SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='כמה סדרות, קצבאות והלוואות', body='', cls='', kick=None))
+# Lesson 8 (22.12.2026). Part 1: lesson 7 in one slide, and an interactive "where do we stop?" on lesson 7 stories. Part 2: a deferred series in two
+# wordings (content_l8w.py). Part 3: one rule, stop at every change, Noa, and how a choice is closed to the end (content_l8b.py). The class stopped
+# after Noa, slide 19. Part 4: guided homework at the same level, part 5: self practice (content_l8c.py). The rest of the ladder, the pension and
+# the loans moved to lesson 9 (content_l9a.py to content_l9c.py). All stories are fictional.
+SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='סדרה דחויה, עצירה בכל שינוי ובחירה', body='', cls='', kick=None))
 
 MAP = [('1 עד 4', 'מבוא למימון ומטרת הפירמה, ערך הזמן של הכסף וחישובי ערך עתידי', 'done'), ('5 עד 7', 'ערך נוכחי: סכום יחיד, ריבית שמשתנה, סדרה ובחירה בין חלופות', 'done'),
-       ('8', 'כמה סדרות וריבית שמשתנה, הפקדות ומשיכות, הלוואות ולוח שפיצר', 'cur'), ('בהמשך', 'קריטריונים לבחינת כדאיות השקעות', ''),
+       ('8', 'סדרה דחויה בשני ניסוחים, עצירה בכל שינוי, ובחירה עד הסוף', 'cur'),
+       ('9', 'כמה סדרות וריבית שמשתנה, הפקדות ומשיכות, הלוואות ולוח שפיצר', ''), ('בהמשך', 'קריטריונים לבחינת כדאיות השקעות', ''),
        ('בהמשך', 'קיצוב הון ובניית תחזית תזרימי מזומנים לתכניות השקעה', ''), (12, 'דיון אקטואלי: מקרה בוחן (Case Study) ומשמעות מעשית של פרספקטיבה פיננסית', ''), (13, 'חזרה ודיון אינטגרטיבי', '')]
 S('s-course', 'מפת הקורס', 'איפה אנחנו בקורס',
   '<div class="lmap">' + ''.join(f'<div class="{c}"><b>{TX(str(i))}</b>{TX(t)}</div>' for i, t, c in MAP) + '</div>'
   + '<div class="row eq2 top lcols" style="margin-top:14px">'
   + '<div class="card"><b class="ct">במפגש 7</b><ul><li>' + TX('ערך נוכחי של סדרה, ובחירה בין חלופות') + '</li><li>' + TX('תשלום אחרון שונה, וסדרה שמתחילה מאוחר') + '</li><li>'
   + TX('סיימנו את המצגת בשאלת יובל, מדרגה 9') + '</li><li>' + TX('קבוצת ') + '<span dir="ltr" style="unicode-bidi:isolate">19:00</span>' + TX(' פתרה גם את שרה ושרי מהקובץ שבכיתה, והן במצגת של מפגש 7') + '</li></ul></div>'
-  + '<div class="card"><b class="ct">היום, מפגש 8</b><ul><li>' + TX('סדרה דחויה בשני ניסוחים, ואיך מבדילים ביניהם') + '</li><li>' + TX('כמה סדרות, וריבית שמשתנה: עוצרים בכל שינוי') + '</li><li>'
-  + TX('הפקדות ומשיכות: איזו קצבה החיסכון מממן') + '</li><li>' + TX('הלוואות: לוח שפיצר, יתרה, ריבית שמשתנה ומיחזור') + '</li></ul></div></div>', kick='לפני שמתחילים')
+  + '<div class="card"><b class="ct">היום, מפגש 8</b><ul><li>' + TX('סדרה דחויה בשני ניסוחים, ואיך מבדילים ביניהם') + '</li><li>' + TX('הסכום או הריבית משתנים: עוצרים בכל שינוי') + '</li><li>'
+  + TX('בחירה בין חלופות עד הסוף: ערך מוחלט, גבוה או נמוך, ולמה') + '</li><li>' + TX('תרגילי בית מודרכים, מהקל אל הכבד') + '</li></ul></div></div>', kick='לפני שמתחילים')
 
 ROUTE = [(1, 'מה למדנו במפגש 7', 'סיכום בשקף אחד, ו״איפה עוצרים?״', 'כ-15 דקות'),
          (2, 'סדרה דחויה: שני ניסוחים', '״הראשון בעוד X״ מול ״X בלי תקבולים״, וארבע שאלות', 'כ-35 דקות'),
-         (3, 'כמה סדרות', 'כלל אחד, ומדרגות 1 עד 4', 'כ-50 דקות'),
-         (4, 'ריבית שמשתנה, והכול יחד', 'מדרגות 5 עד 8, וסיכום ביניים', 'כ-50 דקות'),
-         (5, 'הפקדות ומשיכות', 'איזון אקטוארי: צבירה, ואז קצבה', 'כ-35 דקות'),
-         (6, 'הלוואות', 'לוח שפיצר, יתרה, שינוי ריבית ומיחזור', 'כ-60 דקות'),
-         (7, 'תרגילי בית', 'לפי סדר המפגש, מהקל אל הכבד', 'עבודה עצמית'),
-         (8, 'תרגול עצמי', 'שאלות חדשות, אחרי שקף הסיום', 'תרגול עצמי')]
+         (3, 'עוצרים בכל שינוי, ובוחרים', 'כלל אחד, נועה, ובחירה עד הסוף', 'כ-50 דקות'),
+         (4, 'תרגילי בית, צעד אחר צעד', 'דף דרך, שני חימומים ושתים עשרה שאלות', 'עבודה עצמית'),
+         (5, 'תרגול עצמי', 'ארבע שאלות נוספות, אחרי שקף הסיום', 'תרגול עצמי')]
 S('s-route', 'מסלול המפגש', 'מסלול המפגש',
-  '<p class="lead">' + TX('שאלה אחת מלווה את השיעור: איפה עוצרים, כשמשהו משתנה בדרך?' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r7">'
+  '<p class="lead">' + TX('שאלה אחת מלווה את השיעור: איפה עוצרים, כשמשהו משתנה בדרך?' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r5">'
   + ''.join(rcard(n, t, d, m, 's-rec7' if n == 1 else f'p-{n}') for n, t, d, m in ROUTE) + '</div>'
   + BAND('note', 'הדקות הן הערכה. השאלות מסודרות מהקלה לקשה, ממוספרות לפי הסדר במצגת, וכל אחת נפתרת בגיליון שלידה.'), kick='לפני שמתחילים')
-
-
-# ---------------------------------------------------------------- helpers of this lesson
-def MINI(n, labels, blocks, stops, aria, W=340):
-    """A small drawn time axis: n periods, labels {time: text}, blocks (from, to, text) and purple stop lines."""
-    T, X = _lib._txt, lambda t: 16 + (W - 36) * t / n
-    p = []
-    for a, b, text in blocks:
-        p.append(f'<rect x="{X(a) + 2:.1f}" y="8" width="{X(b) - X(a) - 4:.1f}" height="34" rx="6" fill="#ffe3bf" stroke="#f0a040" stroke-width="1.4"/>'
-                 + T((X(a) + X(b)) / 2, 31, text, 17, W, fill='#b8391f', weight=800))
-    p.append(f'<line x1="8" y1="56" x2="{W - 10}" y2="56" stroke="#1b2d55" stroke-width="2.4"/><polygon points="{W - 1},56 {W - 12},50 {W - 12},62" fill="#1b2d55"/>')
-    for t, lab in labels.items():
-        stop = t in stops
-        if stop:
-            p.append(f'<line x1="{X(t):.1f}" y1="4" x2="{X(t):.1f}" y2="56" stroke="#6d4df2" stroke-width="3.4"/>')
-        p.append(f'<circle cx="{X(t):.1f}" cy="56" r="{7 if stop else 4}" fill="{"#6d4df2" if stop else "#1b2d55"}"/>'
-                 + T(X(t), 82, str(lab), 17, W, fill='#4b32b8' if stop else '#16213a', weight=800))
-    return f'<svg class="mini" dir="ltr" viewBox="0 0 {W} 88" role="img" aria-label="{aria}">' + ''.join(p) + '</svg>'
-
-
-def _tile(n, num, head, text, demo):
-    return ST(n, f'<div class="rc-h"><span class="rc-n">{num}</span><b>{TX(head)}</b></div><p>{TX(text)}</p><div class="rc-x">{demo}</div>', cls='card rc')
-
-
-def _sfplan(c):
-    """The stops and the stages of a story, as l8.js finds them (for the pdf, and to check the stories here)."""
-    f, r, N = list(c['f']), c['r'], len(c['f'])
-    extra = 0
-    if N > 1 and f[-1] != f[-2] and f[-2] != 0 and f[-1] != 0:
-        extra, f[-1] = f[-1] - f[-2], f[-2]
-    stops = [t for t in range(1, N) if f[t - 1] != f[t] or r[t - 1] != r[t]]
-    cuts = [0] + stops + [N]
-    st = []
-    for k, i in enumerate(range(len(cuts) - 1, 0, -1)):
-        e, s = cuts[i], cuts[i - 1]
-        st.append(dict(k=k + 1, col=chr(67 + k), frm=e, to=s, r=r[e - 1], n=e - s, p=f[e - 1],
-                       fv=(f'{extra:,}' if extra else '0') if k == 0 else f'=-{chr(66 + k)}5'))
-    return stops, st, extra
-
-
-def SF(sid, title, h, intro, scen, kick, bare=False, learn=None):
-    """The guided "where do we stop?" (l8.js). scen: (letter, name, story, what is asked, unit, amounts at the end of periods 1..N, rate of each period[, hint]).
-    learn: {letter: what the exercise teaches}, shown under the answer (Shay's remarks in class, 22.12.2026).
-    bare: the sums appear on the axis only after the first receipt is marked, so the wording has to be read."""
-    data = [dict(u=x[4], f=x[5], r=x[6], hint=TX(x[7]) if len(x) > 7 else '', learn=TX((learn or {}).get(x[0], ''))) for x in scen]
-    if MODE == 'pdf':
-        rows = []
-        for x, c in zip(scen, data):
-            stops, st, extra = _sfplan(c)
-            rows.append([f'{x[0]}. {x[2]} <b>נדרש:</b> {x[3]}',
-                         ' · '.join(f'שלב {y["k"]}: ' + (f'התקבול הראשון בזמן {y["to"] + 1}, נוחתים בזמן {y["to"]}' if y['p'] else f'אין תקבולים, מזמן {y["frm"]} לזמן {y["to"]}')
-                                    + f'. <bdi dir="ltr">rate {y["r"]}, nper {y["n"]}, pmt {y["p"]:,}, fv {y["fv"]}</bdi>' for y in st)])
-        S(sid, title, h, '<p>' + TX(intro) + '</p>' + TABLE(['השאלה', 'השלבים, מהסוף להיום'], rows, cls='tight')
-          + ('<p><b>' + TX('מה לומדים מהתרגיל') + '</b></p><ul>' + ''.join(f'<li><b>{TX(x[1])}.</b> {c["learn"]}</li>' for x, c in zip(scen, data) if c['learn']) + '</ul>' if learn else ''), kick=kick)
-        return
-    NACT[0] += 1
-    sto = ''.join(f'<button class="sf-s"><span class="l">{x[0]}</span>{TX(x[1])}<span class="t">{TX(x[2])} <b>{TX("נדרש: " + x[3])}</b></span></button>' for x in scen)
-    S(sid, title, h,
-      f'<div class="sf" data-bare="{int(bare)}" data-sc="{_html.escape(json.dumps(data, ensure_ascii=False), quote=True)}">'
-      + f'<div class="sf-top"><div class="sf-sto">{sto}</div><div class="sf-acts"><button class="sf-show">{TX("הראו לי")}</button><button class="sf-rst">{TX("מתחילים מחדש")}</button></div></div>'
-      + '<div class="sf-qt"></div><div class="sf-ax"></div><div class="sf-bot"><div class="sf-qp"></div><div class="sf-tab"></div></div></div>', kick=kick)
 
 
 # ================================================================ part 1: lesson 7 in one slide, and "where do we stop?"

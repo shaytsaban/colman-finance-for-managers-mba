@@ -132,6 +132,8 @@ errs, nform, worst = [], 0, 0.0
 for s, ev in zip(XSPECS, EV):
     n = sname(s)
     for a in s['sol']:
+        if a in s.get('pick', ()):      # lesson 8 on: a written decision, the same text in the three places
+            assert V[n][a].value == s['vals'][a] == ev[a] == s['sol'][a], (n, a); continue
         nform += 1
         lo, py, js = V[n][a].value, s['vals'][a], ev[a]
         if s['sol'][a].startswith('=') and not str(FM[n][a].value).startswith('='): errs.append((n, a, 'lost formula'))
@@ -161,7 +163,9 @@ KEY = {1: {'q-1': ('C7', 57881.25), 'q-dand': ('D6', 76153.6325971544), 'q-valdi
        # lesson 7 (moved from lesson 6 on 8.12.2026): sheet "Lecture 5 Final" (Moshe left out: the coursebook's formula types 6.616778% where its text says 6.16778%)
        7: {'q-bal': ('E5', -197408.63), 'q-yev': ('C5', -34120.81), 'q-grace': ('C5', -4741476.24), 'q-valm': ('C5', 817814.13), 'm-fvx': ('C5', -106199.64), 'q-inbar': ('D5', -23301.20), 'q-late': ('D5', -1834788.41)},
        # lesson 8 (draft 15.12.2026): no coursebook sheet; every stage question is checked through AUTOKEY (SQ, content_l8a.py)
-       8: {}}[LESSON]
+       8: {},
+       # lesson 9 (draft, moved from lesson 8 on 22.12.2026): checked in the same way
+       9: {}}[LESSON]
 NB = len(KEY)
 # lesson 6 on: every question built from its story (content_kit6.py) is checked too, against the value computed in Python
 for _k, _v in globals().get('AUTOKEY', {}).items():
