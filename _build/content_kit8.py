@@ -150,9 +150,16 @@ def WTL(first, last, land, wait, total=None, W=640, fs=17, n1=1, n2=2):
     br = lambda a, b, y, t, c: (f'<path d="M{X(a):.1f} {y + 8} V{y} H{X(b):.1f} V{y + 8}" fill="none" stroke="{c}" stroke-width="2"/>' + T((X(a) + X(b)) / 2, y - 5, t, fs, W, fill=c, weight=800))
     y = 22
     p = []
-    if total: p.append(G(n1, br(0, 20, y, total, '#1b2d55'))); y += 26
-    p.append(G(n1, br(0, 6, y, wait, '#0f6a60')))
+    # the seven years of receipts, above the axis (Shay, 22.12.2026): they begin where stage 1 lands, one period before the first receipt
+    cs, ys = '#c4421f', y + (26 if total else 0)
+    if total: p.append(G(n1, br(0, 20, y, total, '#1b2d55')))
+    y += 26
+    wx = X(6) - (6 if total else 0)
+    p.append(G(n1, f'<path d="M{X(0):.1f} {y + 8} V{y} H{wx:.1f} V{y + 8}" fill="none" stroke="#0f6a60" stroke-width="2"/>' + T((X(0) + X(6 if total else 5)) / 2, y - 5, wait, fs, W, fill='#0f6a60', weight=800)))
     ya = y + 45
+    xs, xe, ye = X(land), X(last), ya - 16
+    p.append(G(n1, f'<path d="M{xs:.1f} {ye - 8} V{ys} H{xe:.1f} V{ys + 8}" fill="none" stroke="{cs}" stroke-width="2.4"/><polygon points="{xs:.1f},{ye} {xs - 6:.1f},{ye - 10} {xs + 6:.1f},{ye - 10}" fill="{cs}"/>'
+               + T((xs + xe) / 2, ys - 5, '7 שנות התקבולים', fs, W, fill=cs, weight=800)))
     p.append(f'<line x1="{left}" y1="{ya}" x2="{W - 6}" y2="{ya}" stroke="#1b2d55" stroke-width="2.6"/>' + T(4, ya - 14, 'שנה', fs, W, anchor='start', fill='#5a6378', weight=700) + T(4, ya + 6, 'חצי שנה', fs, W, anchor='start', weight=800))
     yb = ya + 23
     for t in (q for q in pts if isinstance(q, int) and first <= q <= last):
@@ -161,7 +168,7 @@ def WTL(first, last, land, wait, total=None, W=640, fs=17, n1=1, n2=2):
     for t in pts:
         if t == '...':
             p.append(f'<rect x="{X(t) - 13:.1f}" y="{ya - 4}" width="26" height="8" fill="#fff"/>' + T(X(t), ya + 4, '...', fs, W, fill='#5a6378', weight=800)); continue
-        if t % 2 == 0: p.append(T(X(t), ya - 17, str(t // 2), fs, W, fill='#5a6378', weight=700))
+        if t % 2 == 0: p.append(T(X(t) - (13 if t == land else 0), ya - 17, str(t // 2), fs, W, fill='#5a6378', weight=700))
         p.append(f'<circle cx="{X(t):.1f}" cy="{ya}" r="13" fill="#fff" stroke="#1b2d55" stroke-width="2.2"/>' + T(X(t), ya + 6, str(t), fs, W, weight=800))
     yl = yb + 27 + 33
     g = _elbow8(X(first), yb + 27, X(land), yl - 14, col) + f'<circle cx="{X(land):.1f}" cy="{ya}" r="13" fill="{col}"/>' + T(X(land), ya + 6, str(land), fs, W, fill='#fff', weight=800)
