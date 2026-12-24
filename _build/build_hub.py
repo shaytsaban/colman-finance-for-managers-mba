@@ -406,6 +406,10 @@ page = f'''<!doctype html>
 </div></div>
 </div>
 </div>
+<div class="rec"><h4>הקלטת השיעור, מהמפגש של {n("22.12.2026")}</h4>
+<div class="recbox" id="rec-8">
+<iframe src="https://www.youtube-nocookie.com/embed/8fGNxy-dcKU" title="הקלטת שיעור 8" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></div>
 <div class="todo"><h4>📝 תרגילי הבית של שיעור {n(8)}: מה פותרים, ובאיזה סדר</h4>
 <p style="font-size:16px;margin:0 0 8px">בקבוצת {n("16:00")} הגענו לשאלת נועה (שקף {n(I8("q-noa"))}). ההמשך, כמה סדרות, קצבאות והלוואות, במפגש {n(9)}. כל תרגילי הבית הם על מה שלמדנו, באותה רמה. אין חובת הגשה.</p>
 <ol>
