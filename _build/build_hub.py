@@ -406,12 +406,13 @@ page = f'''<!doctype html>
 </div></div>
 </div>
 </div>
-<div class="rec"><h4>הקלטת השיעור, מהמפגש של {n("22.12.2026")}</h4>
+<div class="rec"><h4>הקלטת השיעור, מהמפגש של {n("22.12.2026")}, קבוצת {n("19:00")}</h4>
+<p class="recnote">בהקלטה: השיעור עד שאלת נועה (שקף {n(I8("q-noa"))}), כולל הפתרון המלא והבחירה. שאלות {n(3)} ו-{n(4)} (שקפים {n(I8("q-wc"))} ו-{n(I8("q-wd"))}) לא נפתרו בהקלטה. כדאי לפתור אותן לפני תרגילי הבית: לכל אחת יש במצגת ציר זמן, רמז ופתרון מלא בגיליון.</p>
 <div class="recbox" id="rec-8">
-<iframe src="https://www.youtube-nocookie.com/embed/8fGNxy-dcKU" title="הקלטת שיעור 8" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/8fGNxy-dcKU" title="הקלטת שיעור 8, קבוצת 19:00" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div></div>
 <div class="todo"><h4>📝 תרגילי הבית של שיעור {n(8)}: מה פותרים, ובאיזה סדר</h4>
-<p style="font-size:16px;margin:0 0 8px">בקבוצת {n("16:00")} הגענו לשאלת נועה (שקף {n(I8("q-noa"))}). ההמשך, כמה סדרות, קצבאות והלוואות, במפגש {n(9)}. כל תרגילי הבית הם על מה שלמדנו, באותה רמה. אין חובת הגשה.</p>
+<p style="font-size:16px;margin:0 0 8px">בשתי הקבוצות הגענו לשאלת נועה (שקף {n(I8("q-noa"))}). ההמשך, כמה סדרות, קצבאות והלוואות, במפגש {n(9)}. כל תרגילי הבית הם על מה שלמדנו, באותה רמה. אין חובת הגשה.</p>
 <ol>
 <li><b>לפני שמתחילים:</b> שקף הסיכום של הבחירה (שקף {n(I8("s-close"))}) ודף הדרך (שקף {n(I8("s-how8"))}): חמש שאלות ששואלים לפני שפותחים גיליון.</li>
 <li><b>שני חימומים:</b> ״איפה עוצרים?״ בחמש שאלות חדשות (שקף {n(I8("s-stopsh"))}), ו״סוגרים את הבחירה״ בשש שאלות קצרות (שקף {n(I8("s-closeh"))}).</li>
