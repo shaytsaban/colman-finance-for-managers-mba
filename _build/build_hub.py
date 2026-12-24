@@ -407,7 +407,7 @@ page = f'''<!doctype html>
 </div>
 </div>
 <div class="rec"><h4>הקלטת השיעור, מהמפגש של {n("22.12.2026")}, קבוצת {n("19:00")}</h4>
-<p class="recnote">בהקלטה: השיעור עד שאלת נועה (שקף {n(I8("q-noa"))}), כולל הפתרון המלא והבחירה. שאלות {n(3)} ו-{n(4)} (שקפים {n(I8("q-wc"))} ו-{n(I8("q-wd"))}) לא נפתרו בהקלטה. כדאי לפתור אותן לפני תרגילי הבית: לכל אחת יש במצגת ציר זמן, רמז ופתרון מלא בגיליון.</p>
+<p class="recnote">בהקלטה: השיעור עד שאלת נועה (שקף {n(I8("q-noa"))}), כולל הפתרון המלא והבחירה. שאלות {n(3)} ו-{n(4)} (שקפים {n(I8("q-wc"))} ו-{n(I8("q-wd"))}) לא נפתרו בהקלטה. כדאי לפתור אותן לפני תרגילי הבית: לכל אחת יש במצגת גיליון חי, עם רמז ופתרון מלא.</p>
 <div class="recbox" id="rec-8">
 <iframe src="https://www.youtube-nocookie.com/embed/8fGNxy-dcKU" title="הקלטת שיעור 8, קבוצת 19:00" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div></div>
