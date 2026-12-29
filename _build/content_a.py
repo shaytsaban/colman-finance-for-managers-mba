@@ -94,9 +94,9 @@ def MCS(sid, title, h, items):
     S(sid, title, h, f'<div class="mcrow n{len(items)}">' + ''.join(items) + '</div>', kick=f'חלק {CUR[0]} · בדיקת הבנה')
 
 
-def opener(n, title, q, learn, mins, note='', self=False):
+def opener(n, title, q, learn, mins, note='', self=False, art=None):
     CUR[0] = n
-    SL.append(dict(id=f'p-{n}', title=f'פתיחת חלק {n}: {title}', h=title, kind='opener', part=n, q=q, learn=learn, mins=mins, note=note, self=self, cls='', kick=None, body=''))
+    SL.append(dict(id=f'p-{n}', title=f'פתיחת חלק {n}: {title}', h=title, kind='opener', part=n, q=q, learn=learn, mins=mins, note=note, self=self, cls='', kick=None, body='', **(dict(art='' if MODE == 'pdf' else art()) if art else {})))
 
 
 def calc(cid, title, h, intro, fields, pdfx):

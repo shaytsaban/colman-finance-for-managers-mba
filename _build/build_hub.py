@@ -21,6 +21,9 @@ I7 = lambda sid: 1 + re.findall(r'<section class="slide[^"]*"[^>]*id="([^"]+)"',
 D8 = open(os.path.join(H, '..', 'lectures', 'lecture-8', 'presentation.html'), encoding='utf8').read()
 NS8, NX8 = D8.count('<section class="slide'), D8.count('act xlq')
 I8 = lambda sid: 1 + re.findall(r'<section class="slide[^"]*"[^>]*id="([^"]+)"', D8).index(sid)
+D8P = open(os.path.join(H, '..', 'lectures', 'lecture-8', 'practice.html'), encoding='utf8').read()      # 29.12.2026: the homework of lesson 8, a second deck
+NS8P, NX8P = D8P.count('<section class="slide'), D8P.count('act xlq')
+I8P = lambda sid: 1 + re.findall(r'<section class="slide[^"]*"[^>]*id="([^"]+)"', D8P).index(sid)
 D9 = open(os.path.join(H, '..', 'lectures', 'lecture-9', 'presentation.html'), encoding='utf8').read()
 NS9, NX9 = D9.count('<section class="slide'), D9.count('act xlq')
 ups = ''.join(f'<li><span class="un">{n(i) if isinstance(i, int) else i if i == "בהמשך" else n(i.replace(" ו-", "-").replace(" עד ", "-"))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
@@ -395,13 +398,14 @@ page = f'''<!doctype html>
 </ul></div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
-<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS8)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX8)} גיליונות).</span></span></a>
+<a class="lk p" href="lectures/lecture-8/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS8)} שקפים, עד המקום שבו עצרנו, וגיליון Excel חי ליד כל שאלה ({n(NX8)} גיליונות).</span></span></a>
 </div></div>
 <div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
 <a class="lk s" href="lectures/lecture-8/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
 </div></div>
 <div class="grp"><h5>3. תרגול</h5><div class="links">
-<a class="lk x" href="materials/practice-8.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX8)} גיליונות: שאלות המצגת, שתים עשרה שאלות הבית ותרגול עצמי, לפי סדר המצגת. ליד כל גיליון: השאלה ורמזים.</span></span></a>
+<a class="lk p" href="lectures/lecture-8/practice.html"><span class="e">🏠</span><span><b>מצגת תרגילי הבית</b><span class="d">{n(NS8P)} שקפים: דף דרך, שני חימומים, שתים עשרה שאלות ותרגול עצמי, וגיליון חי ליד כל שאלה.</span></span></a>
+<a class="lk x" href="materials/practice-8.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX8 + NX8P)} גיליונות: שאלות המצגת, שתים עשרה שאלות הבית ותרגול עצמי, לפי סדר המצגת. ליד כל גיליון: השאלה ורמזים.</span></span></a>
 <a class="lk r" href="materials/practice-8-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות (Excel)</b><span class="d">נוסחאות חיות, וליד כל גיליון הפתרון מוסבר תא אחר תא.</span></span></a>
 </div></div>
 </div>
@@ -412,14 +416,14 @@ page = f'''<!doctype html>
 <iframe src="https://www.youtube-nocookie.com/embed/8fGNxy-dcKU" title="הקלטת שיעור 8, קבוצת 19:00" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div></div>
 <div class="todo"><h4>📝 תרגילי הבית של שיעור {n(8)}: מה פותרים, ובאיזה סדר</h4>
-<p style="font-size:16px;margin:0 0 8px">בשתי הקבוצות הגענו לשאלת נועה (שקף {n(I8("q-noa"))}). ההמשך, כמה סדרות, קצבאות והלוואות, במפגש {n(9)}. כל תרגילי הבית הם על מה שלמדנו, באותה רמה. אין חובת הגשה.</p>
+<p style="font-size:16px;margin:0 0 8px">בשתי הקבוצות הגענו לשאלת נועה (שקף {n(I8("q-noa"))}). ההמשך, כמה סדרות, קצבאות והלוואות, במפגש {n(9)}. כל תרגילי הבית הם על מה שלמדנו, באותה רמה, והם במצגת נפרדת: <a href="lectures/lecture-8/practice.html">מצגת תרגילי הבית</a>. מספרי השקפים כאן הם במצגת הזו. אין חובת הגשה.</p>
 <ol>
-<li><b>לפני שמתחילים:</b> שקף הסיכום של הבחירה (שקף {n(I8("s-close"))}) ודף הדרך (שקף {n(I8("s-how8"))}): חמש שאלות ששואלים לפני שפותחים גיליון.</li>
-<li><b>שני חימומים:</b> ״איפה עוצרים?״ בחמש שאלות חדשות (שקף {n(I8("s-stopsh"))}), ו״סוגרים את הבחירה״ בשש שאלות קצרות (שקף {n(I8("s-closeh"))}).</li>
-<li><b>ארבע שאלות על סדרות</b> (שקפים {n(I8("u-w1"))} עד {n(I8("h-w2"))}): סדנה, שלט פרסום, ושני הניסוחים של הסדרה הדחויה.</li>
-<li><b>ארבע שאלות בחירה</b> (שקפים {n(I8("h-c1"))} עד {n(I8("h-c4"))}): בשתיים מקבלים כסף (שטח חקלאי, חנות), ובשתיים משלמים (מתקני חצר, מדפסות). כל אחת נסגרת בערך מוחלט, בבחירה ובנימוק.</li>
-<li><b>ארבע שאלות מאתגרות</b> (שקפים {n(I8("h-1"))} עד {n(I8("h-c5"))}): סדרה ואחריה סדרה, ריבית שמשתנה, סדרה מאוחרת עם ריבית שמשתנה, ומגרש: הכול יחד, ובחירה.</li>
-<li><b>מי שרוצה עוד:</b> ארבע שאלות לתרגול עצמי (שקפים {n(I8("u-w3"))} עד {n(I8("u-3"))}).</li>
+<li><b>לפני שמתחילים:</b> שקף הסיכום של הבחירה (שקף {n(I8("s-close"))} במצגת השיעור) ודף הדרך (שקף {n(I8P("s-how8"))}): חמש שאלות ששואלים לפני שפותחים גיליון.</li>
+<li><b>שני חימומים:</b> ״איפה עוצרים?״ בחמש שאלות חדשות (שקף {n(I8P("s-stopsh"))}), ו״סוגרים את הבחירה״ בשש שאלות קצרות (שקף {n(I8P("s-closeh"))}).</li>
+<li><b>ארבע שאלות על סדרות</b> (שקפים {n(I8P("u-w1"))} עד {n(I8P("h-w2"))}): סדנה, שלט פרסום, ושני הניסוחים של הסדרה הדחויה.</li>
+<li><b>ארבע שאלות בחירה</b> (שקפים {n(I8P("h-c1"))} עד {n(I8P("h-c4"))}): בשתיים מקבלים כסף (שטח חקלאי, חנות), ובשתיים משלמים (מתקני חצר, מדפסות). כל אחת נסגרת בערך מוחלט, בבחירה ובנימוק.</li>
+<li><b>ארבע שאלות מאתגרות</b> (שקפים {n(I8P("h-1"))} עד {n(I8P("h-c5"))}): סדרה ואחריה סדרה, ריבית שמשתנה, סדרה מאוחרת עם ריבית שמשתנה, ומגרש: הכול יחד, ובחירה.</li>
+<li><b>מי שרוצה עוד:</b> ארבע שאלות לתרגול עצמי (שקפים {n(I8P("u-w3"))} עד {n(I8P("u-3"))}).</li>
 <li><b>בדיקה:</b> הכפתור ״בדיקה״ בגיליון, או קובץ הפתרונות, תא אחר תא.</li>
 </ol></div>
 </article>
@@ -427,10 +431,12 @@ page = f'''<!doctype html>
 <div class="lec-head"><div class="lec-n">9</div><div><h3>ערך נוכחי בשלבים: סדרות, קצבאות והלוואות</h3><div class="sub">מפגש {n(9)} · טיוטה</div></div></div>
 <div class="lec-body">
 <div><h4>מה לומדים בשיעור</h4><ul class="learn">
-<li>פותחים במפגש {n(8)} בשקף אחד, ובחימום: ״איפה עוצרים?״ בשלוש שאלות חדשות</li>
-<li>סולם של {n(7)} שאלות, מהקל אל הכבד: סדרה ואחריה סדרה, הפסקה בין סדרות, שלוש סדרות, ריבית שמשתנה באמצע סדרה שנתית וחודשית, סדרה מאוחרת בריבית משתנה, ושאלה שמחברת הכול ומסתיימת בבחירה. והוכחה, שנה אחר שנה, למה השלבים נכונים</li>
+<li>השיעור נפתח בדוכן של ניסימיקו: {n("290,000")} ש״ח היום, או {n("336,000")} לאורך {n(5)} שנים? התשובה בשאלה {n(1)}</li>
+<li>ממשיכים מהמקום שעצרנו: איך סוגרים שאלת בחירה עד הסוף, ושני חימומים אינטראקטיביים</li>
+<li>סולם של {n(7)} שאלות, מהקל אל הכבד: סדרה ואחריה סדרה, הפסקה בין סדרות, שלוש סדרות, ריבית שמשתנה באמצע סדרה שנתית וחודשית, סדרה מאוחרת בריבית משתנה, ושאלה שמחברת הכול ומסתיימת בבחירה</li>
 <li>הפקדות ומשיכות (איזון אקטוארי): הצבירה ביום הפרישה, והקצבה שהיא מממנת. מסלול אחד, החלפת מסלול, דחיית פרישה, והשאלה ההפוכה: כמה להפקיד לקצבה רצויה</li>
-<li>הלוואות: לוח שפיצר שורה אחר שורה, ובניית הלוח בגיליון. יתרת הלוואה בשתי דרכים, החזרים שמתחילים מאוחר, ריבית שמשתנה באמצע ההלוואה, ומיחזור: מתי הוא כדאי</li>
+<li>הלוואות: לוח שפיצר שורה אחר שורה, יתרת הלוואה בשתי דרכים, החזרים שמתחילים מאוחר, ריבית שמשתנה באמצע ההלוואה, ומיחזור: מתי הוא כדאי</li>
+<li>כל {n(D9.count(' data-bk="'))} השאלות של הכיתה נפתרות בעיפרון שכותב ומצייר צעד אחר צעד: הציר, הקשתות, נקודות העצירה והטבלה. אחר כך אותה שאלה בגיליון חי</li>
 <li>שבע שאלות בית, ושתי שאלות לתרגול עצמי</li>
 </ul></div>
 <div><h4>חומרי השיעור</h4>

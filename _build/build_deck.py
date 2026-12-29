@@ -6,6 +6,8 @@ R = lambda f: open(os.path.join(H, f), encoding='utf8').read()
 MODE = 'deck'
 LESSON = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 exec(R('content_a.py'))
+OUTF = 'presentation.html'
+if LESSON == 8: exec(R('split_l8.py'))      # 29.12.2026: the lesson ends where it stopped; the homework is a second deck of the same lesson
 
 HEAD = f'{COURSE} · מפגש {LESSON}' + (f' · {LMETA["date"]}' if LMETA['date'] else '')
 
@@ -20,6 +22,12 @@ if LMETA.get('cover_img'):
 
 def render(s, total):
     k = s['kind']
+    if k == 'title' and s.get('hook'):   # 29.12.2026, lesson 9 on: the lesson opens on a concrete question of its own story, and a cartoon that the pencil draws
+        hk = s['hook']
+        return ('<section class="slide dark s1 on hk9" id="s-title" data-title="פתיחה"><div class="hk-t">'
+                f'<div class="kick" style="color:#ffb199"><span>{TX(HEAD)}</span></div><h1>{TX(hk["h"])}</h1>' + ''.join(f'<p>{TX(x)}</p>' for x in hk['p'])
+                + f'<div class="hk-q">{TX(hk["q"])}</div></div><div class="hk-a">{hk["art"]}</div>'
+                f'<div class="hk-f"><b>ד״ר שי צבאן</b> · {INST} · {SEM}</div></section>')
     if k == 'title':
         chips = [f'{NX} גיליונות Excel חיים בתוך השקפים'] + ([f'{NSV} תרגילים עם רמזים'] if NSV else []) + ([('שאלת רב ברירה אחת' if NMC == 1 else f'{NMC} שאלות רב ברירה')] if NMC or LESSON < 8 else []) + [LMETA['chip']]
         return (f'<section class="slide dark s1 on" id="s-title" data-title="פתיחה">'
@@ -36,22 +44,27 @@ def render(s, total):
                 f'<div class="kick" style="color:#ffb199">סוף מפגש {LESSON}</div>'
                 f'<h1 style="font-size:60px">במפגש הבא: <span style="color:#7fe3d6">{LMETA["next_h"]}</span></h1>'
                 '<p class="sub" style="font-size:25px;margin-top:20px;color:#c8d4f2;max-width:940px">' + TX(LMETA['next_t']) + '</p>'
-                '<p class="sub" style="font-size:22px;margin-top:26px;color:#c8d4f2">פניות רק במייל: <span dir="ltr">shay.tsaban@gmail.com</span>. חובה לרשום את שם המוסד ואת שם הקורס.</p></div></section>')
+                '<p class="sub" style="font-size:22px;margin-top:26px;color:#c8d4f2">פניות רק במייל: <span dir="ltr">shay.tsaban@gmail.com</span>. חובה לרשום את שם המוסד ואת שם הקורס.</p>' + (f'<p style="margin-top:26px">{s["more"]}</p>' if s.get('more') else '') + '</div></section>')
     if k == 'opener':
         n = s['part']
         when = f'לתרגול עצמי · כ-{s["mins"]} דקות' if s.get('self') else f'כ-{s["mins"]} דקות'
         if LESSON >= 7 and s.get('self') and not s['mins']: when = 'לתרגול עצמי, בקצב שלכם'
         note = f'<div class="pd-note">{TX(s["note"])}</div>' if s.get('note') else ''
-        return (f'<section class="slide dark pd" id="{s["id"]}" data-title="{s["title"]}" style="--pc:#7fe3d6"><div class="pd-num">{n}</div><div class="pd-in">'
+        art = f'<div class="pd-art">{s["art"]}</div>' if s.get('art') else ''
+        return (f'<section class="slide dark pd{" pa9" if art else ""}" id="{s["id"]}" data-title="{s["title"]}" style="--pc:#7fe3d6"><div class="pd-num">{n}</div><div class="pd-in">'
                 f'<div class="kick" style="color:#ffb199"><span>חלק <span class="n">{n}</span> מתוך <span class="n">{total}</span> · {TX(when)}</span></div><div class="pd-h">{s["h"]}</div><div class="pd-q">{TX(s["q"])}</div>{note}'
-                f'<div class="pd-cols"><div class="pd-box"><b>מה נעשה בחלק הזה</b><ul>{"".join("<li>" + TX(x) + "</li>" for x in s["learn"])}</ul></div></div></div></section>')
+                f'<div class="pd-cols"><div class="pd-box"><b>מה נעשה בחלק הזה</b><ul>{"".join("<li>" + TX(x) + "</li>" for x in s["learn"])}</ul></div></div></div>{art}</section>')
     kick = f'<div class="kick"><span>{TX(s["kick"])}</span></div>' if s.get('kick') else ''
     body = s['body']
     if LESSON >= 5 and 'qslide' not in s['cls'] and 'act xlq' not in body and 'class="sf' not in body:   # lesson 5 on: the body of a content slide is scaled up to fill the slide (autofit.js)
         body = f'<div class="afit">{body}</div>'
-    return f'<section class="slide {s["cls"]}" id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}">{kick}<h2>{TX(s["h"])}</h2>{body}</section>'
+    bk = f' data-bk="{s["bk"]}"' if s.get('bk') else ''   # lesson 9: the pencil board of this question
+    return f'<section class="slide {s["cls"]}"{bk} id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}">{s.get("pre", "")}{kick}<h2>{TX(s["h"])}</h2>{body}</section>'
 
 
+BDJS = ''
+if LESSON >= 9:      # 29.12.2026: the pencil boards (pen9.py, gen9.py, boards9.py), and their engine
+    exec(compile(R('boards9.py'), 'boards9.py', 'exec')); BDJS = BOARDS()
 NMC = sum(s['body'].count('class="mc"') for s in SL)
 NX = sum(s['body'].count('act xlq') for s in SL)
 NSV = sum(s['body'].count('act sv') for s in SL)
@@ -76,16 +89,16 @@ _FIX6 = R('fix_l6.js')
 if LESSON >= 8:      # the arrows between the stages follow the solution of each sheet (carry_l8.js)
     _a, _b = _FIX6.index("  for(let c=4;c<14;c++){"), _FIX6.index("  let s=w.querySelector(':scope>svg.carry');")
     _FIX6 = _FIX6[:_a] + R('carry_l8.js') + _FIX6[_b:]
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + _XLJS + '\n' + R('act.js') + (('\n' + R('autofit.js')) if LESSON >= 5 else '') + (('\n' + _FIX6) if LESSON >= 6 else '') + (('\n' + R('l7.js')) if LESSON >= 7 else '') + (('\n' + R('l8.js') + '\n' + R('l8c.js')) if LESSON >= 8 else '')
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + _XLJS + '\n' + R('act.js') + (('\n' + R('autofit.js')) if LESSON >= 5 else '') + (('\n' + _FIX6) if LESSON >= 6 else '') + (('\n' + R('l7.js')) if LESSON >= 7 else '') + (('\n' + R('l8.js') + '\n' + R('l8c.js')) if LESSON >= 8 else '') + (('\n' + R('draw9.js')) if LESSON >= 9 else '')
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
-        + fonts + base + R('deck.css') + (R('deck_l5.css') if LESSON >= 5 else '') + (R('deck_l6.css') if LESSON >= 6 else '') + (R('deck_l7.css') if LESSON >= 7 else '') + (R('deck_l8.css') if LESSON >= 8 else '') + '</style>\n</head>\n<body>\n<div class="stage' + (' wide-x' if LESSON >= 4 else '') + (' l5' if LESSON >= 5 else '') + (' l6' if LESSON >= 6 else '') + (' l7' if LESSON >= 7 else '') + '" id="stage">\n' + slides_html + '\n' + tail
-        + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n').replace('¤', '$')
+        + fonts + base + R('deck.css') + (R('deck_l5.css') if LESSON >= 5 else '') + (R('deck_l6.css') if LESSON >= 6 else '') + (R('deck_l7.css') if LESSON >= 7 else '') + (R('deck_l8.css') if LESSON >= 8 else '') + (R('board9.css') + R('deck_l9.css') if LESSON >= 9 else '') + '</style>\n</head>\n<body>\n<div class="stage' + (' wide-x' if LESSON >= 4 else '') + (' l5' if LESSON >= 5 else '') + (' l6' if LESSON >= 6 else '') + (' l7' if LESSON >= 7 else '') + '" id="stage">\n' + slides_html + '\n' + tail
+        + '<script>\n(function(){\n' + js + '\n})();\n</script>\n' + BDJS + '</body>\n</html>\n').replace('¤', '$')
 for bad in ('—', '־', '–', '…'):
     assert bad not in html.replace(fonts, ''), 'forbidden character ' + bad
 out = os.path.join(H, '..', 'lectures', f'lecture-{LESSON}')
 os.makedirs(out, exist_ok=True)
-open(os.path.join(out, 'presentation.html'), 'w', encoding='utf8').write(html)
+open(os.path.join(out, OUTF), 'w', encoding='utf8').write(html)
 css = fonts + base + R('deck.css')
 used = set()
 for m in re.finditer(r'class="([^"]+)"', slides_html + tail + R('deck.js') + R('act.js')):
