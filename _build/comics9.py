@@ -115,7 +115,7 @@ def C_WEATHER():
     arm = '<path d="M-14 47 Q-34 40 -46 18" fill="none" stroke="#8b93a1" stroke-width="8" stroke-linecap="round"/><path d="M-46 18 L-64 -8" stroke="#5b3c29" stroke-width="2.400" stroke-linecap="round"/>' + _hand(-46, 18)
     return _cm(W, Hh, 'קריקטורה: שרי ותחזית הריבית. משנה 4 מתחמם, ולא לשכוח עמודה נוספת',
                [_ck(_floor(W, 388) + board, 1800), _ck(_sari(456, 260, 1.75, arm) + _name(456, 384, 'שרי', W), 1400), _ck(_bub(20, 282, 330, ['משנה 4: מתחמם.', ('לא לשכוח עמודה נוספת!', _RED)], (424, 292), W, 23)),
-                _ck(_bub(378, 40, 170, ['ומטרייה?', 'לא עוזרת.'], (456, 188), W, 21))])
+                _ck(_bub(378, 40, 170, ['הסכום זהה.', 'הריבית לא.'], (456, 188), W, 21))])
 
 
 def C_PENSION():

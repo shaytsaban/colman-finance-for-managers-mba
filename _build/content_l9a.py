@@ -3,6 +3,7 @@
 # (content_l9n.py). Parts 6 and 7: homework and self practice (content_l9c.py). All stories are fictional.
 exec(R('comics9.py'))
 exec(R('comics9b.py'))
+exec(R('comics9d.py'))
 exec(R('aside9.py'))
 exec(R('ext9.py'))
 SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='כמה סדרות, קצבאות והלוואות', body='', cls='', kick=None,
