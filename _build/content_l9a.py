@@ -4,6 +4,7 @@
 exec(R('comics9.py'))
 exec(R('comics9b.py'))
 exec(R('comics9d.py'))
+exec(R('faces9.py'))
 exec(R('aside9.py'))
 exec(R('ext9.py'))
 SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='כמה סדרות, קצבאות והלוואות', body='', cls='', kick=None,

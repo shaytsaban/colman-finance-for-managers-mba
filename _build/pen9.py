@@ -252,9 +252,9 @@ def BOARDS():
         now = {'class': 'פותרים יחד. פס חום הוא שאלה אליכם: עוצרים, רושמים תשובה, ורק אז ממשיכים.', 'alone': '5 דקות לבד: מציירים ציר על דף, מסמנים נקודות עצירה, ומנסים ב-Excel. אחר כך פותרים כאן יחד.',
                'home': 'שאלה לבית. קודם מנסים לבד ב-Excel, ואחר כך משווים ללוח, צעד אחר צעד.'}[w]
         car = (lambda w_: f'<div style="width:{w_}px;margin:8px auto 0;line-height:0">{globals()["CAR9"][b.key]()}</div>') if b.key in globals().get('CAR9', {}) else (lambda w_: '')      # a small caricature beside the question
-        big = (f'<div class="bgr"><h5>📋 הנתונים</h5>{st_}{tab(0)}{car(470)}</div><div class="bgl"><h5>❓ מה נדרש</h5>{qh(0)}<div class="nw"><b>מה עושים עכשיו?</b> {TX(now)}'
-               + ('<button data-k="skip">לדלג, פותרים בבית ←</button>' if w == 'home' else '') + '</div></div>')
-        data = f'<h5>📋 השאלה והנתונים</h5>{st_}{tab(1)}{qh(1)}<p class="an">✔ {TX(b.ans)}</p>' + (XT(*BX9[b.key]) if b.key in BX9 else '') + car(290)
+        big = (f'<div class="bgr"><h5>📋 הנתונים</h5>{st_}{tab(0)}{"" if b.key[:2] == "dw" else car(470)}</div><div class="bgl"><h5>❓ מה נדרש</h5>{qh(0)}<div class="nw"><b>מה עושים עכשיו?</b> {TX(now)}'
+               + ('<button data-k="skip">לדלג, פותרים בבית ←</button>' if w == 'home' else '') + '</div>' + (car(400) if b.key[:2] == 'dw' else '') + '</div>')
+        data = f'<h5>📋 השאלה והנתונים</h5>{st_}{tab(1)}{qh(1)}<p class="an">✔ {TX(b.ans)}</p>' + (XT(*BX9[b.key]) if b.key in BX9 else '') + ('' if b.key[:2] == 'dw' else car(290))      # in the four questions of the actuarial balance the data panel is full
         out[b.key] = dict(h=b.h, q=(f'שאלה {num.group(1)} · ' if num else '') + {'class': 'בכיתה', 'alone': 'בכיתה, קודם לבד', 'home': 'לבית'}[w], v=[880, 580], base=[], steps=b.steps, side=b.side, big=big, data=data, t0='', stg=STG9.get(b.key, b.stg),
                           g=[dict(n=TM9[k][0], w='', d=TX(TM9[k][1]), e=TX(TM9[k][2]), m=TX(TM9[k][3])) for k in keys])
         sl['bk'], sl['pre'] = b.key, f'<button class="bdb" data-bd="{b.key}" data-pen="1">✏️ חזרה ללוח העיפרון</button>'

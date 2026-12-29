@@ -185,7 +185,7 @@ def _pot(x, y, k, c, d):
 
 def CAR_SARI():
     """Slide 14: Sari with her back to us, solving at the kitchen shelf. The solution is on our side, and she does not turn round."""
-    W, Hh = 440, 176; T = _lib._txt; H_, D_ = '#c79257', '#8f5f2c'
+    W, Hh = 440, 176; T = _lib._txt; H_, D_ = '#7d5535', '#4a2f1d'
     shelf = '<path d="M168 66 H434 V75 H168 z" fill="#fff" stroke="#8d97ad" stroke-width="1.8"/>' + _pot(204, 66, .92, '#33405e', '#1b2433') + _pot(392, 66, 1.05, '#c8321e', '#7a1711') + '<path d="M250 66 V40 h20 V66 z" fill="#e9b04c" stroke="#9a6414" stroke-width="1.6"/><path d="M247 34 h26 v7 h-26 z" fill="#9a6414"/>'
     back = ('<g transform="translate(318 74) scale(1.5)"><path d="M-27 66 Q-28 29 -9 25 H9 Q28 29 27 66 z" fill="#2f3a55" stroke="#1b2433" stroke-width="1.3"/>'
             + '<path d="M20 40 Q36 36 38 16" fill="none" stroke="#2f3a55" stroke-width="9" stroke-linecap="round"/>' + _hand(38, 14) + '<path d="M36 18 L46 -6" stroke="#e8960c" stroke-width="3.2" stroke-linecap="round"/><path d="M46 -6 L47.5 -10" stroke="#33241b" stroke-width="2.2" stroke-linecap="round"/>'
@@ -199,15 +199,13 @@ def CAR_SARI():
 
 def CAR_MIKA():
     """Slide 15: Mika and one thousand yogurts, one at the end of every day: a series."""
-    W, Hh = 440, 176; T = _lib._txt; H_, S_ = '#9a6a3c', '#f3cba8'
+    W, Hh = 440, 176; T = _lib._txt
     cup = lambda x, y, k=1, c='#4a78d0': f'<g transform="translate({x} {y}) scale({k})"><path d="M-13 -22 H13 L10 0 H-10 z" fill="#fff" stroke="#5d667c" stroke-width="1.5"/><path d="M-12 -15 H12 L11 -6 H-11 z" fill="{c}"/><path d="M-14.500 -25 H14.500 V-21 H-14.500 z" fill="{c}" stroke="#33405e" stroke-width="1"/></g>'
     C_ = ('#4a78d0', '#e07a9a', '#25a65f', '#8a63d2', '#e8960c')
     tower = lambda x, n, s=0: ''.join(cup(x + (1.6 if i % 2 else -1.6), 172 - i * 25, 1, C_[(i + s) % 5]) for i in range(n))
     left = tower(192, 5, 1) + tower(161, 3, 3)
     right = tower(304, 4, 2) + tower(336, 6, 0) + tower(368, 7, 3) + tower(400, 6, 1) + tower(430, 7, 4)
-    arms = ('<path d="M-19 42 Q-34 46 -26 55 L-10 53" fill="none" stroke="#e07a9a" stroke-width="8.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 42 Q36 44 27 27" fill="none" stroke="#e07a9a" stroke-width="8.500" stroke-linecap="round"/>' + f'<path d="M27 24 L10 14.500" stroke="#8d97ad" stroke-width="2.600" stroke-linecap="round"/><ellipse cx="7" cy="13.500" rx="5.500" ry="3.400" fill="#fff" stroke="#8d97ad" stroke-width="1.2"/>' + _hand(27, 25, S_)
-            + '<g transform="translate(-3 62) scale(.95)"><path d="M-13 -22 H13 L10 0 H-10 z" fill="#fff" stroke="#5d667c" stroke-width="1.5"/><path d="M-12 -15 H12 L11 -5 H-11 z" fill="#4a78d0"/></g>' + _hand(-15, 53, S_) + '<circle cx="-13" cy="9" r="3.600" fill="#f0a58c" opacity=".7"/><circle cx="14" cy="8" r="3.600" fill="#f0a58c" opacity=".7"/>')
-    who = _who(248, 74, 1.5, (_LONG(H_)[0] + f'<path d="M-12 -14 Q-30 -10 -27 16 Q-26 30 -20 34 Q-22 10 -14 -2 z" fill="{H_}"/>', _LONG(H_)[1]), S_, '#5b3c29', '#e07a9a', arms, mouth='oh', brow=2)
+    who = _f9at(F_MIKA('eat', 'eat', (-.6, 1.6)), 250, 82, .94)      # faces9.py
     flag = '<path d="M368 0 V-1" stroke="none"/><rect x="316" y="146" width="104" height="26" rx="8" fill="#c8102e" stroke="#fff" stroke-width="2"/>' + T(368, 165, 'יוגורט 1,000', 17, W, fill='#fff', weight=900)
     return _car(W, Hh, 'קריקטורה: מיקה אוכלת יוגורט, מוקפת במגדלים של גביעים. אלף יוגורטים, אחד בתום כל יום: זו סדרה', '<path d="M4 173 H436" stroke="#c9b48a" stroke-width="2.6" stroke-linecap="round"/>' + left + right + flag + who
                 + '<rect x="224" y="150" width="50" height="22" rx="8" fill="#fff" stroke="#5b3be0" stroke-width="1.6"/>' + T(249, 167, 'מיקה', 17, W, fill=_PUR, weight=900) + _cbub(4, 6, 174, ['יוגורט אחד בכל יום,', '1,000 ימים.', ('זו סדרה!', _RED)], (226, 82), 18))
