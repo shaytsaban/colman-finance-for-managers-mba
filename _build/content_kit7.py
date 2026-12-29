@@ -106,7 +106,7 @@ def SQ(sid, tag, title, stem, task, kicktag, st, plan, done_note='', done=None, 
             del _d[f'{L}6']; _s[f'{L}6'] = f'=-{P}5'
             cells = {f'{L}6': f'=-{P}5'}
             if isinstance(x['rate'], str) and re.fullmatch(r'=[A-Z]2', x['rate']): cells[f'{L}2'] = x['rate']
-            steps.append(dict(cells=cells, note=f'<b>המעבר:</b> ה-pv של שלב {k}, בסימן הפוך, הוא ה-fv של שלב {k + 1}.' + (' אותה ריבית: ' + XL(x['rate']) + '.' if f'{L}2' in cells else '')))
+            steps.append(dict(cells=cells, note=f'<b>rate:</b> אותה ריבית לתקופה: {XL(x["rate"])}. <b>fv:</b> ה-pv של שלב {k}, בסימן הפוך: {XL(cells[L + "6"])}.' if LESSON >= 9 and f'{L}2' in cells else f'<b>המעבר:</b> ה-pv של שלב {k}, בסימן הפוך, הוא ה-fv של שלב {k + 1}.' + (' אותה ריבית: ' + XL(x['rate']) + '.' if f'{L}2' in cells else '')))
         steps.append(dict(cells={f'{L}5': f'=PV({L}2,{L}3,{L}4,{L}6)'}, note=f'<b>שלב {k + 1}:</b> {_money(pv)}, {x["at"]}.' + (' ' + done_note if k == len(st) - 1 and done_note else '')))
         rt = f'{x["rate"] * 100:g}%' if not isinstance(x['rate'], str) else x['rate']
         hints.append(f'שלב {k + 1}: rate {rt}, nper {x["nper"]}, pmt {x["pmt"]:,}, fv ' + (str(x.get('fv', 0)) if k == 0 else f'=-{P}5') + '.')

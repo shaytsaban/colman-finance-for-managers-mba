@@ -91,6 +91,9 @@ if LESSON >= 8:      # 22.12.2026: a written decision in a cell (״חוזה ב״
     assert _XLJS.count(_o) == 1
     _XLJS = _XLJS.replace(_o, "   if(cfg.pick&&cfg.pick[a]){const P=cfg.pick[a],W=String(raw).split(/[^\\u05d0-\\u05eaA-Za-z0-9]+/),hit=t=>t.some(k=>k.length<2?W.includes(k):String(raw).includes(k));"
                           "const w=!raw?'כתבו במילים איזו חלופה עדיפה':hit(P.ok)&&!hit(P.no)?'':P.m;if(w){marks[a]='bad';notes.push(`<b>${a}:</b> ${w}`);}else{marks[a]='ok';ok++;}return;}\n" + _o)
+if LESSON >= 9:      # 29.12.2026: the partial solution fills the data, and not always a first row
+    _o = 'השורה הראשונה מולאה. המשיכו מכאן: גררו את ידית המילוי או כתבו לבד.'; assert _XLJS.count(_o) == 1
+    _XLJS = _XLJS.replace(_o, 'החלק הראשון מולא. המשיכו מכאן לבד.')
 _FIX6 = R('fix_l6.js')
 if LESSON >= 8:      # the arrows between the stages follow the solution of each sheet (carry_l8.js)
     _a, _b = _FIX6.index("  for(let c=4;c<14;c++){"), _FIX6.index("  let s=w.querySelector(':scope>svg.carry');")

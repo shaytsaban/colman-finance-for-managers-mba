@@ -165,7 +165,9 @@ KEY = {1: {'q-1': ('C7', 57881.25), 'q-dand': ('D6', 76153.6325971544), 'q-valdi
        # lesson 8 (draft 15.12.2026): no coursebook sheet; every stage question is checked through AUTOKEY (SQ, content_l8a.py)
        8: {},
        # lesson 9 (draft, moved from lesson 8 on 22.12.2026): checked in the same way
-       9: {}}[LESSON]
+       9: {},
+       # lesson 10 (draft, 29.12.2026): checked in the same way
+       10: {}}[LESSON]
 NB = len(KEY)
 # lesson 6 on: every question built from its story (content_kit6.py) is checked too, against the value computed in Python
 for _k, _v in globals().get('AUTOKEY', {}).items():

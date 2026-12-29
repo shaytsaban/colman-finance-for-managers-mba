@@ -1,6 +1,7 @@
 # Lessons 9 and 10: the tools of the questions with an axis and stage columns (GAX, AXC, CQ, NEAR), moved from content_l9p.py on 29.12.2026.
 # GAX: one axis for deposits, withdrawals and loans, in the grammar of kit8 (sums on the points, a series lands one period before its first payment).
 # CQ: a question whose columns may each hold another function. SPZX: a payment table and, beside it, the whole Spitzer schedule.
+_lib._FXT = re.compile(r'=[A-Z]+\([\[\]a-z, ]*\)|' + _lib._FXT.pattern)      # lessons 9 and 10: the syntax of a function, =PMT(rate, nper, pv, fv), is one left-to-right unit too
 _PK = {'in': ('#ffe9cf', '#f0a040', '#a83217'), 'out': ('#dbe8ff', '#4a78d0', '#1c4a9c'), 'loan': ('#d9f3e4', '#25a65f', '#0c6b39')}
 _m12 = lambda r, k=12: (1 + r) ** (1 / k) - 1
 
@@ -66,11 +67,11 @@ def GAX(pts, amts, stages, top=None, br=(), W=440, fs=16, n0=1, aria='ציר ה�
         else:
             xb = X(s['b']); ym = y1 + lane(i)
             g += T(xb + 18, ym + 5, s['text'], lf, W, anchor='start', fill=col, weight=800)
-        g += f'<circle cx="{xb:.1f}" cy="{ym}" r="12" fill="{col}"/>' + T(xb, ym + 5, str(s['k']), lf, W, fill='#fff', weight=800)
+        g += f'<circle cx="{xb:.1f}" cy="{ym}" r="12" fill="{col}"/>' + T(xb, ym + 5, str(s.get('n', s['k'])), lf, W, fill='#fff', weight=800)
         if s.get('lines'):
             cw = (W - 6 * (K - 1)) / K; cx = order.index(i) * (cw + 6)
             g += f'<rect x="{cx:.1f}" y="{yt - 16}" width="{cw:.1f}" height="{(len(s["lines"]) + 1) * (lf + 4) + 5}" rx="7" fill="{bg}"/>'
-            g += T(cx + cw - 7, yt, f'שלב {s["k"]}', lf, W, anchor='end', fill=col, weight=800) + T(cx + 7, yt, s['fn'], lf, W, anchor='start', fill=col, weight=800)
+            g += T(cx + cw - 7, yt, s.get('lab') or f'שלב {s["k"]}', lf, W, anchor='end', fill=col, weight=800) + T(cx + 7, yt, s['fn'], lf, W, anchor='start', fill=col, weight=800)
             for j, ln in enumerate(s['lines']): g += T(cx + 7, yt + (j + 1) * (lf + 4), ln, lf, W, anchor='start', fill='#16213a', weight=700)
         kstep[s['k']] = n0 + i
         g_.append(f'<g class="st" data-n="{(n0 + i) * 10}">{g}</g>' if n0 else g)
@@ -172,7 +173,7 @@ def SPZ(sid, title, stem, L, n, r, head, notes, done, rows=None, xtitle='', mont
         if t: s[f'F{k}'] = f'=J{k - 1}'
         s.update({f'G{k}': pay, f'H{k}': f'=F{k}*C$2', f'I{k}': f'=G{k}-H{k}', f'J{k}': f'=F{k}-I{k}'})
     last = rows + 1; tot = {f'{c}{last + 1}': f'=SUM({c}2:{c}{last})' for c in 'GHI'}
-    if full or given: d[f'E{last + 1}'] = 'סך הכול'; s.update(tot)
+    if full: d[f'E{last + 1}'] = 'סך הכול'; s.update(tot)
     gf = {a: v for a, v in d.items() if isinstance(v, str) and v.startswith('=')}
     V = xl_eval({a: v for a, v in d.items() if a not in gf}, {**gf, **s})
     fv = lambda t: re.sub(r'\{([A-J]\d+)\}', lambda m: f'{abs(V[m.group(1)]):,.2f}', t)
@@ -182,12 +183,26 @@ def SPZ(sid, title, stem, L, n, r, head, notes, done, rows=None, xtitle='', mont
         dict(cells={'J2': s['J2']}, note=fv('<b>3. יתרה בסוף:</b> היתרה בתחילה, פחות הקרן: {J2}.'), sel='J2')]
     if rows > 1:
         st.append(dict(cells={'F3': '=J2'}, note='<b>השורה הבאה</b> נפתחת ביתרה שבה הסתיימה הקודמת.', sel='F3'))
-        if rows > 2: st.append(dict(cells={f'F{k}': s[f'F{k}'] for k in range(4, last + 1)}, note=f'גוררים את F3 עד שורה {last}.', sel='F3', sel2=f'F{last}'))
+        if rows > 2: st.append(dict(cells={f'F{k}': s[f'F{k}'] for k in range(4, last + 1)}, note=f'גוררים את F3 עד שורה {last}. בינתיים יוצא 0, כי שאר השורה עוד ריקה.', sel='F3', sel2=f'F{last}'))
         st.append(dict(cells={f'{c}{k}': s[f'{c}{k}'] for k in range(3, last + 1) for c in 'GHIJ'}, note=fv(f'גוררים את G2:J2 עד שורה {last}. ' + notes), sel='G2', sel2=f'J{last}'))
-    if full or given: st.append(dict(cells=tot, note=fv('<b>סיכום:</b> סך הריבית {H%d} ש״ח, וסך הקרן {I%d} ש״ח.' % (last + 1, last + 1)), sel=f'G{last + 1}', sel2=f'I{last + 1}'))
+    if full: st.append(dict(cells=tot, note=fv('<b>סיכום:</b> סך הריבית {H%d} ש״ח, וסך הקרן {I%d} ש״ח.' % (last + 1, last + 1)), sel=f'G{last + 1}', sel2=f'I{last + 1}'))
     tag, _ = _qnum('תרגול עצמי', 'תרגול עצמי')
     XLS(sid, title, f'{tag}: {title}', ' '.join(stem), d, s, [190, 52, 112, 18, 78, 116, 106, 100, 106, 112], [1],
         fmt={**({'C2': 'pct0', 'C3': 'num2', 'C4': 'num2'} if given else {'C2': 'pct4' if monthly else 'pct0', 'C3': 'num0', 'C4': 'num2', 'C5': 'num0', 'C6': 'num0'}), **{f'{c}{k}': 'num2' for k in range(2, last + 2) for c in 'FGHIJ'}},
-        hints=([] if given else ['ההחזר: PMT, ובתוכה ארבעת התאים האחרים של הטבלה.']) + ['השורה הראשונה: ריבית =F2*C$2, קרן =G2-H2, יתרה בסוף =F2-I2.', 'היתרה בתחילת השורה הבאה: =J2.'], remind='=PMT(rate,nper,pv,fv)', partial=[],
+        hints=([] if given else ['ההחזר: PMT, ובתוכה ארבעת התאים האחרים של הטבלה.']) + ['השורה הראשונה: ריבית =F2*C¤2, קרן =G2-H2, יתרה בסוף =F2-I2.', 'היתרה בתחילת השורה הבאה: =J2.'], remind='ריבית: יתרה בתחילה כפול הריבית. קרן: ההחזר פחות הריבית. יתרה בסוף: יתרה בתחילה פחות הקרן.' if given else '=PMT(rate, nper, pv, fv)', partial=[],
         inotes={} if given else {'C3': '<b>nper:</b> מספר ההחזרים.', 'C5': '<b>pv:</b> ההלוואה נכנסת, ולכן בפלוס.', 'C6': '<b>fv:</b> אין תשלום נוסף בסוף, ולכן 0.'}, steps=st, done=fv(done), xtitle=xtitle)
     return V
+
+
+# the examples of the glossary: a vertical table of values, and never numbers in the brackets of a function (29.12.2026)
+def _GX(key, vals, txt):
+    if key in G: G[key] = dict(G[key], ex=V5(*vals, short=True) + txt)
+
+
+_GX('fvf', ('5%', '3', '0', '50,000', '-57,881.25', 'fv'), 'לוויתם 50,000 ש״ח, ובעוד 3 שנים תחזירו 57,881.25 ש״ח.')
+_GX('sign', ('5%', '3', '0', '50,000', '-57,881.25', 'fv'), 'הלווה מקבל היום, ולכן pv בפלוס. הוא מחזיר בסוף, ולכן fv במינוס. אצל מפקיד הסימנים הפוכים.')
+_GX('pmtf', ('1%', '60', '-4,230.45', '-30,000', '400,000', 'pmt'), 'כדי להגיע מ-30,000 ל-400,000 ש״ח ב-60 חודשים, מפקידים 4,230.45 ש״ח בכל חודש.')
+_GX('nperf', ('0.5%', '52.60', '-2,500', '0', '150,000', 'nper'), 'כ-53 הפקדות חודשיות עד 150,000 ש״ח.')
+_GX('ratef', ('8.15%', '6', '0', '-50,000', '80,000', 'rate'), '50,000 ש״ח שהפכו ל-80,000 ש״ח ב-6 שנים: 8.15% לשנה.')
+_GX('pvf', ('4%', '3', '0', '-88,899.64', '100,000', 'pv'), '100,000 ש״ח בעוד 3 שנים שווים היום 88,899.64 ש״ח.')
+if 'type' in G: G['type'] = dict(G['type'], ex='הפקדה ב-1 בכל חודש היא בתחילת התקופה: type של 1. הפקדה ביום האחרון של החודש: type של 0.')
