@@ -165,3 +165,52 @@ def C_LOAN():
 
 
 exec(_borrow('content_l8b.py', ('_nn',)))
+
+
+# ---- 29.12.2026, asked by Shay after the lesson: two small caricatures that stand beside the question of a board (slides 14 and 15). Original drawings.
+def _car(W, Hh, aria, s):
+    return f'<svg dir="ltr" viewBox="0 0 {W} {Hh}" role="img" aria-label="{aria}">{s}</svg>'
+
+
+def _cbub(x, y, w, lines, tip, fs):
+    """A bubble whose words are centred here: _txt would move a long line to the edge of the drawing."""
+    return re.sub(r'<text[^>]*></text>', '', _bub(x, y, w, [''] * len(lines), tip, 9999, fs)) + ''.join(_tx(x + w / 2, round(y + 8 + fs * 1.32 * (i + .74), 1), l[0] if isinstance(l, tuple) else l, fs, l[1] if isinstance(l, tuple) else _INK, 800) for i, l in enumerate(lines))
+
+
+def _pot(x, y, k, c, d):
+    """A pot on a shelf; (x, y): the middle of its bottom."""
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-24 -20 H24 V-5 Q24 0 18 0 H-18 Q-24 0 -24 -5 z" fill="{c}" stroke="{d}" stroke-width="1.8"/><path d="M-26 -20 H26 Q22 -29 0 -30 Q-22 -29 -26 -20 z" fill="{c}" stroke="{d}" stroke-width="1.8"/>'
+            f'<circle cx="0" cy="-33" r="3.4" fill="{d}"/><path d="M-24 -14 h-8 M24 -14 h8" stroke="{d}" stroke-width="4.5" stroke-linecap="round"/></g>')
+
+
+def CAR_SARI():
+    """Slide 14: Sari with her back to us, solving at the kitchen shelf. The solution is on our side, and she does not turn round."""
+    W, Hh = 440, 176; T = _lib._txt; H_, D_ = '#c79257', '#8f5f2c'
+    shelf = '<path d="M168 66 H434 V75 H168 z" fill="#fff" stroke="#8d97ad" stroke-width="1.8"/>' + _pot(204, 66, .92, '#33405e', '#1b2433') + _pot(392, 66, 1.05, '#c8321e', '#7a1711') + '<path d="M250 66 V40 h20 V66 z" fill="#e9b04c" stroke="#9a6414" stroke-width="1.6"/><path d="M247 34 h26 v7 h-26 z" fill="#9a6414"/>'
+    back = ('<g transform="translate(318 74) scale(1.5)"><path d="M-27 66 Q-28 29 -9 25 H9 Q28 29 27 66 z" fill="#2f3a55" stroke="#1b2433" stroke-width="1.3"/>'
+            + '<path d="M20 40 Q36 36 38 16" fill="none" stroke="#2f3a55" stroke-width="9" stroke-linecap="round"/>' + _hand(38, 14) + '<path d="M36 18 L46 -6" stroke="#e8960c" stroke-width="3.2" stroke-linecap="round"/><path d="M46 -6 L47.5 -10" stroke="#33241b" stroke-width="2.2" stroke-linecap="round"/>'
+            + '<rect x="-6" y="14" width="12" height="14" rx="5" fill="#edbd98"/><path d="M-19 1 q-5 -1 -4 4 q1 5 5 4 M19 1 q5 -1 4 4 q-1 5 -5 4" fill="#edbd98" stroke="#b97f5a" stroke-width="1.2"/>'
+            + f'<path d="M-20 4 Q-24 -27 0 -28 Q24 -27 20 4 Q17 19 0 20 Q-17 19 -20 4 z" fill="{H_}" stroke="{D_}" stroke-width="1.3"/><path d="M-14 10 Q-12 -6 -3 -12 M14 10 Q12 -6 3 -12 M-17 -4 Q-10 -14 -3 -14 M17 -4 Q10 -14 3 -14" fill="none" stroke="{D_}" stroke-width="1.1" stroke-linecap="round"/>'
+            + f'<path d="M-5 -13 Q-15 8 -9 26 Q-5 38 3 44 Q2 36 8 28 Q15 10 5 -13 z" fill="{H_}" stroke="{D_}" stroke-width="1.3"/><path d="M-2 -8 Q-7 12 -2 32 M3 -8 Q8 10 4 27" fill="none" stroke="{D_}" stroke-width="1" stroke-linecap="round"/><rect x="-6.500" y="-17" width="13" height="6" rx="3" fill="#c8102e" stroke="#7a1711" stroke-width="1"/></g>')
+    sheet = '<g transform="translate(62 148) rotate(-5)"><path d="M-44 -22 H44 V24 H-44 z" fill="#fff" stroke="#5d667c" stroke-width="1.8"/><path d="M-34 8 H34 M-34 16 H18" stroke="#b9c2d6" stroke-width="2.4" stroke-linecap="round"/></g>' + T(62, 146, 'הפתרון', 20, W, fill='#c8102e', weight=900)
+    return _car(W, Hh, 'קריקטורה: שרי עם הגב אלינו, מול מדף סירים, בלי להציץ בדף הפתרון שמונח מאחור', shelf + '<path d="M4 173 H436" stroke="#c9b48a" stroke-width="2.6" stroke-linecap="round"/>' + sheet + back
+                + '<rect x="341" y="146" width="44" height="24" rx="8" fill="#fff" stroke="#5b3be0" stroke-width="1.6"/>' + T(363, 164, 'שרי', 18, W, fill=_PUR, weight=900) + _cbub(112, 84, 146, ['פותרים לבד,', ('בלי להציץ!', _RED)], (288, 104), 20))
+
+
+def CAR_MIKA():
+    """Slide 15: Mika and one thousand yogurts, one at the end of every day: a series."""
+    W, Hh = 440, 176; T = _lib._txt; H_, S_ = '#9a6a3c', '#f3cba8'
+    cup = lambda x, y, k=1, c='#4a78d0': f'<g transform="translate({x} {y}) scale({k})"><path d="M-13 -22 H13 L10 0 H-10 z" fill="#fff" stroke="#5d667c" stroke-width="1.5"/><path d="M-12 -15 H12 L11 -6 H-11 z" fill="{c}"/><path d="M-14.500 -25 H14.500 V-21 H-14.500 z" fill="{c}" stroke="#33405e" stroke-width="1"/></g>'
+    C_ = ('#4a78d0', '#e07a9a', '#25a65f', '#8a63d2', '#e8960c')
+    tower = lambda x, n, s=0: ''.join(cup(x + (1.6 if i % 2 else -1.6), 172 - i * 25, 1, C_[(i + s) % 5]) for i in range(n))
+    left = tower(192, 5, 1) + tower(161, 3, 3)
+    right = tower(304, 4, 2) + tower(336, 6, 0) + tower(368, 7, 3) + tower(400, 6, 1) + tower(430, 7, 4)
+    arms = ('<path d="M-19 42 Q-34 46 -26 55 L-10 53" fill="none" stroke="#e07a9a" stroke-width="8.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 42 Q36 44 27 27" fill="none" stroke="#e07a9a" stroke-width="8.500" stroke-linecap="round"/>' + f'<path d="M27 24 L10 14.500" stroke="#8d97ad" stroke-width="2.600" stroke-linecap="round"/><ellipse cx="7" cy="13.500" rx="5.500" ry="3.400" fill="#fff" stroke="#8d97ad" stroke-width="1.2"/>' + _hand(27, 25, S_)
+            + '<g transform="translate(-3 62) scale(.95)"><path d="M-13 -22 H13 L10 0 H-10 z" fill="#fff" stroke="#5d667c" stroke-width="1.5"/><path d="M-12 -15 H12 L11 -5 H-11 z" fill="#4a78d0"/></g>' + _hand(-15, 53, S_) + '<circle cx="-13" cy="9" r="3.600" fill="#f0a58c" opacity=".7"/><circle cx="14" cy="8" r="3.600" fill="#f0a58c" opacity=".7"/>')
+    who = _who(248, 74, 1.5, (_LONG(H_)[0] + f'<path d="M-12 -14 Q-30 -10 -27 16 Q-26 30 -20 34 Q-22 10 -14 -2 z" fill="{H_}"/>', _LONG(H_)[1]), S_, '#5b3c29', '#e07a9a', arms, mouth='oh', brow=2)
+    flag = '<path d="M368 0 V-1" stroke="none"/><rect x="316" y="146" width="104" height="26" rx="8" fill="#c8102e" stroke="#fff" stroke-width="2"/>' + T(368, 165, 'יוגורט 1,000', 17, W, fill='#fff', weight=900)
+    return _car(W, Hh, 'קריקטורה: מיקה אוכלת יוגורט, מוקפת במגדלים של גביעים. אלף יוגורטים, אחד בתום כל יום: זו סדרה', '<path d="M4 173 H436" stroke="#c9b48a" stroke-width="2.6" stroke-linecap="round"/>' + left + right + flag + who
+                + '<rect x="224" y="150" width="50" height="22" rx="8" fill="#fff" stroke="#5b3be0" stroke-width="1.6"/>' + T(249, 167, 'מיקה', 17, W, fill=_PUR, weight=900) + _cbub(4, 6, 174, ['יוגורט אחד בכל יום,', '1,000 ימים.', ('זו סדרה!', _RED)], (226, 82), 18))
+
+
+CAR9 = {'mchg': CAR_SARI, 'lrc': CAR_MIKA}      # key of a board: the caricature beside its question
