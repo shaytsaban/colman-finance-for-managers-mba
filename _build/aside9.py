@@ -87,8 +87,8 @@ def A_LOOK(back):
 
 def A_FEE():
     """Refinancing: the fee travels inside the new loan."""
-    W, Hh = 300, 160; T = _lib._txt
+    W, Hh = 300, 180; T = _lib._txt; _dn = '<g transform="translate(0 20)">'
     man = _who(56, 70, 1.12, _LONG('#5b3c29'), '#edbd98', '#46301f', '#4a78d0', _ARM('M19 41 Q36 48 46 58', '#4a78d0') + _hand(48, 60))
     case = '<path d="M130 82 V70 H176 V82" fill="none" stroke="#5b3c29" stroke-width="5"/><rect x="108" y="82" width="92" height="62" rx="8" fill="#c98f4e" stroke="#7d4f1f" stroke-width="2.200"/><path d="M108 104 H200" stroke="#7d4f1f" stroke-width="1.6"/>' + T(154, 130, 'הלוואה חדשה', 14, W, fill='#fff', weight=900)
     fee = '<circle cx="186" cy="68" r="19" fill="#ffd166" stroke="#a87400" stroke-width="2.200"/><circle cx="180" cy="64" r="2.400" fill="#33241b"/><circle cx="192" cy="64" r="2.400" fill="#33241b"/><path d="M178 72 q8 7 15 -1" fill="none" stroke="#7a5200" stroke-width="2.400" stroke-linecap="round"/><path d="M168 84 q2 -8 6 -8 M200 84 q2 -8 0 -12" stroke="#a87400" stroke-width="4" stroke-linecap="round" fill="none"/>'
-    return _cm(W, Hh, 'איור: העמלה מציצה מהמזוודה של ההלוואה החדשה: גם אני באה', [_ck(man, 1300), _ck(case, 800), _ck(fee, 700), _ck(_bub(138, 2, 160, ['אל תשימו לב אליי.'], (198, 52), W, 15), 700)], .7)
+    return _cm(W, Hh, 'איור: העמלה מציצה מהמזוודה של ההלוואה החדשה: גם אני באה', [_ck(_dn + man + '</g>', 1300), _ck(_dn + case + '</g>', 800), _ck(_dn + fee + '</g>', 700), _ck(_bub(120, 2, 176, ['אני העמלה.', 'נפגשים בשאלה 15.'], (196, 68), W, 16), 700)], .7)

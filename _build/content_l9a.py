@@ -28,7 +28,7 @@ ROUTE = [(1, 'ממשיכים מנועה', 'מפגש 8 בשקף אחד, איך ס
 S('s-route', 'מסלול המפגש', 'מסלול המפגש',
   '<p class="lead">' + TX('שאלה אחת מלווה את השיעור: איפה עוצרים, כשמשהו משתנה בדרך?' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r7">'
   + ''.join(rcard(n, t, d, m, 's-rec8' if n == 1 else f'p-{n}') for n, t, d, m in ROUTE) + AS9(A_DUO(), 0, '', 'duo') + '</div>'
-  + BAND('note', '<b>מהר</b> עונה מיד, ולרוב טועה. <b>רגע</b> עוצרת ובודקת. כשמהר מדבר, רשמו אם הוא צודק. הדקות הן הערכה, וגם לשאלות של הבית יש פתרון בעיפרון, צעד אחר צעד.'), kick='לפני שמתחילים')
+  + BAND('note', '<b>מהר</b> עונה מיד, ושוכח לבדוק. <b>רגע</b> עוצרת ובודקת. כשמהר מדבר, רשמו מה הוא שכח, עוד לפני שרגע עונה. הדקות הן הערכה, וגם לשאלות של הבית יש פתרון בעיפרון, צעד אחר צעד.'), kick='לפני שמתחילים')
 
 # ================================================================ part 1: lesson 8 in one slide, and a warm-up
 CUR[0] = 1   # no opener: the recap goes straight in. Then the closing of a choice, the first slide lesson 8 did not reach (its text is taken from there)

@@ -126,9 +126,9 @@ def C_PENSION():
     old = _who(456, 236, 1.75, _CURL(_gr), '#edbd98', '#9aa3b5', '#4a78d0', '<circle cx="-8" cy="1.500" r="6.500" fill="none" stroke="#33405e" stroke-width="1.4"/><circle cx="8" cy="1.500" r="6.500" fill="none" stroke="#33405e" stroke-width="1.4"/><path d="M-1.500 1 H1.500" stroke="#33405e" stroke-width="1.4"/><path d="M-20 47 Q-30 52 -34 60" fill="none" stroke="#4a78d0" stroke-width="8" stroke-linecap="round"/>' + _hand(-34, 61), mouth='oh', age=True, brow=2)
     axis = '<path d="M40 356 H520 M520 356 l-12 -7 M520 356 l-12 7" fill="none" stroke="#1b2d55" stroke-width="3" stroke-linecap="round"/><path d="M92 348 V364 M274 348 V364 M456 348 V364" stroke="#1b2d55" stroke-width="3"/>' + T(92, 386, 'גיל 20', 19, W, fill=_INK, weight=800) + T(274, 386, 'יום הפרישה', 19, W, fill=_INK, weight=800) + T(456, 386, 'גיל 80', 19, W, fill=_INK, weight=800)
     fly = coin(196, 262) + coin(236, 238) + coin(280, 230) + ''.join(coin(330 + (i % 3) * 27 - (i // 3) * 4, 330 - (i // 3) * 24) for i in range(8))
-    return _cm(W, Hh, 'קריקטורה: עמית בגיל 20 שולחת כסף לעמית בגיל 80. הגיע הרבה יותר, כי הריבית עבדה בדרך',
+    return _cm(W, Hh, 'קריקטורה: עמית בגיל 20 שולחת כסף לעמית בגיל 80. הגיע הרבה יותר, כי התשואה עבדה בדרך',
                [_ck(axis, 700), _ck(yng, 1200), _ck(_bub(8, 28, 238, ['שלחתי לך 1,000', 'בכל חודש!'], (104, 176), W, 22)), _ck(fly, 1300), _ck(old, 1200),
-                _ck(_bub(312, 14, 236, ['הגיע הרבה יותר!', 'מה עשית בדרך?'], (456, 172), W, 22)), _ck(_bub(158, 122, 196, ['כלום.', ('הריבית עבדה.', _RED)], (140, 222), W, 22))])
+                _ck(_bub(312, 14, 236, ['הגיע הרבה יותר!', 'מה עשית בדרך?'], (456, 172), W, 22)), _ck(_bub(158, 122, 196, ['כלום.', ('התשואה עבדה.', _RED)], (140, 222), W, 22))])
 
 
 def C_LOAN():
