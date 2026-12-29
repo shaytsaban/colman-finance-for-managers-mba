@@ -162,7 +162,7 @@ S('s-dwbal', 'הקופה, שנה אחר שנה', 'הוכחה: הקופה מתמ�
   '<div class="row dwb top"><div class="card">'
   + '<table class="tbl2 dwt"><tr>' + ''.join(f'<th>{TX(h)}</th>' for h in _hd) + '</tr>'
   + ''.join(f'<tr class="st {"o" if i < 3 else "i"}" data-n="{(i + 1) * 10}">' + ''.join(f'<td><span dir="ltr">{c}</span></td>' for c in r) + '</tr>' for i, r in enumerate(_rows)) + '</table></div>'
-  + '<div class="card">' + VBARS([dict(x=52 + 78 * i, label=f'{i}', val=max(_bal[i], 1), disp=f'{_bal[i]:,.0f}', n=i, fill='#4a78d0' if i <= 3 else '#f0a040') for i in range(7)], W=572, H=440, title='היתרה בקופה בתום כל שנה') + '</div></div>'
+  + '<div class="card" style="position:relative">' + AS9(A_PIG(), 65, 'position:absolute;left:236px;top:33px;width:178px') + VBARS([dict(x=52 + 78 * i, label=f'{i}', val=max(_bal[i], 1), disp=f'{_bal[i]:,.0f}', n=i, fill='#4a78d0' if i <= 3 else '#f0a040') for i in range(7)], W=572, H=440, title='היתרה בקופה בתום כל שנה') + '</div></div>'
   + ST(7, '<b>' + TX('מאיפה הכסף?') + '</b> ' + TX('הופקדו 30,000, ונמשכו 34,728.75. ההפרש, 4,728.75, הוא התשואה, והיא ממשיכה להצטבר גם בתקופת המשיכות.'), cls='band tip'), kick='חלק 4 · הרעיון')
 
 _ST5 = [('#0f9d90', 'ציר', 'מסמנים את יום הפרישה, וסופרים הפקדות ומשיכות.', ''), ('#4a78d0', 'צבירה', 'FV של ההפקדות. כל שינוי בריבית או בהפקדה: עמודה נוספת.', '=FV(C2,C3,C4,C5)'),
@@ -247,7 +247,7 @@ _v = CQ('q-dw4', 'חדשה', 'השאלה ההפוכה: איזו הפקדה תמ�
 NEAR(_v, C5=-1452219.68, D4=-1454.73)
 
 S('s-dwstop', 'עוצרים רגע: הפקדות ומשיכות', 'עוצרים רגע: מה הזיז את הקצבה של עמית?',
-  '<div class="row eq2 top"><div class="card">' + VBARS([dict(x=100, label='5%, פרישה ב-60', val=6381.63, disp='6,382', n=1, fill='#8fa0c8'), dict(x=286, label='8% עד גיל 45', val=9274.42, disp='9,274', n=2, fill='#4a78d0'),
+  '<div class="row eq2 top"><div class="card" style="position:relative">' + AS9(A_SNOW(), 15, 'position:absolute;left:32px;top:15px;width:340px') + VBARS([dict(x=100, label='5%, פרישה ב-60', val=6381.63, disp='6,382', n=1, fill='#8fa0c8'), dict(x=286, label='8% עד גיל 45', val=9274.42, disp='9,274', n=2, fill='#4a78d0'),
         dict(x=472, label='וגם פרישה ב-67', val=13797.89, disp='?', n=3, fill='#6d4df2')], W=572, H=420, title='הקצבה החודשית, בש״ח') + '</div>'
   + '<div class="card"><b class="ct">' + TX('אותה הפקדה: 1,000 ש״ח בכל חודש') + '</b><ul class="lg">'
   + ST(2, TX('תשואה גבוהה ב-25 השנים הראשונות מגדילה את הסכום שצובר תשואה בכל השנים הבאות.'), 'li') + ST(3, TX('ואם עמית פורשת בגיל 67? נחשו בכמה תגדל הקצבה, ובדקו בבית: שאלה 10.'), 'li')

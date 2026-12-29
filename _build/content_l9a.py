@@ -2,6 +2,8 @@
 # short interactive warm-up. Parts 2 and 3: the seven rungs (content_l9b.py). Part 4: deposits and withdrawals (content_l9p.py). Part 5: loans
 # (content_l9n.py). Parts 6 and 7: homework and self practice (content_l9c.py). All stories are fictional.
 exec(R('comics9.py'))
+exec(R('comics9b.py'))
+exec(R('aside9.py'))
 SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='כמה סדרות, קצבאות והלוואות', body='', cls='', kick=None,
                hook=dict(h='290,000 ש״ח היום, <span style="color:#7fe3d6">או 336,000 לאורך 5 שנים?</span>',
                          p=['<bdi dir="ltr">07:00</bdi>, דוכן הבורקס של ניסימיקו. הדוכן מושכר ל-5 שנים, והשכירות משולמת בכל חודש.', 'ההצעה של שלילילי: סכום אחד, היום, במקום כל דמי השכירות.',
@@ -26,7 +28,7 @@ ROUTE = [(1, 'ממשיכים מנועה', 'מפגש 8 בשקף אחד, איך ס
          (7, 'תרגול עצמי', 'שאלות חדשות, אחרי שקף הסיום', 'תרגול עצמי')]
 S('s-route', 'מסלול המפגש', 'מסלול המפגש',
   '<p class="lead">' + TX('שאלה אחת מלווה את השיעור: איפה עוצרים, כשמשהו משתנה בדרך?' + (' לחצו על חלק כדי לעבור אליו.' if MODE == 'deck' else '')) + '</p><div class="route r7">'
-  + ''.join(rcard(n, t, d, m, 's-rec8' if n == 1 else f'p-{n}') for n, t, d, m in ROUTE) + '</div>'
+  + ''.join(rcard(n, t, d, m, 's-rec8' if n == 1 else f'p-{n}') for n, t, d, m in ROUTE) + AS9(A_DUO(), 0, '', 'duo') + '</div>'
   + BAND('note', 'הדקות הן הערכה. גם לשאלות של הבית יש פתרון שנכתב בעיפרון, צעד אחר צעד, וגיליון חי. אם נשאר זמן, פותרים גם אותן בכיתה.'), kick='לפני שמתחילים')
 
 # ================================================================ part 1: lesson 8 in one slide, and a warm-up

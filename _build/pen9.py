@@ -219,7 +219,7 @@ def BOARDS():
         out[b.key] = dict(h=b.h, q=BQ9.get(b.key, ''), v=[880, 580], base=[], steps=b.steps, side=b.side, big=big, data=data, t0='', stg=b.stg,
                           g=[dict(n=TM9[k][0], w='', d=TX(TM9[k][1]), e=TX(TM9[k][2]), m=TX(TM9[k][3])) for k in keys])
         sl = next(x for x in SL if x['id'] == b.sid)
-        sl['bk'], sl['pre'] = b.key, f'<button class="bdb" data-bd="{b.key}" data-pen="1">✏️ מציירים בעיפרון</button>'
+        sl['bk'], sl['pre'] = b.key, f'<button class="bdb" data-bd="{b.key}" data-pen="1">✏️ חזרה ללוח העיפרון</button>'
     print('boards', len(out), 'clicks', {b.key: len(b.steps) for b in PBS}, 'overlaps', len(bad))
     for x in bad: print('  ', x)
     t = _pj.dumps(out, ensure_ascii=False)

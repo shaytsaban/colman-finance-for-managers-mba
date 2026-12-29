@@ -5,11 +5,15 @@ _n0 = lambda v: f'{v:,.0f}'
 _ROWS = ['rate', 'nper', 'pmt', 'pv', 'fv']
 
 
+AXS = {}
+
+
 class AXB:
     """One board. pts: times, strings are gaps. The table stands under the axis: a column per stage, C first, as in the sheet."""
 
     def __init__(s, key, sid, h, who, story, rows, q, pts, stg, ans, terms, ages=None, unit='זמן'):
         s.b = b = PB(key, sid, h, story, rows, q, stg, ans, terms); BQ9[key] = who
+        AXS[key] = s; s.spans, s.nt = [], set()
         s.pts, s.unit, s.K, s.ages = pts, unit, len([x for x in stg if x.startswith('שלב')]), ages or {}
         gap = lambda t: isinstance(t, str)
         pos = [0]
@@ -30,6 +34,30 @@ class AXB:
     def cx(s, k): return s.x1 - s.cw * (k + .5)
     def cy(s, r): return s.ty + s.rh * _ROWS.index(r)
 
+    # ---- the marker: drawn before the pencil writes, over the part of the board that this click speaks about; gone with the next click
+    def mk(s, x, y, w, h, c='#ffe04d'):
+        d = s.b.steps[-1].setdefault('sd', dict(s=[], h=[])); n = sum(q[0] == 'm' for q in d['h'])
+        d['h'].insert(n, ['m', round(x), round(y), round(w), round(h), c])
+        return s
+
+    def mring(s, x, y, rx, ry, c=RED):
+        s.b.steps[-1].setdefault('sd', dict(s=[], h=[]))['h'].append(['c', round(x, 1), round(y, 1), rx, ry, c])
+        return s
+
+    def note(s, k, y, t):
+        """The name of a line of the axis, small, at its left end; written once."""
+        if k not in s.nt: s.nt.add(k); s.b.p(3, y, t, 12.5, 700, GREY, 'l')
+
+    def mkrow(s, k, r, txt):
+        """Where a figure of the table is seen on the axis: the rate in the arcs, the length of the stage, the sums."""
+        if k >= len(s.spans): return
+        a, e = s.spans[k]; X = s.X
+        if r == 'rate': s.mk(X(a) + 8, s.ya - 48, X(e) - X(a) - 16, 19)
+        elif r == 'nper': s.mk(X(a), s.ya - 8, X(e) - X(a), 16)
+        elif r == 'pmt':
+            f = next(p for p in s.pts[s.pts.index(a) + 1:] if not isinstance(p, str))
+            s.mk(X(f) - 26, s.ys - 17, X(e) - X(f) + 52, 22)
+
     def axis(s, t='מציירים את ציר הזמן, ומסמנים את הזמנים החשובים.', u=()):
         b, g = s.b.step(t, u), lambda t: isinstance(t, str)
         b.ln(s.L - 26, s.ya, s.R + 34, s.ya, NAVY, 3.2).ln(s.R + 22, s.ya - 8, s.R + 34, s.ya, NAVY, 3).ln(s.R + 22, s.ya + 8, s.R + 34, s.ya, NAVY, 3)
@@ -37,6 +65,7 @@ class AXB:
             if g(t): b.w(s.X(t), s.ya + 25, '...', 15, GREY); continue
             b.ln(s.X(t), s.ya - 7, s.X(t), s.ya + 7, NAVY, 3).w(s.X(t), s.ya + 26, _n0(t), 15)
             if t in s.ages: b.p(s.X(t), s.ya + 49, s.ages[t], 14, 800)
+        s.note('t', s.ya + 25, s.unit)
         return s
 
     def sums(s, a, e, txt, row, t, c='#b3541e', q=0):
@@ -47,6 +76,7 @@ class AXB:
             b.w(s.X(x), s.ys, txt, 15, c)
             if i and s.pts.index(x) - s.pts.index(P[i - 1]) > 1: b.w((s.X(x) + s.X(P[i - 1])) / 2, s.ys, '...', 15, c)
         if row and txt != '?': b.fly(row, s.X(P[0]), s.ys, txt, c)
+        s.note('s', s.ys, 'ש״ח')
         return s
 
     def rate(s, a, e, txt, row, t, each=True, c='#0f6a60'):
@@ -60,6 +90,7 @@ class AXB:
             b._h(['q', round(s.X(x) + 5, 1), s.ya - 10, round(s.X(y) - 5, 1), s.ya - 10, 17 if wide else 15, c, 2.6])
             b.w((s.X(x) + s.X(y)) / 2, s.ya - (33 if wide else 31), txt, 14, c)
         if row: b.fly(row, (s.X(P[0]) + s.X(P[1])) / 2, s.ya - 31, re.search(r'[\d.]+%', txt).group(), c)
+        s.note('r', s.ya - 31, 'ריבית')
         return s
 
     def stop(s, at, t, u=()):
@@ -67,7 +98,7 @@ class AXB:
         return s
 
     def stages(s, spans, t='קוראים לשלבים בשם, <b>מהסוף להתחלה</b>. שלב 1 הוא הקטע האחרון.'):
-        b = s.b.step(t)
+        b = s.b.step(t); s.spans = list(spans)
         for i, (a, e) in enumerate(spans): b.w((s.X(a) + s.X(e)) / 2, 38, f'שלב {i + 1}', 16, CST[i])
         return s
 
@@ -88,7 +119,9 @@ class AXB:
         if link:
             x2, y2 = s.cx(link[0]), s.cy(link[1])
             w = tw(txt, 16.5) / 2 + 8
+            s.mk(x2 - tw(txt, 16.5) / 2 - 14, y2 - 18, tw(txt, 16.5) + 28, 22)
             if link[0] != k: b.arr(x2 - tw(txt, 16.5) / 2 - 14, y2 - 2, x + w + 2, y - 8, .0 if y2 == y else .12, RED)
+        if not link: s.mkrow(k, r, txt)
         b.w(x, y, txt, 16.5, CST[k])
         if cap: b.p(x, y + 16.5, cap, 13, 700)
         if row and not sd and not link and not isinstance(row, (list, tuple)): b.fly(row, x, y, txt.replace('-', ''), CST[k])
@@ -98,6 +131,7 @@ class AXB:
         """The jump of a series: from its first payment one period back."""
         b = s.b.step(t)
         x1, x2, y = s.X(first), s.X(at), s.yl + low
+        s.mring(x1, s.ys - 6, 31, 14)
         b.arr(x1 - 3, s.ys + 7, x2 + (17 if x1 > x2 else 0), y - 3, .22, CST[k]).circ(x2, y - 5, 14, 14, CST[k]).w(x2, y, str(k + 1), 15, CST[k])
         return s
 
@@ -123,12 +157,15 @@ class AXB:
         """The result of a stage: into its cell, and under its point on the axis."""
         b = s.b.step(t, f={k if strip is None else strip: f or txt.replace('-', '')})
         x, y = s.cx(k), s.cy(r)
+        for q in _ROWS:   # the four figures that enter the function
+            if q != r: s.mk(x - s.cw / 2 + 12, s.cy(q) - 18, s.cw - 24, 22)
         b.w(x, y, txt, 16.5, CST[k])
         if cap: b.p(x, y + 19.5, cap, 13, 700)
         if ring: b.circ(x + 1, y - 7.5, tw(txt, 16.5) / 2 + 17, 15.5, CST[k])
         if at is not None and below:
             v = txt.replace('-', ''); X_ = min(max(s.X(at), len(v) * 4.3 + 8), 872 - len(v) * 4.3)
             b.p(X_, s.yl + 26, v, 15, 800, CST[k])
+            if not s.ages: b.p(min(max(s.X(at), 34), 846), s.yl + 41, 'שווי היום' if at == 0 else f'שווי ב{s.unit} {_n0(at)}', 12.5, 700)
         return s
 
     def closing(s, alts, side, win, y0=318, head='ערך מוחלט, היום', why=None, say=None):

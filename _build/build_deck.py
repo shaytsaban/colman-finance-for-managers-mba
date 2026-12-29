@@ -64,7 +64,7 @@ def render(s, total):
 
 BDJS = ''
 if LESSON >= 9:      # 29.12.2026: the pencil boards (pen9.py, gen9.py, boards9.py), and their engine
-    exec(compile(R('boards9.py'), 'boards9.py', 'exec')); BDJS = BOARDS()
+    exec(compile(R('boards9.py'), 'boards9.py', 'exec')); exec(compile(R('mistakes9.py'), 'mistakes9.py', 'exec')); BDJS = BOARDS()
 NMC = sum(s['body'].count('class="mc"') for s in SL)
 NX = sum(s['body'].count('act xlq') for s in SL)
 NSV = sum(s['body'].count('act sv') for s in SL)

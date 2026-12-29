@@ -2,7 +2,7 @@
    cartoon draws it again. The switch of the boards (✏️) and ?still show it complete at once; so do print and reduced motion. */
 (function(){
  const NS='http://www.w3.org/2000/svg',L=[...document.querySelectorAll('svg.cmk')];if(!L.length)return;
- const still=()=>{let p='';try{p=localStorage.getItem('mimun-pencil');}catch(e){}return p==='0'||/[?&](still|slides)\b/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;};
+ const still=()=>{return !!window.__penOff||/[?&](still|slides)\b/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;};
  const kill=v=>{v.__id=(v.__id||0)+1;v.querySelectorAll('.pct').forEach(e=>e.remove());v.querySelectorAll('[data-dw]').forEach(e=>{e.setAttribute('style',e.dataset.dw);e.removeAttribute('data-dw');});v.querySelectorAll('g.ck').forEach(g=>{g.style.opacity='';g.style.transition='';});v.classList.remove('w8');};
  async function draw(v){
   kill(v);if(still())return;
@@ -12,7 +12,7 @@
   v.appendChild(pc);const root=v.getCTM().inverse();
   for(const g of v.querySelectorAll('g.ck')){
    const sh=[...g.querySelectorAll('path,rect,circle,ellipse,line')].map(e=>{let n=0;try{n=e.getTotalLength();}catch(x){}return{e,n};}).filter(o=>o.n>3),tx=[...g.querySelectorAll('text')];
-   const T=sh.reduce((a,o)=>a+o.n,0),D=Math.min(+g.dataset.d||1700,Math.max(280,T*.62));
+   const T=sh.reduce((a,o)=>a+o.n,0),D=1.45*Math.min(+g.dataset.d||1700,Math.max(280,T*.62));
    sh.forEach(o=>{const c=getComputedStyle(o.e),s=o.e.getAttribute('style')||'';o.e.dataset.dw=s;const has=c.stroke!=='none';
     o.e.style.cssText=s+';fill-opacity:0;stroke:'+(has?c.stroke:'#33405e')+';stroke-width:'+(has?c.strokeWidth:'1.2px')+';stroke-dasharray:'+o.n+' '+(o.n+9)+';stroke-dashoffset:'+o.n;});
    tx.forEach(t=>{t.dataset.dw=t.getAttribute('style')||'';t.style.opacity='0';});

@@ -78,7 +78,7 @@ S('s-stop8a', 'מה למדנו בחלק 2', 'עוצרים רגע: מה למדנ�
   + ST(2, '<b>' + TX('מהסוף להתחלה:') + '</b> ' + TX('שלב 1 הוא הקטע האחרון. ה-pv של שלב 1, בסימן הפוך, הוא ה-fv של שלב 2: ') + XL('=-C5') + TX('. ה-pv של שלב 2 הוא ה-fv של שלב 3: ') + XL('=-D5') + '.', cls='card')
   + ST(3, '<b>' + TX('בכל עמודה:') + '</b> ' + TX('pmt הוא הסדרה של הקטע, ו-0 בקטע בלי תשלומים.'), cls='card')
   + ST(4, '<b>' + TX('בחודשים:') + '</b> ' + TX('ריבית חודשית אחת, ומפנים אליה מכל העמודות: ') + XL('=C2') + '.', cls='card')
-  + '</div>' + ST(2, _flow(), cls='card sflow'), kick='חלק 2 · סיכום ביניים')
+  + '</div>' + ST(2, _flow() if MODE == 'pdf' else A_RELAY(), cls='card sflow'), kick='חלק 2 · סיכום ביניים')
 
 # ================================================================ part 3: the rate changes, then all together
 opener(3, 'ריבית שמשתנה, והכול יחד', 'שאלת החלק: מה קורה כשהריבית משתנה באמצע סדרה?',
@@ -190,7 +190,7 @@ if MODE == 'pdf':
 else:
     S('s-ladder9', 'סולם התרגול', 'סולם התרגול: מה פתרנו, ומה נשאר לבית',
       '<p class="lead">' + TX('בכיתה: 1, 2 ו-5. לבית: 3, 4, 6 ו-7. במדרגה 2 נוספת הפסקה בין הסדרות, ובמדרגה 3 סדרה שלישית. במדרגה 4 חוזרים לסדרה אחת, והפעם הריבית משתנה. במדרגות 6 ו-7 הכול יחד. לחיצה עוברת לשאלה.') + '</p>'
-      + '<div class="lad" style="grid-template-columns:repeat(7,1fr);gap:8px">'
+      + '<div class="lad" style="grid-template-columns:repeat(7,1fr);gap:8px;position:relative">' + AS9(A_LADDER(), 75, 'position:absolute;right:0;top:-4px;width:352px')
       + ''.join(ST(k, f'<span class="k">{k}</span><b>{TX(n)}</b><span>{TX(d)}</span><span class="mt">{TX("סדרות")} {_dots(a)}<br>{TX("ריביות")} {_dots(b)}</span><em>{TX(lv)}</em>', 'button', 'rung')
                 .replace('<button class="st rung"', f'<button data-go="{g}" style="background:{_LC9[k - 1]};min-height:{160 + 32 * k}px" class="st rung"') for k, (n, d, g, a, b, lv) in enumerate(_LAD9, 1))
       + '</div><div class="lad-ax"><span>' + TX('קל: מתחילים כאן') + '</span><span>' + TX('קשה: מסיימים כאן') + '</span></div>'
