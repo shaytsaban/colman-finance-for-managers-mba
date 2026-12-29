@@ -25,3 +25,9 @@
 .stage.l9 .rc4.rc3,.stage .rc4.rc3{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.1fr)}
 #s-course .lmap>div{min-height:180px;font-size:21px;line-height:1.4}#s-course .lmap{gap:12px}
 .stage .rc3 .rc table{font-size:.8em;width:100%}.stage .rc3 .rc table td,.stage .rc3 .rc table th{padding:6px 6px}.stage .rc3 .rc:first-child td:not(:first-child){white-space:nowrap}.bdq{white-space:nowrap}
+/* the words of a click do not tell the result before the pencil has written the calculation */
+.bdsay .rz{text-decoration:none;transition:opacity .4s}.bdsay.wt .rz{opacity:0}
+
+.stage.l9 .route.r7 .as9.duo,.route.r7 .as9.duo{grid-column:span 2}.route.r7 .as9.duo svg{height:176px;width:auto}
+.v5w{padding:10px 12px}.v5w table,.lnr .v5{width:100%}table.v5 td,table.v5 th{padding:5px 8px;white-space:nowrap}table.v5 td .n{direction:ltr}
+#s-ladder9 table td{padding:3px 10px}#s-ladder9 table .abtn{padding:1px 12px;font-size:1em;min-height:0;line-height:1.5}

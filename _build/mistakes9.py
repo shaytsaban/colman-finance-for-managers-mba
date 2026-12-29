@@ -22,8 +22,9 @@ _MIS = [
 
 
 def MISTAKES():
-    seen = set()
+    seen = set(); have = {b.key for b in PBS}      # each lesson has its own boards
     for n, (key, nd, claim, right, prop, ask) in enumerate(_MIS):
+        if key not in have: continue
         b = next(x for x in PBS if x.key == key); seen.add(key)
         I = [i for i, s in enumerate(b.steps) if nd in s['t']]
         assert len(I) == 1, (key, nd, I)
@@ -39,9 +40,13 @@ def MISTAKES():
             if c['k'] == 'mix' and w <= c['at'] <= i: c['at'] = i + 1
         X = AXS.get(key)
         if X: k = 1.13 if X.K < 3 else 1.0; x, y = (X.px if X.K > 1 else 213) - 125 * k, 574 - 250 * k
-        else: k, x, y = .9, 90, 350
+        else: k, x, y = getattr(b, 'cxp', (.9, 90, 350))
         for j, sc in ((w, SC_WRONG(claim, prop)), (i, SC_STOP(right, n))):
             b.steps[j]['cx'] = [f'<g transform="translate({x:.0f} {y:.0f}) scale({k})">{sc}</g>']
+        if 'ex' in b.steps[i]:      # the comic stands where the explanation would be: the explanation takes the next click
+            b.steps.insert(i + 1, dict(t='<b>ומה אומר המספר?</b> קוראים אותו במילים, ולא רק מעתיקים.', s=[], h=[], u=[], tmp=1, g=[], ex=b.steps[i].pop('ex')))
+            for c in b.side:
+                if c['at'] > i + 1: c['at'] += 1
     assert seen == {b.key for b in PBS}, {b.key for b in PBS} - seen
 
 

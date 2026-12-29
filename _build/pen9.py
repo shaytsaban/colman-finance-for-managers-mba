@@ -20,6 +20,7 @@ def nev(t):
 def chk(key, t):
     """Every equality that is said or written holds."""
     t = t.replace('−', '-').replace('×', '*')
+    if '^' in t: return      # a power: checked where it is written
     for m in re.finditer(r'[-(]*\d[\d,.]*\)*(?: [-+*=] \(*-?\d[\d,.]*\)*)+', t):
         if '=' not in m.group(): continue
         P_ = [nev(p.rstrip('.,')) for p in m.group().rstrip('.,').split('=')]
@@ -54,6 +55,16 @@ class PB:
     def arr(s, x1, y1, x2, y2, b=.15, c=RED): return s._h(['a', round(x1), round(y1), round(x2), round(y2), b, c])
     def hi(s, x, y, w, h, c='#ffd84d'): return s._h(['m', round(x), round(y), round(w), round(h), c])
     def dot(s, x, y, c=NAVY, z=1): return s._h(['d', round(x, 1), round(y, 1), z, c, DOT])
+    def kp(s, grp, S=(), Hh=()):
+        """Sums that stay on the board until the last step of their group."""
+        d = s.steps[-1].setdefault('kp', dict(s=[], h=[])); s.steps[-1]['grp'] = grp
+        d['s'] += [list(x) for x in S]; d['h'] += [list(x) for x in Hh]
+        return s
+
+    def ar(s, x1, y1, x2, y2, b=.0, c=GREY):
+        """An arrow that leaves with the next click."""
+        s.steps[-1].setdefault('ar', []).append(['a', round(x1), round(y1), round(x2), round(y2), b, c]); return s
+
     def ring(s, x, y, t, z=20, c=RED): return s.circ(x + 1, y - z * .5, tw(t, z) / 2 + 12, z * .6 + 7, c)
     def fly(s, row, x, y, t, c=NAVY): s.steps[-1].setdefault('fl', []).append([row, round(x, 1), round(y - 8, 1), t, c]); return s
 
@@ -62,6 +73,14 @@ class PB:
         d = s.steps[-1].setdefault('sd', dict(s=[], h=[]))
         W_ = tw(eq, z)
         wd = max(W_ + 44, 250)
+        if x - wd / 2 < 0 and ' = ' in eq:      # a narrow corner: the calculation on one line, its result on the next
+            lhs, res = eq.rsplit(' = ', 1); z = max(z, 16.5); W_ = tw(lhs, z); wd = min(2 * x - 8, max(W_ + 30, 230)); chk(s.key, eq)
+            assert W_ < wd - 6, (s.key, eq, W_, wd)
+            d['s'].append(['r', round(x - wd / 2, 1), y - 34, round(wd, 1), 146, '#fff9e3', '#e6cf8a', 10]); d['h'].append(['w', x, y - 4, lhs, z, c, 'c'])
+            s._caps(d['h'], x - W_ / 2, y + 18, lhs, caps[:-1], z)
+            d['h'] += [['w', x, y + 74, '= ' + res, z + 2, c, 'c'], ['t', x, y + 97, caps[-1], 15, 800, c, 'c']]
+            for i, row in (src or {}).items(): s._from(row, x - W_ / 2, y - 4, lhs, i, z, c)
+            return s
         d['s'].append(['r', round(x - wd / 2, 1), y - 34, round(wd, 1), 74, '#fff9e3', '#e6cf8a', 10])
         d['h'].append(['w', x, y, eq, z, c, 'c'])
         n = len(d['h'])
@@ -150,6 +169,8 @@ TM9 = {
     'eve': ('יום הפרישה', 'היום של ההפקדה האחרונה. הקצבה הראשונה מגיעה תקופה אחת אחריו.', 'ההפקדה האחרונה בגיל 60. הקצבה הראשונה חודש אחר כך.', 'כאן נפגשים שני הצדדים: FV מצד אחד, PV מהצד האחר.', ['יום הפרישה', 'גיל 60', 'גיל 67']),
     'bal': ('יתרת ההלוואה', 'מה שעוד חייבים לבנק ביום מסוים: הערך הנוכחי של ההחזרים שנותרו.', 'נותרו 24 החזרים: היתרה היא ה-PV של 24 ההחזרים.', 'היתרה אינה סך ההחזרים שנותרו. הוא כולל גם ריבית עתידית.', ['יתרה', 'היתרה', 'החוב']),
     'pay': ('החזר', 'הסכום הקבוע שמשלמים לבנק בכל תקופה. הוא כולל ריבית וקרן.', 'הלוואה של 10,000 ל-3 שנים ב-10%: החזר של 4,021.15.', 'ההחזר אינו רק ריבית, ואינו רק קרן.', ['החזר', 'ההחזר', 'החזרים']),
+    'int': ('ריבית, בתוך ההחזר', 'המחיר על החוב שנותר: היתרה בתחילת השנה, כפול הריבית.', 'חייבים 10,000 ב-10%: ריבית של 1,000.', 'הריבית אינה מקטינה את החוב.', ['ריבית', 'הריבית']),
+    'prin': ('קרן, בתוך ההחזר', 'החלק מההחזר שמקטין את החוב: ההחזר, פחות הריבית.', 'החזר 4,021.15 וריבית 1,000: קרן של 3,021.15.', 'הקרן אינה כל ההחזר.', ['קרן', 'הקרן']),
     'refi': ('מיחזור הלוואה', 'לוקחים הלוואה חדשה, ופורעים בה את היתרה של הישנה.', 'יתרה של 227,344 עוברת לבנק אחר, בריבית נמוכה יותר.', 'משווים החזרים רק באותו מספר חודשים.', ['מיחזור', 'למחזר']),
 }
 
@@ -184,7 +205,9 @@ def BOARDS():
         ids = {'Q': 0, **{r[0]: i + 1 for i, r in enumerate(b.rows)}}
         keys = b.terms
         mk = lambda t: TX(t)
-        prev, acc = [], []
+        prev, acc, keep = [], [], []
+        known = set(re.findall(r'\d[\d,.]*\d|\d', ' '.join([str(r_[1]) + ' ' + r_[0] for r_ in b.rows] + list(b.story) + [q_[1] for q_ in b.q])))
+        ends = {st['grp']: i + 1 for i, st in enumerate(b.steps) if st.get('grp')}
         for i, st in enumerate(b.steps):
             chk((b.key, i + 1), re.sub(r'[$]', '', st['t']))
             pl = re.sub('<[^>]+>|[$]', '', st['t'])
@@ -192,23 +215,33 @@ def BOARDS():
             st['g'] = g or prev
             if not g and prev: st['gp'] = 1
             prev = st['g']
-            for x in st['h'] + st.get('sd', {}).get('h', []) + st.get('d', []):
+            for x in st['h'] + st.get('sd', {}).get('h', []) + st.get('d', []) + st.get('ex', []) + st.get('kp', {}).get('h', []):
                 if x[0] == 'w':
                     chk((b.key, i + 1), x[3])
                     for c in x[3]: assert c == ' ' or c in FW, (b.key, i + 1, c, x[3])
             for u in st['u']: assert u in ids, (b.key, i + 1, u)
             st['u'] = [ids[u] for u in st['u']]
-            if 'fl' in st: st['fl'] = [[ids[q[0]]] + q[1:] for q in st['fl']]
+            if 'fl' in st: st['fl'] = [[q[0] if isinstance(q[0], int) else ids[q[0]]] + q[1:] for q in st['fl']]
             assert len(pl) < 150, (b.key, i + 1, len(pl), pl)
+            # a result that this click writes is hidden in the words until the pencil has written its calculation
+            wr = {m_ for x in st['h'] + st.get('sd', {}).get('h', []) + st.get('kp', {}).get('h', []) if x[0] == 'w' for m_ in re.findall(r'\d[\d,.]*', x[3])[-1:]}
+            if not st.get('q'):
+                st['t'] = ''.join(z_ if z_.startswith('<') else re.sub(r'\d[\d,.]*\d|\d', lambda m_: f'<u class="rz">{m_.group()}</u>' if m_.group() in wr - known and len(m_.group()) > 3 else m_.group(), z_) for z_ in re.split(r'(<span class="xlf".*?</span>|<[^>]+>)', st['t']))
+            known |= wr | set(re.findall(r'\d[\d,.]*\d|\d', pl))
             st['t'] = TX(st['t'])
             # what is written may not stand on what is already there
             if i and b.steps[i - 1]['tmp']: acc = [a for a in acc if a[6] != i - 1]
-            now = [(q, 'h') for q in boxes(st['h'])] + [(q, 'sd') for q in boxes(st.get('sd', {}).get('h', []))] + [(q, 'd') for q in boxes(st.get('d', []))]
+            if st.get('pg'): acc, keep = [], []
+            if 'kp' in st: st['kp']['tl'] = ends[st['grp']]
+            keep = [k_ for k_ in keep if i + 1 <= k_[7]]
+            now = [(q, 'kp') for q in boxes(st.get('kp', {}).get('h', []))] + [(q, 'h') for q in boxes(st['h'])] + [(q, 'sd') for q in boxes(st.get('sd', {}).get('h', []))] + [(q, 'd') for q in boxes(st.get('d', []) + st.get('ex', []))]
             for q, kd in now:
                 if q[0] < -13 or q[2] > 879 or q[1] < 0 or q[3] > 579: bad.append(f'{b.key}:{i + 1} outside {[round(v) for v in q[:4]]} {q[4]}')
-                for a in acc:
+                for a in acc + keep:
                     if min(q[2], a[2]) - max(q[0], a[0]) > 2 and min(q[3], a[3]) - max(q[1], a[1]) > 2: bad.append(f'{b.key}:{i + 1} "{q[4]}" on "{a[4]}" ({a[6] + 1})')
                 acc.append(q + (i,))
+            keep += [q + (i, st['kp']['tl']) for q, kd in now if kd == 'kp']
+            st.pop('grp', None)
             acc = [a for a in acc if a[6] != i or a[:6] in [q[:6] for q, kd in now if kd == 'h']]
         cel = lambda r: f'<div data-d="{ids[r[0]]}"><span>{TX(r[0])}</span><b>{TX(str(r[1]))}</b></div>'
         tab = lambda m: '<div class="bdt">' + ''.join(cel(r) if m else re.sub(' data-d="\\d+"', '', cel(r)) for r in b.rows) + '</div>'
