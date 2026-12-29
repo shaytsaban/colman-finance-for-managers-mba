@@ -131,7 +131,7 @@ class AXB:
             b.p(X_, s.yl + 26, v, 15, 800, CST[k])
         return s
 
-    def closing(s, alts, side, win, y0=318, head='ערך מוחלט, היום', why=None):
+    def closing(s, alts, side, win, y0=318, head='ערך מוחלט, היום', why=None, say=None):
         """Two alternatives, to the end: the absolute value, receiving or paying, the higher or the lower, and why. alts: (name, number, row)."""
         b, xr = s.b, s.x0 - 16
         xl = max(4, xr - 250)
@@ -142,7 +142,7 @@ class AXB:
             if r: b.fly(r, xl + 60, y0 + i * 38, v)
         act, sup, why_ = {'get': ('מקבלים', 'גבוה', 'הוא השווי היום של מה שמקבלים. גבוה יותר: מקבלים יותר.'), 'pay': ('משלמים', 'נמוך', 'הוא העלות היום של מה שמשלמים. נמוך יותר: משלמים פחות.')}[side]
         b.step('<b>מקבלים או משלמים?</b> חוזרים לסיפור, ולא לסימן שבגיליון.', ['Q'], q=1)
-        b.step(f'כאן <b>{act}</b> כסף. לכן בוחרים בערך המוחלט ה<b>{sup}</b>.').w((xl + xr) / 2, y0 + 92, f'{act}: בוחרים בגבוה' if side == 'get' else f'{act}: בוחרים בנמוך', 16, GRN)
+        b.step(f'{say or f"כאן <b>{act}</b> כסף."} לכן בוחרים בערך המוחלט ה<b>{sup}</b>.').w((xl + xr) / 2, y0 + 92, f'{act}: בוחרים בגבוה' if side == 'get' else f'{act}: בוחרים בנמוך', 16, GRN)
         n, v, _ = alts[win]
         b.step(f'הבחירה: <b>{n}</b>. <b>למה?</b> הערך המוחלט {why or why_}', f={s.K: n}).ring(xl + 8 + tw(v, 17) / 2, y0 + win * 38 + 1, v, 17, GRN)
         return s
@@ -156,7 +156,7 @@ class AXB:
         return s
 
 
-def SER(key, sid, h, who, story, rows, q, pts, series, rates, stops, cols, ans, terms, gag=None, unit='זמן', close=None, split=None, tail=None, intro='קודם קוראים. <b>מה מבקשים?</b> כמה כל התקבולים שווים <b>היום</b>.', stg=None, tip=None, memo=None):
+def SER(key, sid, h, who, story, rows, q, pts, series, rates, stops, cols, ans, terms, gag=None, unit='זמן', close=None, split=None, tail=None, intro='קודם קוראים. <b>מה מבקשים?</b> כמה כל התקבולים שווים <b>היום</b>.', stg=None, tip=None, memo=None, ask={}):
     """A present value in stages. series: (from, to, text, row, words). rates: (a, b, text, row, words, each). stops: (time, words, rows).
     cols, from the end: dict(a=landing, e=end, rate=(text, caption, row, words), nper=(n, caption, words[, sum]), pmt=(text, caption, row, words), fv=(...) for stage 1, first)."""
     K = len(cols)
@@ -170,15 +170,18 @@ def SER(key, sid, h, who, story, rows, q, pts, series, rates, stops, cols, ans, 
     for x in series: A.sums(*x[:5])
     for x in rates: A.rate(*x[:5], each=x[5] if len(x) > 5 else True)
     if K > 1:
-        b.card('dfn', 'נקודת עצירה', 'מקום על הציר שבו משהו משתנה: הסכום, הריבית, או שהסדרה מתחילה או נעצרת. מועד העצירה הוא גבול בין שתי עמודות.')
-        b.step('<b>איפה עוצרים?</b> בכל מקום שבו משהו משתנה: הסכום, הריבית, או שהסדרה מתחילה או נעצרת.', q=1)
-        for t_, w_, *u_ in stops: A.stop(t_, w_, u_[0] if u_ else ())
+        b.card('dfn', 'נקודת עצירה', 'גבול בין שתי עמודות: הריבית משתנה, סדרה נעצרת, או תקופה אחת לפני סדרה או סכום חדשים.')
+        b.step('<b>איפה עוצרים?</b> כשהריבית משתנה, כשסדרה נעצרת, ו<b>תקופה אחת לפני</b> סדרה או סכום חדשים.', q=1)
+        for i_, (t_, w_, *u_) in enumerate(stops):
+            if i_ in ask: b.step(ask[i_], q=1)
+            A.stop(t_, w_, u_[0] if u_ else ())
         A.stages([(c['a'], c['e']) for c in cols])
     A.table()
     prev = None
     for k, c in enumerate(cols):
         L, P = 'CDEF'[k], 'BCDE'[k]
         rt = c['rate']
+        if (k, 'rate') in ask: b.step(ask[k, 'rate'], q=1)
         A.cell(k, 'rate', rt[0], rt[1], rt[3], row=rt[2], stage=k)
         n = c['nper']
         A.cell(k, 'nper', str(n[0]), n[1], n[2], sd=n[3] if len(n) > 3 else None)
@@ -189,6 +192,7 @@ def SER(key, sid, h, who, story, rows, q, pts, series, rates, stops, cols, ans, 
             f = c['fv']; A.cell(0, 'fv', f[0], f[1], f[3], row=f[2])
         else:
             if k == 1: b.card('rem', 'המעבר בין העמודות', 'התוצאה של שלב אחד, בסימן הפוך, היא ה-fv של השלב הבא. כך שום תשלום מאוחר לא הולך לאיבוד.')
+            if (k, 'fv') in ask: b.step(ask[k, 'fv'], q=1)
             A.cell(k, 'fv', prev.replace('-', ''), f'=-{P}5', c.get('fvt') or f'<b>fv.</b> בסוף השלב, ב{T(c["e"])}, מחכה השווי של שלב {k}. מעבירים אותו בסימן הפוך: ' + XL(f'=-{P}5'), link=(k - 1, 'pv'))
         if c.get('first'):
             if k == 0:
@@ -206,7 +210,7 @@ def SER(key, sid, h, who, story, rows, q, pts, series, rates, stops, cols, ans, 
     if gag: A.gag(*gag[0], **gag[1])
     if tip: b.step(tip, m='not')
     if close: A.closing(*close)
-    if tail: b.step(tail)
+    for t_ in tail or (): b.step(t_, q=int(t_.endswith('?')))
     if memo: b.card('sum', 'לזכור', memo)
     A.pv = pv
     return A

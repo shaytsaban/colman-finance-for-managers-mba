@@ -11,4 +11,4 @@ o = slides(old); a = slides(open(os.path.join(L, 'presentation.html'), encoding=
 miss = [k for k in o if k not in a and k not in b]
 diff = [k for k in o if o[k] not in (a.get(k), b.get(k))]
 print('old', len(o), 'lesson', len(a), 'practice', len(b), 'missing', miss, 'changed', diff)
-assert not miss and set(diff) <= {'s-title', 's-route', 's-end'} and list(a)[:20] == list(o)[:20]
+assert not miss and set(diff) <= {'s-title', 's-route', 's-end', 's-close'} and list(a)[:20] == list(o)[:20]

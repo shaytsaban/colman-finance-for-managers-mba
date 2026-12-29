@@ -11,3 +11,5 @@
 .pa9 .pd-in{max-width:610px;margin-left:auto;margin-right:0}
 .pa9 .pd-h{font-size:46px}.pa9 .pd-num{opacity:.1;left:330px}
 .pa9 .pd-art{position:absolute;left:36px;top:118px;width:528px;background:#fffdf6;border-radius:24px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.bdsay{line-height:1.22}
+.bdsay .xlf{display:inline-block;direction:ltr;unicode-bidi:isolate;font:700 .92em 'Menlo','Courier New',monospace;color:#ffd166;background:rgba(255,255,255,.13);border-radius:7px;padding:0 9px}
