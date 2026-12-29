@@ -248,7 +248,7 @@ def BOARDS():
         st_ = ''.join(f'<p>{TX(x)}</p>' for x in b.story)
         qh = lambda m: ''.join(f'<p class="qq"{" data-d=" + chr(34) + "0" + chr(34) if m else ""}>{f"<b>{l}.</b> " if l else ""}{TX(q)}</p>' for l, q in b.q)
         sl = next(x for x in SL if x['id'] == b.sid); num = re.search(r'שאלה (\d+)', sl['h'])
-        w = 'home' if b.key in ('three', 'rchg', 'lrc', 'all', 'dw3', 'dw4', 'gr', 'lnr', 'ref2') else 'alone' if b.key == 'gap' else 'class'
+        w = 'home' if b.key in ('three', 'rchg', 'lrc', 'all', 'dw3', 'dw4', 'gr', 'pre') else 'alone' if b.key == 'gap' else 'class'
         now = {'class': 'פותרים יחד. פס חום הוא שאלה אליכם: עוצרים, רושמים תשובה, ורק אז ממשיכים.', 'alone': '5 דקות לבד: מציירים ציר על דף, מסמנים נקודות עצירה, ומנסים ב-Excel. אחר כך פותרים כאן יחד.',
                'home': 'שאלה לבית. קודם מנסים לבד ב-Excel, ואחר כך משווים ללוח, צעד אחר צעד.'}[w]
         big = (f'<div class="bgr"><h5>📋 הנתונים</h5>{st_}{tab(0)}</div><div class="bgl"><h5>❓ מה נדרש</h5>{qh(0)}<div class="nw"><b>מה עושים עכשיו?</b> {TX(now)}'

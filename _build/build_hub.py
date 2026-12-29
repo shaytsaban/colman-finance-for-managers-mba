@@ -2,7 +2,7 @@
 import os, re
 H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
-UP = [(10, 'הלוואות לעומק: שורה אחת בלוח שפיצר, תנאים שמשתנים ומיחזור'), ('בהמשך', 'קריטריונים לבחינת כדאיות השקעות'), ('בהמשך', 'קיצוב הון ובניית תחזית תזרימי מזומנים לתכניות השקעה'), (12, 'דיון אקטואלי: מקרה בוחן (Case Study) ומשמעות מעשית של פרספקטיבה פיננסית'), (13, 'חזרה ודיון אינטגרטיבי')]
+UP = [('בהמשך', 'קריטריונים לבחינת כדאיות השקעות'), ('בהמשך', 'קיצוב הון ובניית תחזית תזרימי מזומנים לתכניות השקעה'), (12, 'דיון אקטואלי: מקרה בוחן (Case Study) ומשמעות מעשית של פרספקטיבה פיננסית'), (13, 'חזרה ודיון אינטגרטיבי')]
 D = open(os.path.join(H, '..', 'lectures', 'lecture-1', 'presentation.html'), encoding='utf8').read()
 NS, NX, NM = D.count('<section class="slide'), D.count('act xlq'), D.count('class="mc"')
 D2 = open(os.path.join(H, '..', 'lectures', 'lecture-2', 'presentation.html'), encoding='utf8').read()
@@ -26,6 +26,8 @@ NS8P, NX8P = D8P.count('<section class="slide'), D8P.count('act xlq')
 I8P = lambda sid: 1 + re.findall(r'<section class="slide[^"]*"[^>]*id="([^"]+)"', D8P).index(sid)
 D9 = open(os.path.join(H, '..', 'lectures', 'lecture-9', 'presentation.html'), encoding='utf8').read()
 NS9, NX9 = D9.count('<section class="slide'), D9.count('act xlq')
+D10 = open(os.path.join(H, '..', 'lectures', 'lecture-10', 'presentation.html'), encoding='utf8').read()
+NS10, NX10 = D10.count('<section class="slide'), D10.count('act xlq')
 ups = ''.join(f'<li><span class="un">{n(i) if isinstance(i, int) else i if i == "בהמשך" else n(i.replace(" ו-", "-").replace(" עד ", "-"))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 src = open(os.path.join(H, '..', '..', 'finance-for-managers', 'index.html'), encoding='utf8').read()
 css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
@@ -449,6 +451,31 @@ page = f'''<!doctype html>
 <div class="grp"><h5>3. תרגול</h5><div class="links">
 <a class="lk x" href="materials/practice-9.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX9)} גיליונות: שאלות המצגת ו-{n(11)} שאלות לתרגול עצמי, לפי סדר המצגת. ליד כל גיליון: השאלה ורמזים.</span></span></a>
 <a class="lk r" href="materials/practice-9-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות (Excel)</b><span class="d">נוסחאות חיות, וליד כל גיליון הפתרון מוסבר תא אחר תא.</span></span></a>
+</div></div>
+</div>
+</div>
+</article>
+<article class="lec" id="lesson-10">
+<div class="lec-head"><div class="lec-n">10</div><div><h3>הלוואות לעומק: שורה אחת בלוח, שינויים ומיחזור (טיוטה)</h3><div class="sub">מפגש {n(10)} · טיוטה, עוד תתעדכן לפני השיעור</div></div></div>
+<div class="lec-body">
+<div><h4>מה לומדים בשיעור</h4><ul class="learn">
+<li>השיעור נפתח במאפייה של מפגש {n(9)}: שולמו {n(3)} החזרים מתוך {n(5)}, והבנק אומר שנותר יותר ממה שחשבתם. לאן נעלמו {n("7,371.50")} ש״ח?</li>
+<li>שורה אחת בלוח שפיצר, בלי לבנות את כולו: כמה חייבים היום, וכמה מההחזר הבא הוא ריבית</li>
+<li>התנאים משתנים: החזרים שמתחילים מאוחר, ריבית שעולה באמצע, ופירעון חלקי בשתי דרכים</li>
+<li>מיחזור: היתרה, העמלה, ולמה החזר נמוך יותר אינו בהכרח הלוואה זולה יותר</li>
+<li>{n(D10.count(' data-bk="'))} שאלות נפתרות בעיפרון, צעד אחר צעד, ולכל אחת גיליון חי</li>
+<li>{n(6)} שאלות לתרגול עצמי, עם מפה: באיזו שאלה מתרגלים מה</li>
+</ul></div>
+<div><h4>חומרי השיעור</h4>
+<div class="grp"><h5>1. בשיעור</h5><div class="links">
+<a class="lk p" href="lectures/lecture-10/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS10)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX10)} גיליונות).</span></span></a>
+</div></div>
+<div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
+<a class="lk s" href="lectures/lecture-10/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
+</div></div>
+<div class="grp"><h5>3. תרגול</h5><div class="links">
+<a class="lk x" href="materials/practice-10.xlsx" download><span class="e">📊</span><span><b>קובץ התרגול (Excel)</b><span class="d">{n(NX10)} גיליונות: שאלות המצגת ו-{n(6)} שאלות לתרגול עצמי, לפי סדר המצגת. ליד כל גיליון: השאלה ורמזים.</span></span></a>
+<a class="lk r" href="materials/practice-10-solutions.xlsx" download><span class="e">✅</span><span><b>קובץ הפתרונות (Excel)</b><span class="d">נוסחאות חיות, וליד כל גיליון הפתרון מוסבר תא אחר תא.</span></span></a>
 </div></div>
 </div>
 </div>

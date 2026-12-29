@@ -90,10 +90,13 @@ def AXC(ax, links=(), read='', title='ציר הזמן, שלב אחר שלב'):
     return f'<div class="card tlw plan sp7 sp8">{head}{svg}' + (f'<div class="splk">{lk}</div>' if lk else '') + '</div>'
 
 
-def CQ(sid, tag, title, stem, task, kicktag, cols, card, done, extra=(), hints=(), traps=None, inotes=None, xtitle='', key=None):
+_SYN = {'pmt': '=PMT(rate, nper, pv, fv)', 'pv': '=PV(rate, nper, pmt, fv)', 'fv': '=FV(rate, nper, pmt, pv)', 'nper': '=NPER(rate, pmt, pv, fv)'}
+
+
+def CQ(sid, tag, title, stem, task, kicktag, cols, card, done, extra=(), hints=(), traps=None, inotes=None, xtitle='', key=None, past=False):
     """A question in stages where every column has its own target (t = fv, pmt, pv). A cell that points to another column ('=-C6', '=D5+E8') is a
     formula of the solution with a step of its own. extra: rows under the table, dict(row, label, cells, fmt, note, after=column index)."""
-    _d, _s, _f, _o = ft([dict(h=c['h'], target=c['t'], rate=c['rate'], nper=c['nper'], pmt=c.get('pmt', 0), pv=c.get('pv', 0), fv=c.get('fv', 0)) for c in cols])
+    _d, _s, _f, _o = ft([dict(h=c['h'], target=c['t'], rate=c['rate'], nper=c.get('nper', 0), pmt=c.get('pmt', 0), pv=c.get('pv', 0), fv=c.get('fv', 0)) for c in cols])
     ROW = {'rate': 2, 'nper': 3, 'pmt': 4, 'pv': 5, 'fv': 6}
     ref = lambda v: isinstance(v, str) and re.fullmatch(r'=-?[A-Z]\d+(?:\+[A-Z]\d+)?', v)
     for j, c in enumerate(cols):
@@ -102,6 +105,7 @@ def CQ(sid, tag, title, stem, task, kicktag, cols, card, done, extra=(), hints=(
             if k != c['t'] and ref(c.get(k)):
                 _d.pop(a, None); _s[a] = c[k]; _f[a] = 'pct4' if k == 'rate' else 'num0' if k == 'nper' else 'num2'
     inn = dict(inotes or {})
+    if past: inn['C5'] = f'<b>סכום ההלוואה (pv):</b> כותבים {XL(str(cols[0]["pv"]))}. הסכום שהתקבל ביום הראשון: בפלוס.'      # the loan was taken long ago, and not today
     for x in extra:
         _d[f'A{x["row"]}'] = x['label']
         for L, v in x['cells'].items():
@@ -126,7 +130,7 @@ def CQ(sid, tag, title, stem, task, kicktag, cols, card, done, extra=(), hints=(
                     if isinstance(v, str): steps.append(dict(cells={f'{Lx}{x["row"]}': v}, note=x['note'].replace('{v}', _money(V[f'{Lx}{x["row"]}'])), sel=f'{Lx}{x["row"]}'))
     last = f'{chr(66 + len(cols))}{ROW[cols[-1]["t"]]}'
     QX(sid, tag, title, stem, task, _d, _s, {1: [210, 50, 200], 2: [200, 50, 190, 190], 3: [150, 44, 145, 145, 145]}[len(cols)], [1], fmt=_f, kicktag=kicktag, qmc=card,
-       hints=list(hints), remind='=PMT(rate,nper,pv,fv)', partial=[], traps=traps or {}, inotes=inn, steps=steps, done=done, xtitle=xtitle)
+       hints=list(hints), remind='=PMT(rate,nper,pv,fv)' if LESSON < 10 else 'הפונקציות בשאלה: ' + '. '.join(dict.fromkeys(_SYN[c['t']] for c in cols)) + '.', partial=[], traps=traps or {}, inotes=inn, steps=steps, done=done, xtitle=xtitle)
     AUTOKEY[sid] = (last, V[last])
     return {k: v for k, v in V.items() if isinstance(v, (int, float))}
 

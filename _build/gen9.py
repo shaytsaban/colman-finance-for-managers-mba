@@ -9,7 +9,7 @@ _ROWS = ['rate', 'nper', 'pmt', 'pv', 'fv']
 
 AXS = {}
 # the chips above the board say what each stage is, so that whoever looks away for two minutes finds the place again (29.12.2026)
-STG9 = {'ln1': ['ההחזר', 'סך הריבית', 'היתרה'], 'gr': ['החוב גדל', 'ההחזר'], 'lnr': ['ההחזר הישן', 'היתרה', 'ההחזר החדש'], 'ref': ['ההחזר הישן', 'היתרה', 'ההחזר החדש', 'הבחירה'],
+STG9 = {'row': ['ההחזר', 'היתרה היום', 'ריבית וקרן'], 'pre': ['היתרה', 'דרך 1: אותו סיום', 'דרך 2: אותו החזר', 'סך הריבית'], 'ln1': ['ההחזר', 'סך הריבית', 'היתרה'], 'gr': ['החוב גדל', 'ההחזר'], 'lnr': ['ההחזר הישן', 'היתרה', 'ההחזר החדש'], 'ref': ['ההחזר הישן', 'היתרה', 'ההחזר החדש', 'הבחירה'],
         'ref2': ['היתרה', 'ההצעה: 96', 'באותו משך: 60', 'הבחירה'], 'dw1': ['הצבירה', 'הקצבה'], 'dw2': ['צבירה עד 45', 'צבירה עד 60', 'הקצבה'], 'dw3': ['צבירה עד 45', 'צבירה עד 67', 'הקצבה'], 'dw4': ['היעד בגיל 67', 'ההפקדה']}
 
 
@@ -62,7 +62,7 @@ class AXB:
         s.cw = {1: 190, 2: 190, 3: 178, 4: 150}[s.K]
         s.ty, s.rh, s.x1 = 337, 48, 806           # right to left, as the live sheet: the names of the rows at the right, stage 1 beside them
         s.wide()
-        s.lane = 0
+        s.lane, s.hdr = 0, None      # hdr: names of the columns that are not stages of one calculation, such as two offers
 
     def wide(s, cw=None):
         s.cw = cw or s.cw
@@ -89,7 +89,7 @@ class AXB:
     def mkrow(s, k, r, txt):
         """Where a figure of the table is seen on the axis: the rate in the arcs, the length of the stage, the sums."""
         if k >= len(s.spans): return
-        a, e = s.spans[k]; X = s.X
+        a, e = getattr(s, 'rspans', {}).get(k, s.spans[k]) if r == 'rate' else s.spans[k]; X = s.X
         if r == 'rate': s.mk(X(a) + 8, s.ya - 48, X(e) - X(a) - 16, 19)
         elif r == 'nper': s.mk(X(a), s.ya - 8, X(e) - X(a), 16)
         elif r == 'pmt':
@@ -151,7 +151,7 @@ class AXB:
         b = s.b.step(t)
         for r in _ROWS: b.w(s.x1 + 14, s.cy(r), r, 16, GREY, 'l')
         for k in range(s.K):
-            b.p(s.cx(k), s.ty - 31, f'שלב {k + 1} · {"CDEF"[k]}', 15, 800, CST[k])
+            b.p(s.cx(k), s.ty - 31, s.hdr[k] if s.hdr else f'שלב {k + 1} · {"CDEF"[k]}', 15, 800, CST[k])
             if k: b.ln(s.x1 - k * s.cw, s.ty - 40, s.x1 - k * s.cw, s.cy('fv') + 20, '#b9c2d6', 1.8)
         b.ln(s.x1 + 62, s.ty - 23, s.x0, s.ty - 23, NAVY, 2.6).ln(s.x1, s.ty - 40, s.x1, s.cy('fv') + 20, NAVY, 2.6)
         return s
@@ -183,7 +183,7 @@ class AXB:
         m = re.fullmatch(r'=(-?)([C-F])(\d)(\+[C-F]\d)?', cap)
         if m and mean is None:
             n = 'CDEF'.index(m.group(2)) + 1
-            mean = 'היתרה, ועוד העמלה' if m.group(4) else f'{s.pvn} של שלב {n}' if m.group(3) == '5' and r != 'pmt' else f'{s.fvn} של שלב {n}' if m.group(3) == '6' else f'כמו בשלב {n}'
+            mean = 'ועוד העמלה' if m.group(4) else f'{s.pvn} של שלב {n}' if m.group(3) == '5' and r != 'pmt' else f'{s.fvn} של שלב {n}' if m.group(3) == '6' else f'כמו בשלב {n}'
         if mean and len(mean) * 7.2 + len(cap) * 8.4 + 20 < s.cw:
             b.p(x - s.cw / 2 + 9, y, cap, 15, 700, NAVY, 'l').p(x + s.cw / 2 - 9, y, mean, 14.5, 700, GREY, 'r')
         elif mean and m: b.p(x, y, mean, 14.5, 700)

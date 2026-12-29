@@ -70,7 +70,7 @@ def A_SNOW():
 def A_SLIDE():
     """The balance curve is a slide: almost flat at first, and steep at the end. In the coordinates of the graph (560 by 330)."""
     legs = '<path d="M-10 58 Q8 60 34 74" fill="none" stroke="#33405e" stroke-width="12" stroke-linecap="round"/><path d="M34 74 l12 -3" stroke="#7a3f22" stroke-width="9" stroke-linecap="round"/>'
-    return _cm(560, 330, 'איור: מהר יושב על עקומת היתרה כמו על מגלשה: למה החוב לא יורד מהר?', [_ck(_mahar(170, 46, .74, 'oh', 'down', legs), 1700), _ck(_bub(262, 28, 232, ['למה החוב שלי', ('לא יורד מהר?', _RED)], (188, 56), 560, 20.5), 1000)], .8)
+    return _cm(560, 330, 'איור: מהר יושב על עקומת היתרה כמו על מגלשה: למה החוב לא יורד מהר?', [_ck(_mahar(170, 46, .74, 'oh', 'down', legs), 1700), _ck(_bub(262, 28, 232, ['למה החוב שלי', ('יורד לאט?', _RED)], (188, 56), 560, 20.5), 1000)], .8)
 
 
 def A_LOOK(back):
@@ -91,4 +91,4 @@ def A_FEE():
     man = _who(56, 70, 1.12, _LONG('#5b3c29'), '#edbd98', '#46301f', '#4a78d0', _ARM('M19 41 Q36 48 46 58', '#4a78d0') + _hand(48, 60))
     case = '<path d="M130 82 V70 H176 V82" fill="none" stroke="#5b3c29" stroke-width="5"/><rect x="108" y="82" width="92" height="62" rx="8" fill="#c98f4e" stroke="#7d4f1f" stroke-width="2.200"/><path d="M108 104 H200" stroke="#7d4f1f" stroke-width="1.6"/>' + T(154, 130, 'הלוואה חדשה', 14, W, fill='#fff', weight=900)
     fee = '<circle cx="186" cy="68" r="19" fill="#ffd166" stroke="#a87400" stroke-width="2.200"/><circle cx="180" cy="64" r="2.400" fill="#33241b"/><circle cx="192" cy="64" r="2.400" fill="#33241b"/><path d="M178 72 q8 7 15 -1" fill="none" stroke="#7a5200" stroke-width="2.400" stroke-linecap="round"/><path d="M168 84 q2 -8 6 -8 M200 84 q2 -8 0 -12" stroke="#a87400" stroke-width="4" stroke-linecap="round" fill="none"/>'
-    return _cm(W, Hh, 'איור: העמלה מציצה מהמזוודה של ההלוואה החדשה: גם אני באה', [_ck(_dn + man + '</g>', 1300), _ck(_dn + case + '</g>', 800), _ck(_dn + fee + '</g>', 700), _ck(_bub(120, 2, 176, ['אני העמלה.', 'נפגשים בשאלה 6.'], (196, 68), W, 16), 700)], .7)
+    return _cm(W, Hh, 'איור: העמלה מציצה מהמזוודה של ההלוואה החדשה: גם אני באה', [_ck(_dn + man + '</g>', 1300), _ck(_dn + case + '</g>', 800), _ck(_dn + fee + '</g>', 700), _ck(_bub(120, 2, 176, ['אני העמלה.', 'אני בפנים!'], (196, 68), W, 16), 700)], .7)

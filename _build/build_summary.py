@@ -126,11 +126,12 @@ for s in parts[None]:
     pass
 front = ''.join(f'<h3>{TX(s["h"])}</h3>{s["body"]}' for s in SL if s['kind'] == 'slide' and s['part'] is None)
 body += f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>'
+PT = {10: {1: 'שורה אחת בלוח, בלי לבנות את כולו'}}.get(LESSON, {})      # the name of a part without an opener
 for n in range(1, TOTAL_PARTS + 1):
     op = next((s for s in parts[n] if s['kind'] == 'opener'), None)
     if op is None:   # lesson 7 on: a part without an opener (the lesson 6 recap) takes its heading from its first slide
         f0 = parts[n][0]
-        op = dict(h=f0['h'], q='', learn=[])
+        op = dict(h=PT.get(n, f0['h']), q='', learn=[])
     inner = (f'<p class="pq">{TX(op["q"])}</p>' if op['q'] else '') + (f'<p>{TX(op["note"])}</p>' if op.get('note') else '') + ('<ul class="pl">' + ''.join(f'<li>{TX(x)}</li>' for x in op['learn']) + '</ul>' if op['learn'] else '')
     for s in parts[n]:
         if s['kind'] == 'opener': continue
@@ -145,7 +146,7 @@ cover = (f'<div class="cover"><div class="c-top">{INST}</div><div class="c-title
          f'<div class="c-sub">{COURSE}: סיכום מורחב של שיעור {LESSON}. {LMETA["cover"]}</div><div class="c-line"></div>'
          '<div class="c-meta">' + TX((f'מפגש {LMETA["date"]}' if LMETA['date'] else f'מפגש {LESSON}') + ' · ' + SEM) + '<br>' + TX('כל הגדרות השיעור, הדוגמאות, פתרונות הפעילויות, השאלות עם הפתרון בגיליון ומילון המושגים.') + '</div>'
          '<div class="c-author"><div class="c-name">ד״ר שי צבאן</div><div class="c-mail" dir="ltr">shay.tsaban@gmail.com</div></div></div>')
-toc = '<div class="toc"><h1>תוכן העניינים</h1><ol>' + ''.join(f'<li>{parts[n][0]["h"]}</li>' for n in range(1, TOTAL_PARTS + 1)) + '</ol></div>'
+toc = '<div class="toc"><h1>תוכן העניינים</h1><ol>' + ''.join(f'<li>{PT.get(n, parts[n][0]["h"])}</li>' for n in range(1, TOTAL_PARTS + 1)) + '</ol></div>'
 # lesson 3 diagrams, in print form
 CSS += """
 .bridge{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0}.bst{border:1px solid #c8cfde;border-radius:6px;padding:6px 8px}.bst h5{margin:2px 0;font-size:12pt}.bst .when{font-weight:bold;color:#0f6b62}.bst svg{max-height:62px}.bst ul{margin:2px 0;padding-inline-start:16px}
@@ -174,6 +175,8 @@ if LESSON >= 7:   # lesson 7 on: the lesson 6 recap tiles
 if LESSON >= 8:   # the closing of a choice: numbered lines and two comparison tables side by side
     CSS += '.wtab{border-collapse:collapse;margin:1mm 0}.wtab th{background:#eef2fb}.wtab th,.wtab td{border:.2mm solid #c8cfde;padding:.7mm 2.2mm;text-align:center}.wtab:not(.chk5) td:first-child{text-align:right}'
     CSS += '.clo4,.how5{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm;margin-bottom:1.6mm}.clo4 .card,.how5 .card{margin:0}.nn{font-weight:bold;color:#b8391f;margin-left:1.6mm;display:inline-block}.clo2{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.clo2>.card{direction:rtl;text-align:right;margin:0}.clo2>.card>*{direction:rtl;text-align:right}.clo2 table{width:100%;border-collapse:collapse;margin:1mm 0}.clo2 th{background:#eef2fb}.clo2 th,.clo2 td{border:.2mm solid #c8cfde;padding:.6mm 1.6mm;text-align:center}.clo2 th:first-child,.clo2 td:first-child{text-align:right}'
+if LESSON >= 10:
+    CSS += '.bar10{display:flex;gap:1mm;margin:1.5mm 0}.bar10>div{border-radius:2mm;padding:1mm 2mm;text-align:center}.bar10 b,.bar10 span{display:block}.sm3{margin:0 0 1mm}.sm3 bdi{display:block;font-weight:bold;white-space:nowrap}.rc10{grid-template-columns:1fr 1fr 1fr}.rc10 table{width:100%}'
 if LESSON >= 8:   # lesson 8 on: the head of a table never stays alone at the foot of a page, nor the line of text before it
     CSS += 'table.tbl2 tr:first-child{break-after:avoid}p:has(+table.tbl2){break-after:avoid}'
 page = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{COURSE} | שיעור {LESSON} | סיכום</title><style>{CSS}</style></head><body>{cover}{toc}{body}</body></html>').replace('¤', '$')
