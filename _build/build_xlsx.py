@@ -58,7 +58,7 @@ def build(path, solved):
             tc, tr = chr(65 + s['cols'] + 1), 1
             ws.column_dimensions[tc].width = 70
         ws[f'{tc}{tr}'] = s['title']; ws[f'{tc}{tr}'].font = Font(name='Arial', size=14, bold=True, color=NAVY)
-        ws[f'{tc}{tr + 1}'] = s['qtext']; ws[f'{tc}{tr + 1}'].font = Font(name='Arial', size=11)
+        ws[f'{tc}{tr + 1}'] = re.sub(r'</?b>', '', s['qtext']) if LESSON >= 9 else s['qtext']; ws[f'{tc}{tr + 1}'].font = Font(name='Arial', size=11)
         if tc != 'A': ws[f'{tc}{tr + 1}'].alignment = Alignment(wrap_text=True, vertical='top', horizontal='right')
         for a, v in s['data'].items():
             c = ws[a]; r = int(re.sub('[A-Z]', '', a)); c.value = v; c.font = Font(name='Arial', size=12)

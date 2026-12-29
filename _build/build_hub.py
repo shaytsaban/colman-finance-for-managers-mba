@@ -428,7 +428,7 @@ page = f'''<!doctype html>
 </ol></div>
 </article>
 <article class="lec" id="lesson-9">
-<div class="lec-head"><div class="lec-n">9</div><div><h3>ערך נוכחי בשלבים: סדרות, קצבאות והלוואות</h3><div class="sub">מפגש {n(9)} · טיוטה</div></div></div>
+<div class="lec-head"><div class="lec-n">9</div><div><h3>ערך נוכחי בשלבים: סדרות, קצבאות והלוואות</h3><div class="sub">מפגש {n(9)}</div></div></div>
 <div class="lec-body">
 <div><h4>מה לומדים בשיעור</h4><ul class="learn">
 <li>השיעור נפתח בדוכן של ניסימיקו: {n("290,000")} ש״ח היום, או {n("336,000")} לאורך {n(5)} שנים? התשובה בשאלה {n(1)}</li>
@@ -441,7 +441,7 @@ page = f'''<!doctype html>
 </ul></div>
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
-<a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור (טיוטה)</b><span class="d">{n(NS9)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX9)} גיליונות).</span></span></a>
+<a class="lk p" href="lectures/lecture-9/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור</b><span class="d">{n(NS9)} שקפים, וגיליון Excel חי ליד כל שאלה ({n(NX9)} גיליונות).</span></span></a>
 </div></div>
 <div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
 <a class="lk s" href="lectures/lecture-9/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד.</span></span></a>
