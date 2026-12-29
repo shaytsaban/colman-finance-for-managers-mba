@@ -430,7 +430,7 @@ page = f'''<!doctype html>
 </ol></div>
 </article>
 <article class="lec" id="lesson-9">
-<div class="lec-head"><div class="lec-n">9</div><div><h3>ערך נוכחי בשלבים: סדרות, קצבאות והלוואות</h3><div class="sub">מפגש {n(9)}</div></div></div>
+<div class="lec-head"><div class="lec-n">9</div><div><h3>ערך נוכחי בשלבים: סדרות, קצבאות והלוואות</h3><div class="sub">מפגש {n(9)} · {n("29.12.2026")} <strong style="display:inline-block;margin:4px 8px 0 0;padding:4px 14px;border-radius:10px;background:#ffe08a;border:2px solid #d99a00;color:#4a2c00;font-weight:800;line-height:1.45">📌 לשתי הקבוצות, {n("16:00")} וגם {n("19:00")}: במפגש הבא נתחיל את נושא ההלוואות מחדש, מאפס.</strong></div></div></div>
 <div class="lec-body">
 <div><h4>מה לומדים בשיעור</h4><ul class="learn">
 <li>השיעור נפתח בדוכן של ניסימיקו: {n("290,000")} ש״ח היום, או {n("336,000")} לאורך {n(5)} שנים? התשובה בשאלה {n(1)}</li>
