@@ -104,18 +104,38 @@ def C_TWOCOL():
                 _ck(_bub(330, 62, 214, ['מחשבון אחד.', ('שתי עמודות.', _RED)], (350, 206), W, 23)), _ck(sheet, 900)])
 
 
+def _ronen(x, y, k):
+    """Ronen, dressed for two rates: a winter half for 4% and a beach half for 6%. An original cartoon, drawn at the request of the lecturer."""
+    H_ = '#2b1b14'; S_ = '#e6b692'
+    hair = ('', f'<path d="M-19.500 -3 Q-20 -14 -15 -17 Q-14 -33 6 -31 Q24 -30 19.500 -3 Q18 -12 13 -15 Q2 -12 -12 -16 Q-17 -12 -19.500 -3 z" fill="{H_}"/>'
+                f'<path d="M-19.200 -3 Q-20 15 -9 22.500 Q0 28 9 22.500 Q20 15 19.200 -3 Q17 7 11 8.500 Q5 6 0 8 Q-5 6 -11 8.500 Q-17 7 -19.200 -3 z" fill="{H_}"/>')
+    flower = lambda a, b, c: ''.join(f'<circle cx="{a + 2.6 * math.cos(q * 1.257):.1f}" cy="{b + 2.6 * math.sin(q * 1.257):.1f}" r="1.9" fill="{c}"/>' for q in range(5)) + f'<circle cx="{a}" cy="{b}" r="1.5" fill="#fff"/>'
+    legs = ('<path d="M-11 60 V88" stroke="#33405e" stroke-width="15"/><path d="M-19 84 H-3 V97 H-25 Q-26 90 -19 89 z" fill="#7a3f22" stroke="#4a2412" stroke-width="1.2"/><path d="M-20 84 H-2" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+            f'<path d="M11 70 V94" stroke="{S_}" stroke-width="8"/><path d="M1 58 H26 L23 77 H3 z" fill="#e0523a" stroke="#8c2413" stroke-width="1.2"/><path d="M3 96 H22" stroke="#12908a" stroke-width="4" stroke-linecap="round"/><path d="M8 95 Q12 88 16 95" fill="none" stroke="#12908a" stroke-width="2"/>')
+    mug = '<rect x="-47" y="27" width="15" height="15" rx="2.5" fill="#fff" stroke="#8d97ad" stroke-width="1.3"/><path d="M-43 23 q-3 -4 0 -8 M-37 23 q-3 -4 0 -8" fill="none" stroke="#8d97ad" stroke-width="1.6" stroke-linecap="round"/>'
+    drink = '<path d="M34 16 H50 L46 34 H38 z" fill="#ffb347" stroke="#a85b00" stroke-width="1.2"/><circle cx="50" cy="17" r="5" fill="#ffe066" stroke="#c98a00" stroke-width="1.2"/><path d="M50 12 V22 M45 17 H55" stroke="#c98a00" stroke-width=".8"/><path d="M40 16 L38 9" stroke="#c8102e" stroke-width="1.6" stroke-linecap="round"/>'
+    winter = ('<path d="M0 25 H-9 Q-29 29 -28 63 H0 z" fill="#2f5fa8" stroke="#1b3a6d" stroke-width="1.3"/><path d="M-26 40 H0 M-28 51 H0" stroke="#1b3a6d" stroke-width="1.2"/><path d="M-21 38 Q-33 46 -36 42" fill="none" stroke="#2f5fa8" stroke-width="10.500" stroke-linecap="round"/>' + mug + '<circle cx="-33" cy="39" r="5.500" fill="#c8102e"/>'
+              '<path d="M0 21 Q-13 20 -14 27 Q-8 34 0 32 z" fill="#c8102e" stroke="#8a0c1f" stroke-width="1"/><path d="M-13 29 L-15 50 H-7 L-5 31 z" fill="#c8102e" stroke="#8a0c1f" stroke-width="1"/>'
+              '<path d="M0 -37 Q-26 -36 -23 -10 H0 z" fill="#4a78d0" stroke="#1b3a6d" stroke-width="1.2"/><path d="M-6 -36 Q-9 -24 -8 -15 M-14 -33 Q-17 -24 -16 -15" fill="none" stroke="#1b3a6d" stroke-width="1.1"/><path d="M-25 -16 H0 V-8 H-25 z" rx="3" fill="#8fb4f0" stroke="#1b3a6d" stroke-width="1.1"/><path d="M-20 -16 V-8 M-14 -16 V-8 M-8 -16 V-8" stroke="#1b3a6d" stroke-width=".9"/><path d="M-22 -9 Q-27 2 -23 10 Q-17 10 -18 -8 z" fill="#4a78d0" stroke="#1b3a6d" stroke-width="1"/>')
+    summer = ('<path d="M0 25 H9 Q28 29 27 60 H0 z" fill="#ffd166" stroke="#a87400" stroke-width="1.2"/>' + flower(9, 38, '#e0523a') + flower(19, 47, '#12908a') + flower(7, 53, '#8a63d2') + f'<path d="M20 38 Q33 44 40 34" fill="none" stroke="{S_}" stroke-width="7.500" stroke-linecap="round"/>' + drink + f'<circle cx="41" cy="31" r="4.500" fill="{S_}" stroke="#b97f5a" stroke-width="1"/>'
+              '<path d="M0 -4 H20" stroke="#e0523a" stroke-width="2.6"/><path d="M2 -5 H17 Q18 6 9.500 7.500 Q2 6.500 2 -5 z" fill="#ffb347" stroke="#e0523a" stroke-width="2.2"/><path d="M5 2 L10 -3 M8 4.500 L14 -2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>')
+    line = '<path d="M0 -44 V98" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="5 4" opacity=".55"/>'
+    return f'<g transform="translate({x} {y}) scale({k})">{legs}</g>' + _who(x, y, k, hair, S_, H_, '#2f5fa8', winter + summer + line, mouth='smile')
+
+
 def C_WEATHER():
-    """Part 3: a forecast of the interest rate."""
-    W, Hh = 560, 400; T = _lib._txt
+    """Part 3: a forecast of the interest rate, and the one who dressed for both of its parts (Shay, 29.12.2026: add Ronen)."""
+    W, Hh = 640, 520; T = _lib._txt
     sun = lambda x, y, r: f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffd166" stroke="#d99a00" stroke-width="1.6"/>' + ''.join(f'<path d="M{x + math.cos(a) * (r + 5):.1f} {y + math.sin(a) * (r + 5):.1f} L{x + math.cos(a) * (r + 13):.1f} {y + math.sin(a) * (r + 13):.1f}" stroke="#d99a00" stroke-width="3" stroke-linecap="round"/>' for a in [i * math.pi / 4 for i in range(8)])
     cloud = '<path d="M66 128 q-20 0 -20 -18 q0 -18 20 -18 q6 -20 28 -18 q18 2 22 18 q20 0 20 18 q0 18 -20 18 z" fill="#dbe8ff" stroke="#4a78d0" stroke-width="1.8"/>'
-    board = ('<rect x="10" y="16" width="352" height="246" rx="14" fill="#fff" stroke="#1b2d55" stroke-width="3"/><path d="M186 58 V250" stroke="#c8102e" stroke-width="3" stroke-dasharray="9 8"/>'
-             + T(186, 46, 'תחזית הריבית', 22, W, fill=_INK, weight=900) + cloud + T(98, 174, '4%', 40, W, fill='#1c4a9c', weight=900) + T(98, 216, 'שנים 1 עד 3', 20, W, fill=_INK, weight=700)
-             + sun(274, 104, 24) + T(274, 174, '6%', 40, W, fill='#a83217', weight=900) + T(274, 216, 'שנים 4 עד 6', 20, W, fill=_INK, weight=700))
-    arm = '<path d="M-14 47 Q-34 40 -46 18" fill="none" stroke="#8b93a1" stroke-width="8" stroke-linecap="round"/><path d="M-46 18 L-64 -8" stroke="#5b3c29" stroke-width="2.400" stroke-linecap="round"/>' + _hand(-46, 18)
-    return _cm(W, Hh, 'קריקטורה: שרי ותחזית הריבית. משנה 4 מתחמם, ולא לשכוח עמודה נוספת',
-               [_ck(_floor(W, 388) + board, 1800), _ck(_sari(456, 260, 1.75, arm) + _name(456, 384, 'שרי', W), 1400), _ck(_bub(20, 282, 330, ['משנה 4: מתחמם.', ('לא לשכוח עמודה נוספת!', _RED)], (424, 292), W, 23)),
-                _ck(_bub(378, 40, 170, ['הסכום זהה.', 'הריבית לא.'], (456, 188), W, 21))])
+    board = ('<rect x="10" y="16" width="352" height="226" rx="14" fill="#fff" stroke="#1b2d55" stroke-width="3"/><path d="M186 58 V496" stroke="#c8102e" stroke-width="3" stroke-dasharray="9 8"/>'
+             + T(186, 46, 'תחזית הריבית', 24, W, fill=_INK, weight=900) + cloud + T(98, 174, '4%', 42, W, fill='#1c4a9c', weight=900) + T(98, 216, 'שנים 1 עד 3', 23, W, fill=_INK, weight=700)
+             + sun(274, 104, 24) + T(274, 174, '6%', 42, W, fill='#a83217', weight=900) + T(274, 216, 'שנים 4 עד 6', 23, W, fill=_INK, weight=700))
+    arm = '<path d="M-16 47 Q-37 34 -38 -2" fill="none" stroke="#8b93a1" stroke-width="8" stroke-linecap="round"/><path d="M-38 -6 L-76 -36" stroke="#5b3c29" stroke-width="2.600" stroke-linecap="round"/>' + _hand(-38, -6)
+    desk = '<path d="M484 398 H632 V496 H484 z" fill="#c98f4e" stroke="#8a5a2b" stroke-width="2"/><path d="M476 386 H638 V402 H476 z" fill="#e2b071" stroke="#8a5a2b" stroke-width="1.8"/>' + T(558, 454, 'שרי', 26, W, fill='#fff', weight=900)
+    return _cm(W, Hh, 'קריקטורה: שרי מציגה את תחזית הריבית, 4% ואחר כך 6%. רונן עומד בדיוק על הקו: חצי ממנו במעיל וכובע צמר, וחצי ממנו בבגד ים ובמשקפי שמש',
+               [_ck(_floor(W, 496) + board, 1800), _ck(_sari(558, 280, 1.75, arm) + desk, 1400), _ck(_bub(374, 14, 260, ['משנה 4: מתחמם.', 'הסכום זהה, הריבית לא.', ('לא לשכוח עמודה נוספת!', _RED)], (558, 214), W, 22)),
+                _ck(_ronen(186, 332, 1.62) + _name(186, 516, 'רונן', W), 2200), _ck(_bub(262, 250, 206, ['מעיל לשנים 1 עד 3,', 'בגד ים לשנים 4 עד 6.', ('אני מוכן!', _RED)], (222, 340), W, 20.5))])
 
 
 def C_PENSION():
