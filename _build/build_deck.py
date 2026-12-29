@@ -65,6 +65,9 @@ def render(s, total):
 BDJS = ''
 if LESSON >= 9:      # 29.12.2026: the pencil boards (pen9.py, gen9.py, boards9.py), and their engine
     exec(compile(R('boards9.py'), 'boards9.py', 'exec')); exec(compile(R('mistakes9.py'), 'mistakes9.py', 'exec')); BDJS = BOARDS()
+    _xs = [s for s in SL if s['id'] in EXT9]; assert len(_xs) == len(EXT9), set(EXT9) - {s['id'] for s in _xs}
+    SL[:] = [s for s in SL if s['id'] not in EXT9]      # the extensions leave the row of slides, and open from their links
+    BDJS += ''.join(f'<template id="x-{s["id"]}">' + render(s, TOTAL_PARTS).replace('<section class="slide', '<section data-ext class="slide', 1) + '</template>\n' for s in _xs) + '<script>\n' + R('ext9.js') + '</script>\n'
 NMC = sum(s['body'].count('class="mc"') for s in SL)
 NX = sum(s['body'].count('act xlq') for s in SL)
 NSV = sum(s['body'].count('act sv') for s in SL)

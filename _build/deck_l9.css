@@ -15,3 +15,13 @@
 .bdsay .xlf{display:inline-block;direction:ltr;unicode-bidi:isolate;font:700 .92em 'Menlo','Courier New',monospace;color:#ffd166;background:rgba(255,255,255,.13);border-radius:7px;padding:0 9px}
 .as9{pointer-events:none;z-index:3}.as9 .cmk{pointer-events:auto}.as9 svg{display:block;width:100%;height:auto}
 .route.r7 .as9.duo{display:flex;align-items:flex-end;justify-content:center;padding:2px 6px 0}
+.xlk{font:700 18px 'Heebo','Segoe UI',Arial,sans-serif;color:#4b32b8;background:#f1edff;border:1.5px solid #b9a9f5;border-radius:999px;padding:4px 14px;cursor:pointer}.xlk small{font-weight:500;font-size:14.5px;color:#4f586e;margin-inline-start:6px}.xlk:hover{background:#e3dbff}
+.bdd .xlk{display:none;margin:8px 0 0;font-size:16px;text-align:right}.bds.end .bdd .xlk{display:inline-block}.bdd .xlk small{display:block;margin:0}
+.xov{position:fixed;inset:0 0 44px;z-index:60;background:rgba(10,18,40,.95)}.xhd{position:absolute;top:8px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;color:#fff;font:700 18px 'Heebo','Segoe UI',Arial,sans-serif}
+.xcl{font:700 17px 'Heebo','Segoe UI',Arial,sans-serif;border:0;border-radius:999px;background:#ffd166;color:#16213a;padding:6px 18px;cursor:pointer}.xpan{overflow:hidden;border-radius:18px}
+.bdbig .nw{background:#eef3ff;border-inline-start:5px solid #3552a8;border-radius:10px;padding:.5em .7em;margin-top:.9em;font-size:.86em}.bdbig .nw button{display:block;margin-top:.5em;border:0;border-radius:999px;background:#1b2d55;color:#fff;font:800 .95em 'Heebo','Segoe UI',Arial,sans-serif;padding:.35em 1em;cursor:pointer}
+.bdsay.tp{background:#0f5f66}.bdst .done,.bdst .cur{cursor:pointer}.bdq{font-size:17px}
+.qld{background:#fff6dc;border-inline-start:7px solid #f0b429;border-radius:12px;padding:9px 18px;margin:0 0 12px;font-size:22.5px;line-height:1.42;color:#16213a}.qld>b:first-child{display:inline-block;background:#7a4a00;color:#fff;border-radius:999px;padding:0 .7em;margin-inline-end:.45em;font-size:.84em}
+.stage.l9 .rc4.rc3,.stage .rc4.rc3{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.1fr)}
+#s-course .lmap>div{min-height:180px;font-size:21px;line-height:1.4}#s-course .lmap{gap:12px}
+.stage .rc3 .rc table{font-size:.8em;width:100%}.stage .rc3 .rc table td,.stage .rc3 .rc table th{padding:6px 6px}.stage .rc3 .rc:first-child td:not(:first-child){white-space:nowrap}.bdq{white-space:nowrap}

@@ -6,6 +6,24 @@ _ROWS = ['rate', 'nper', 'pmt', 'pv', 'fv']
 
 
 AXS = {}
+# the chips above the board say what each stage is, so that whoever looks away for two minutes finds the place again (29.12.2026)
+STG9 = {'ln1': ['ההחזר', 'סך הריבית', 'היתרה'], 'gr': ['החוב גדל', 'ההחזר'], 'lnr': ['ההחזר הישן', 'היתרה', 'ההחזר החדש'], 'ref': ['ההחזר הישן', 'היתרה', 'ההחזר החדש', 'הבחירה'],
+        'ref2': ['היתרה', 'ההצעה: 96', 'באותו משך: 60', 'הבחירה'], 'dw1': ['הצבירה', 'הקצבה'], 'dw2': ['צבירה עד 45', 'צבירה עד 60', 'הקצבה'], 'dw3': ['צבירה עד 45', 'צבירה עד 67', 'הקצבה'], 'dw4': ['היעד בגיל 67', 'ההפקדה']}
+
+
+def MERGE(b, first, last, text):
+    """Several steps that repeat an earlier question become one: everything in them is written, with one sentence."""
+    i = next(n for n, s in enumerate(b.steps) if first in s['t']); j = next(n for n, s in enumerate(b.steps) if last in s['t'] and n >= i)
+    m = dict(b.steps[i], t=text)
+    for s in b.steps[i + 1:j + 1]:
+        for k in ('s', 'h', 'u', 'g'): m[k] = list(m[k]) + [x for x in s[k] if k != 'u' or x not in m[k]]
+        if 'k' in s and 'k' not in m: m['k'] = s['k']
+        if s.get('f'): m['f'] = {**m.get('f', {}), **s['f']}
+    for k in ('sd', 'fl', 'q'): m.pop(k, None)
+    b.steps[i:j + 1] = [m]
+    for c in b.side:
+        if c['at'] > j: c['at'] -= j - i
+        elif c['at'] > i: c['at'] = i + 1
 
 
 class AXB:
@@ -32,7 +50,7 @@ class AXB:
 
     def X(s, t): return s.L + (s.R - s.L) * s.pos[s.pts.index(t)] / s.pos[-1]
     def cx(s, k): return s.x1 - s.cw * (k + .5)
-    def cy(s, r): return s.ty + s.rh * _ROWS.index(r)
+    def cy(s, r): return [322, 370, 418, 466, 512][_ROWS.index(r)]
 
     # ---- the marker: drawn before the pencil writes, over the part of the board that this click speaks about; gone with the next click
     def mk(s, x, y, w, h, c='#ffe04d'):
@@ -46,7 +64,7 @@ class AXB:
 
     def note(s, k, y, t):
         """The name of a line of the axis, small, at its left end; written once."""
-        if k not in s.nt: s.nt.add(k); s.b.p(3, y, t, 12.5, 700, GREY, 'l')
+        if k not in s.nt: s.nt.add(k); s.b.p(-12, y, t, 14.5, 700, GREY, 'l')
 
     def mkrow(s, k, r, txt):
         """Where a figure of the table is seen on the axis: the rate in the arcs, the length of the stage, the sums."""
@@ -94,7 +112,7 @@ class AXB:
         return s
 
     def stop(s, at, t, u=()):
-        s.b.step(t, u).ln(s.X(at), 24, s.X(at), s.ya - 11, RED, 3, 1).circ(s.X(at), s.ya + 20, 23, 15, RED)
+        s.b.step(t, u).ln(s.X(at), 24, s.X(at), s.ya - 11, RED, 3, 1).circ(s.X(at), s.ya + 20, 28 if at > 99 else 23, 16, RED)
         return s
 
     def stages(s, spans, t='קוראים לשלבים בשם, <b>מהסוף להתחלה</b>. שלב 1 הוא הקטע האחרון.'):
@@ -123,7 +141,7 @@ class AXB:
             if link[0] != k: b.arr(x2 - tw(txt, 16.5) / 2 - 14, y2 - 2, x + w + 2, y - 8, .0 if y2 == y else .12, RED)
         if not link: s.mkrow(k, r, txt)
         b.w(x, y, txt, 16.5, CST[k])
-        if cap: b.p(x, y + 16.5, cap, 13, 700)
+        if cap: b.p(x, y + 17.5, cap, 15.5 if tw(cap, 15.5) < s.cw - 6 else 14, 700)
         if row and not sd and not link and not isinstance(row, (list, tuple)): b.fly(row, x, y, txt.replace('-', ''), CST[k])
         return s
 
@@ -160,12 +178,12 @@ class AXB:
         for q in _ROWS:   # the four figures that enter the function
             if q != r: s.mk(x - s.cw / 2 + 12, s.cy(q) - 18, s.cw - 24, 22)
         b.w(x, y, txt, 16.5, CST[k])
-        if cap: b.p(x, y + 19.5, cap, 13, 700)
-        if ring: b.circ(x + 1, y - 7.5, tw(txt, 16.5) / 2 + 17, 15.5, CST[k])
+        if cap: b.p(x, y + 20.5, cap, 15.5 if tw(cap, 15.5) < s.cw - 6 else 14, 700)
+        if ring: b.circ(x + 1, y - 7.5, min(86, tw(txt, 16.5) / 2 + 21), 16.5, CST[k])
         if at is not None and below:
             v = txt.replace('-', ''); X_ = min(max(s.X(at), len(v) * 4.3 + 8), 872 - len(v) * 4.3)
             b.p(X_, s.yl + 26, v, 15, 800, CST[k])
-            if not s.ages: b.p(min(max(s.X(at), 34), 846), s.yl + 41, 'שווי היום' if at == 0 else f'שווי ב{s.unit} {_n0(at)}', 12.5, 700)
+            if not s.ages: b.p(min(max(s.X(at), 34), 846), s.yl + 42.5, 'שווי היום' if at == 0 else f'שווי ב{s.unit} {_n0(at)}', 15, 700)
         return s
 
     def closing(s, alts, side, win, y0=318, head='ערך מוחלט, היום', why=None, say=None):
@@ -198,6 +216,7 @@ def SER(key, sid, h, who, story, rows, q, pts, series, rates, stops, cols, ans, 
     cols, from the end: dict(a=landing, e=end, rate=(text, caption, row, words), nper=(n, caption, words[, sum]), pmt=(text, caption, row, words), fv=(...) for stage 1, first)."""
     K = len(cols)
     names = [f'שלב {i + 1}' for i in range(K)] + (['הבחירה'] if close else [])
+    STG9[key] = [(f'שנה {c["e"]}' if unit == 'זמן' else f'חודש {c["e"]}') if c['e'] - c['a'] == 1 else f'{"שנים" if unit == "זמן" else "חודשים"} {c["a"] + 1} עד {c["e"]}' for c in cols] + (['הבחירה'] if close else [])
     A = AXB(key, sid, h, who, story, rows, q, pts, names, ans, terms, unit=unit)
     A.K = K; b = A.b
     A.wide({1: 190, 2: 190, 3: 182, 4: 150}[K])
@@ -207,8 +226,10 @@ def SER(key, sid, h, who, story, rows, q, pts, series, rates, stops, cols, ans, 
     for x in series: A.sums(*x[:5])
     for x in rates: A.rate(*x[:5], each=x[5] if len(x) > 5 else True)
     if K > 1:
+        # the whole rule is written once, on the first board; on the others the class says it, and the card confirms it one click later
+        b.step({'rent': '<b>איפה עוצרים?</b> כשהריבית משתנה, כשסדרה נעצרת, ו<b>תקופה אחת לפני</b> סדרה או סכום חדשים.', 'rchg': 'הסכום זהה בכל 6 השנים. מהר אומר: אין איפה לעצור. <b>מסכימים?</b> הביטו גם בשורת הריבית.'}.get(key, '<b>איפה עוצרים?</b> סמנו על הציר שלכם את כל נקודות העצירה, ורק אז המשיכו.'), q=1)
         b.card('dfn', 'נקודת עצירה', 'גבול בין שתי עמודות: הריבית משתנה, סדרה נעצרת, או תקופה אחת לפני סדרה או סכום חדשים.')
-        b.step('<b>איפה עוצרים?</b> כשהריבית משתנה, כשסדרה נעצרת, ו<b>תקופה אחת לפני</b> סדרה או סכום חדשים.', q=1)
+        if key != 'rent': b.side[-1]['at'] += 1
         for i_, (t_, w_, *u_) in enumerate(stops):
             if i_ in ask: b.step(ask[i_], q=1)
             A.stop(t_, w_, u_[0] if u_ else ())
@@ -244,10 +265,11 @@ def SER(key, sid, h, who, story, rows, q, pts, series, rates, stops, cols, ans, 
         v = _fin.PV(c['r'], n[0], c['p'], c['f'] if k == 0 else -pv); pv = v
         prev = _n2(v)
         A.res(k, 'pv', prev, f'=PV({L}2,{L}3,{L}4,{L}6)', (c.get('pvt') or (f'Excel מחשב. השווי של כל התקבולים, <b>היום</b>, בסימן מינוס.' if c['a'] == 0 else f'Excel מחשב. זה השווי <b>ב{T(c["a"])}</b>, ועדיין לא היום. לכן ממשיכים.')), at=c['a'])
-    if gag: A.gag(*gag[0], **gag[1])
-    if tip: b.step(tip, m='not')
+    if gag: A.gag(gag[0][0], gag[0][1], tip or gag[0][2], **gag[1])
     if close: A.closing(*close)
-    for t_ in tail or (): b.step(t_, q=int(t_.endswith('?')))
+    for t_ in tail or ():
+        if isinstance(t_, tuple): b.step(t_[0]).sd(A.px, 486, t_[1], t_[2], GRN, z=14.6)
+        else: b.step(t_, q=int(t_.endswith('?')))
     if memo: b.card('sum', 'לזכור', memo)
     A.pv = pv
     return A

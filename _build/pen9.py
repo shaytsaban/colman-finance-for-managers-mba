@@ -205,7 +205,7 @@ def BOARDS():
             if i and b.steps[i - 1]['tmp']: acc = [a for a in acc if a[6] != i - 1]
             now = [(q, 'h') for q in boxes(st['h'])] + [(q, 'sd') for q in boxes(st.get('sd', {}).get('h', []))] + [(q, 'd') for q in boxes(st.get('d', []))]
             for q, kd in now:
-                if q[0] < 1 or q[2] > 879 or q[1] < 0 or q[3] > 579: bad.append(f'{b.key}:{i + 1} outside {[round(v) for v in q[:4]]} {q[4]}')
+                if q[0] < -13 or q[2] > 879 or q[1] < 0 or q[3] > 579: bad.append(f'{b.key}:{i + 1} outside {[round(v) for v in q[:4]]} {q[4]}')
                 for a in acc:
                     if min(q[2], a[2]) - max(q[0], a[0]) > 2 and min(q[3], a[3]) - max(q[1], a[1]) > 2: bad.append(f'{b.key}:{i + 1} "{q[4]}" on "{a[4]}" ({a[6] + 1})')
                 acc.append(q + (i,))
@@ -214,11 +214,15 @@ def BOARDS():
         tab = lambda m: '<div class="bdt">' + ''.join(cel(r) if m else re.sub(' data-d="\\d+"', '', cel(r)) for r in b.rows) + '</div>'
         st_ = ''.join(f'<p>{TX(x)}</p>' for x in b.story)
         qh = lambda m: ''.join(f'<p class="qq"{" data-d=" + chr(34) + "0" + chr(34) if m else ""}>{f"<b>{l}.</b> " if l else ""}{TX(q)}</p>' for l, q in b.q)
-        big = f'<div class="bgr"><h5>📋 הנתונים</h5>{st_}{tab(0)}</div><div class="bgl"><h5>❓ מה נדרש</h5>{qh(0)}</div>'
-        data = f'<h5>📋 השאלה והנתונים</h5>{st_}{tab(1)}{qh(1)}<p class="an">✔ {TX(b.ans)}</p>'
-        out[b.key] = dict(h=b.h, q=BQ9.get(b.key, ''), v=[880, 580], base=[], steps=b.steps, side=b.side, big=big, data=data, t0='', stg=b.stg,
+        sl = next(x for x in SL if x['id'] == b.sid); num = re.search(r'שאלה (\d+)', sl['h'])
+        w = 'home' if b.key in ('three', 'rchg', 'lrc', 'all', 'dw3', 'dw4', 'gr', 'lnr', 'ref2') else 'alone' if b.key == 'gap' else 'class'
+        now = {'class': 'פותרים יחד. פס חום הוא שאלה אליכם: עוצרים, רושמים תשובה, ורק אז ממשיכים.', 'alone': '5 דקות לבד: מציירים ציר על דף, מסמנים נקודות עצירה, ומנסים ב-Excel. אחר כך פותרים כאן יחד.',
+               'home': 'שאלה לבית. קודם מנסים לבד ב-Excel, ואחר כך משווים ללוח, צעד אחר צעד.'}[w]
+        big = (f'<div class="bgr"><h5>📋 הנתונים</h5>{st_}{tab(0)}</div><div class="bgl"><h5>❓ מה נדרש</h5>{qh(0)}<div class="nw"><b>מה עושים עכשיו?</b> {TX(now)}'
+               + ('<button data-k="skip">לדלג, פותרים בבית ←</button>' if w == 'home' else '') + '</div></div>')
+        data = f'<h5>📋 השאלה והנתונים</h5>{st_}{tab(1)}{qh(1)}<p class="an">✔ {TX(b.ans)}</p>' + (XT(*BX9[b.key]) if b.key in BX9 else '')
+        out[b.key] = dict(h=b.h, q=(f'שאלה {num.group(1)} · ' if num else '') + {'class': 'בכיתה', 'alone': 'בכיתה, קודם לבד', 'home': 'לבית'}[w], v=[880, 580], base=[], steps=b.steps, side=b.side, big=big, data=data, t0='', stg=STG9.get(b.key, b.stg),
                           g=[dict(n=TM9[k][0], w='', d=TX(TM9[k][1]), e=TX(TM9[k][2]), m=TX(TM9[k][3])) for k in keys])
-        sl = next(x for x in SL if x['id'] == b.sid)
         sl['bk'], sl['pre'] = b.key, f'<button class="bdb" data-bd="{b.key}" data-pen="1">✏️ חזרה ללוח העיפרון</button>'
     print('boards', len(out), 'clicks', {b.key: len(b.steps) for b in PBS}, 'overlaps', len(bad))
     for x in bad: print('  ', x)
