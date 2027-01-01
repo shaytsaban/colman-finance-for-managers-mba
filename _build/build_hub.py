@@ -454,6 +454,15 @@ page = f'''<!doctype html>
 </div></div>
 </div>
 </div>
+<div class="rec"><h4>הקלטות השיעור, מהמפגש של {n("29.12.2026")}</h4>
+<h5 class="rech">קבוצת {n("16:00")}</h5>
+<div class="recbox" id="rec-9">
+<iframe src="https://www.youtube-nocookie.com/embed/vbmW2tmqTVg" title="הקלטת שיעור 9, קבוצת 16:00" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<h5 class="rech">קבוצת {n("19:00")}</h5>
+<div class="recbox" id="rec-9b">
+<iframe src="https://www.youtube-nocookie.com/embed/UGr5d5MGznQ" title="הקלטת שיעור 9, קבוצת 19:00" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></div>
 </article>
 <article class="lec" id="lesson-10">
 <div class="lec-head"><div class="lec-n">10</div><div><h3>הלוואות לעומק: שורה אחת בלוח, שינויים ומיחזור (טיוטה)</h3><div class="sub">מפגש {n(10)} · טיוטה, עוד תתעדכן לפני השיעור</div></div></div>
